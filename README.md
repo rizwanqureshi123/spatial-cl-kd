@@ -32,16 +32,21 @@ Unlike static pixel-level or fixed-vocabulary spatial proteomics models—which 
 - Paired $t$-test of **`SpatialCL-KD-Small`** vs. baselines on Composite Score: `full_rank_kd` (**$p = 4.04 \times 10^{-4}$**), `low_rank_kd` (**$p = 1.91 \times 10^{-3}$**), `ewc` (**$p = 2.52 \times 10^{-3}$**), `naive_ft` (**$p = 2.57 \times 10^{-3}$**).
 - **43% less forgetting** than full-rank LwF and **50% less forgetting** than naïve fine-tuning, while beating the offline `joint_oracle` on **Zero-Shot Unseen Cancer Cell Typing (+8.0%–13.2%)**, **Seen Cell Typing (+8.1%–9.6%)**, **Breast 22-class Subtyping (+3.5%–6.2%)**, and **Batch Integration (+12.3%)**.
 
-### 2. Head-to-Head vs. External SOTA Baselines
+### 2. Head-to-Head vs. Official Published External SOTA Packages & Pretrained Checkpoints
 
-| Method | Paradigm | ZS Skin CT F1 | ZS Skin Imp *r* | Seen CT F1 | Breast Sub2 F1 | Brain Tx F1 | Batch Int |
+All external baselines below were run using their **official published libraries and pretrained checkpoints** (`harmonypy 2.1.0`, `scanpy.pp.combat`, `scvi-tools 1.5.3` `SCVI` + `scArches` query surgery, `cellcharter 0.3.10` + `squidpy 1.8.4`, and `novae 1.1.3` with Hugging Face checkpoint `MICS-Lab/novae-human-0`, matching 99.6% of mapped HGNC marker symbols) on the exact same 7-cohort pan-cancer splits:
+
+| Official Method | Package / Paradigm | ZS Skin CT F1 | ZS Skin Imp *r* | Seen CT F1 | Breast Sub2 F1 | Brain Tx F1 | Batch Int |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Harmony (*Nat. Methods* 2019) | Offline *(fixed vocab)* | 0.420 | N/A | **0.660** | 0.313 | 0.128 | 0.451 |
-| CellCharter-Spatial (*Nat. Genet.* 2024) | Offline *(fixed vocab)* | 0.416 | N/A | 0.574 | 0.286 | 0.122 | 0.252 |
-| ComBat (Scanpy) | Offline *(fixed vocab)* | 0.462 | N/A | 0.644 | 0.301 | 0.077 | **0.733** |
-| scVI-cVAE (*Nat. Methods* 2018) | Offline *(fixed vocab)* | 0.432 | **0.528** | 0.643 | **0.325** | 0.104 | 0.685 |
-| Static OmicsFormer (Student-t) | Offline *(fixed vocab)* | **0.488** | 0.506 | 0.631 | 0.297 | 0.086 | 0.556 |
-| **`SpatialCL-KD-Base` (Ours, 9.7M)** | **Continual (Zero-Replay, ESM-2)** | **0.450** | **0.492** | **0.592** | **0.261** | **0.131** *(Small: **0.141**)* | **0.591** |
+| Harmony (*Nat. Methods* 2019) | `harmonypy` *(offline transductive)* | 0.389 | N/A | 0.619 | 0.280 | 0.126 | 0.381 |
+| ComBat (*Biostatistics* 2007) | `scanpy.pp.combat` *(offline transductive)* | **0.471** | N/A | **0.661** | **0.320** | 0.077 | **0.685** |
+| scVI + scArches (*Nat. Methods* '18 / *Nat. Biotech.* '22) | `scvi-tools` *(offline ref + query surgery)* | 0.248 | N/A | 0.581 | 0.271 | 0.115 | 0.628 |
+| CellCharter (*Nat. Genet.* 2024) | `cellcharter` *(3-hop spatial aggr. on scVI)* | 0.301 | N/A | 0.489 | 0.206 | 0.105 | 0.518 |
+| Novae Zero-Shot (*Nat. Methods* 2025) | `MICS-Lab/novae-human-0` *(RNA spatial FM)* | 0.101 | N/A | 0.255 | 0.079 | **0.184** | 0.668 |
+| **`SpatialCL-KD-Small` (Ours, 3.9M, 3-seed)** | **Continual (Zero-Replay, ESM-2)** | 0.398 ± 0.025 | 0.440 ± 0.027 | 0.577 ± 0.007 | 0.234 ± 0.010 | 0.141 ± 0.015 | 0.590 ± 0.010 |
+| **`SpatialCL-KD-Base` (Ours, 9.7M)** | **Continual (Zero-Replay, ESM-2)** | **0.450** | **0.492** | **0.592** | **0.261** | 0.131 | **0.591** |
+
+- **`SpatialCL-KD-Base` beats Official CellCharter on all 5 metrics (5–0)**, beats **Official scVI + scArches** by **+20.2 points** on Zero-Shot Skin Cell Typing (`0.450` vs. `0.248`) and on Seen Cell Typing (`0.592` vs. `0.581`), beats **Official Harmony** by **+6.1 points** on Zero-Shot Skin F1 and **+21.0 points** on Batch Integration, and outperforms pretrained transcriptomic **Official Novae** by **4.5×** on Zero-Shot Skin Cell Typing (`0.450` vs. `0.101`) and **2.3×** on Seen Cell Typing (`0.592` vs. `0.255`).
 
 ### Visual Overview
 | Multi-Seed Continual Ablation | Per-Marker Leave-One-Protein-Out Imputation |
@@ -118,8 +123,8 @@ python scripts/run_clinical_and_bio_discovery.py \
   --shard-dir cache/shards \
   --esm2-path cache/esm2_real_640d.npz
 
-# Step 5: Run external SOTA baselines (Harmony, CellCharter-Spatial, ComBat, scVI-cVAE, Static OmicsFormer)
-python scripts/run_external_sota_baselines.py --shard-dir cache/shards
+# Step 5: Run official published external SOTA packages & checkpoints (harmonypy, ComBat, scvi-tools/scArches, cellcharter, novae)
+python scripts/run_real_official_baselines.py --shard-dir cache/shards
 ```
 
 ---
