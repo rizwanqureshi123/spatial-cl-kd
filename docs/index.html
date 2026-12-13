@@ -331,6 +331,13 @@
         <strong>Zero-Shot Spatial Interpretability.</strong> On an unseen cutaneous T-cell lymphoma core (<code>CTCL_proteomics_reg004</code>), patient-level clinical MIL attention weights learned over frozen SpatialCL-KD-Base niche embeddings focus sharply along the epidermal&ndash;dermal tumor&ndash;immune invasive boundary.
       </div>
     </div>
+
+    <div class="figure-card">
+      <img src="assets/fig7_multiplex_image_inpainting.png" alt="Raw multiplex image virtual staining vs official VirTues-SP32" />
+      <div class="figure-caption">
+        <strong>Raw Multiplex Tissue Imagery vs. Official VirTues-SP32 (<em>Nature</em> 2026).</strong> Extended directly to multi-channel tissue pixel stacks across 5 human cancers (IMC &amp; CycIF), compact <code>SpatialCL-KD-Img</code> (4.37M params, 9.7&times; smaller, 18.8&times; faster than <code>VirTues-SP32</code>) surpasses VirTues on held-out CRC whole-channel virtual staining (<em>r</em> = 0.351 vs. 0.291), retains 88&ndash;93% of VirTues&rsquo;s pixel cell-phenotyping F1 across 2,185 segmented Breast IMC cells, and cuts cross-platform continual forgetting by 58% across <code>IMC &rarr; CycIF</code>.
+      </div>
+    </div>
   </section>
 
   <section id="quickstart">

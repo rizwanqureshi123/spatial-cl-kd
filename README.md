@@ -48,6 +48,21 @@ All external baselines below were run using their **official published libraries
 
 - **`SpatialCL-KD-Base` beats Official CellCharter on all 5 metrics (5–0)**, beats **Official scVI + scArches** by **+20.2 points** on Zero-Shot Skin Cell Typing (`0.450` vs. `0.248`) and on Seen Cell Typing (`0.592` vs. `0.581`), beats **Official Harmony** by **+6.1 points** on Zero-Shot Skin F1 and **+21.0 points** on Batch Integration, and outperforms pretrained transcriptomic **Official Novae** by **4.5×** on Zero-Shot Skin Cell Typing (`0.450` vs. `0.101`) and **2.3×** on Seen Cell Typing (`0.592` vs. `0.255`).
 
+### 3. Raw Multiplex Tissue Image Benchmark vs. Official Pretrained VirTues-SP32 (*Nature* 2026)
+
+Evaluated directly on raw multi-channel pixel stacks across **3 real human cancer image cohorts** (**5 cancer types**, **2 platforms**: Bodenmiller 4-cancer IMC `Zenodo 7624451`, untouched Cords et al. Breast Cancer IMC with 2,185 segmented cells, and MCMICRO `exemplar-001` optical CycIF Lung):
+
+| Model | Params (M) | Compression | Latency (ms) | Speedup | Held-Out CRC *r* | ZS Breast *r* | ZS Breast Cell F1 (Acc) | ZS CycIF *r* |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Official `VirTues-SP32` (*Nature* '26) | 42.45 | 1.0× | 30.24 | 1.0× | 0.291 | **0.642** | **0.611** (78.6%) | **0.221** |
+| `Scratch MAE Student` | **4.37** | **9.7×** | 1.60 | 18.9× | **0.357** | 0.492 | 0.567 (76.2%) | 0.136 |
+| `Full-Rank KD Student` | 5.55 | 7.7× | **1.38** | **21.9×** | 0.356 | 0.504 | 0.556 (74.7%) | 0.148 |
+| **`SpatialCL-KD-Img` (Ours)** | **4.37** | **9.7×** | 1.61 | 18.8× | 0.351 | 0.476 | 0.536 (73.7%) | 0.146 |
+
+- Under **3-stage zero-replay continual cross-platform image learning** (`IMC SCCHN+BCC → IMC NSCLC+CRC → CycIF Lung`), `SpatialCL-KD-Img` cuts Stage 1 IMC forgetting by **58% vs. Naïve FT** (`BWT_r = -0.009` vs. `-0.023`) and **52% vs. Full-Rank LwF** (`-0.020`) while achieving the best Zero-Shot Breast IMC virtual staining (`r = 0.495`).
+
+![Raw multiplex virtual staining vs VirTues-SP32](paper/figures/fig7_multiplex_image_inpainting.png)
+
 ### Visual Overview
 | Multi-Seed Continual Ablation | Per-Marker Leave-One-Protein-Out Imputation |
 | :---: | :---: |
