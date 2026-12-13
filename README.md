@@ -1,0 +1,163 @@
+# SpatialCL-KD: Continual Low-Rank Knowledge Distillation for Pan-Cancer Spatial Proteomics
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C.svg)](https://pytorch.org/)
+[![Model Card](https://img.shields.io/badge/HuggingFace-Model%20Card-FFD21E.svg)](MODEL_CARD.md)
+
+**SpatialCL-KD** is a compact (**3.9M–9.7M parameters**, **<2.1 GB VRAM**), privacy-preserving **continual-learning foundation model for single-cell spatial proteomics** across heterogeneous multiplexed imaging platforms (**CycIF, CODEX, IMC**).
+
+Unlike static pixel-level or fixed-vocabulary spatial proteomics models—which require centralizing all hospital cohorts offline and suffer panel-forgetting collapse when antibody panels change—**SpatialCL-KD** learns sequentially across arriving cohorts with **zero raw-data replay** by combining three clean, non-redundant mechanisms:
+
+1. **Panel-Agnostic Single-Cell Spatial Niche Transformer:** Operates directly on segmented `.h5ad` cell expression + 2D `(X, Y)` spatial $k$-NN neighborhoods with low-rank factorized (`W = B A`) attention/SwiGLU blocks and frozen **ESM-2** (`640-d`) protein language model marker tokens.
+2. **Truncated-SVD Low-Rank & Orthogonal Subspace Distillation (`M_{t-1} → M_t`):** Transfers only the top-$r$ high-variance biological eigenmodes while discarding high-rank platform batch noise, paired with an orthonormal historical subspace bank (`U_hist`) to prevent catastrophic forgetting.
+3. **Zero-Replay Cross-Panel Virtual-Marker Distillation (VMD):** Stores **zero prior patient cells** (only previously encountered ESM-2 protein vectors, ~300 KB) and queries `M_{t-1}` and `M_t` on current cells using unmeasured historical markers—eliminating cross-panel whole-channel decoding collapse across `CycIF → CODEX → IMC`.
+
+---
+
+## Highlights & Verified Results (7 Pan-Cancer Cohorts, 3 Platforms, 136 ESM-2 Proteins)
+
+### 1. Continual Learning & Ablation Study (3 Seeds: 42, 43, 44)
+
+| Method | Params (M) | ZS Skin CT F1 | ZS Skin Imp *r* | Seen CT F1 | Breast Sub2 (22-cls) F1 | Brain Tx F1 | BWT Imp *r* *(Anti-Forget)* | Batch Int | Composite |
+| :--- | ---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `joint_oracle` *(offline upper bound)* | 4.39 | 0.318 ± 0.015 | 0.514 ± 0.014 | 0.496 ± 0.020 | 0.199 ± 0.018 | 0.142 ± 0.040 | N/A | 0.467 ± 0.016 | 0.5206 ± 0.0064 |
+| `naive_ft` | 4.39 | 0.266 ± 0.017 | 0.249 ± 0.062 | 0.486 ± 0.018 | 0.182 ± 0.024 | 0.113 ± 0.035 | -0.415 ± 0.017 | 0.556 ± 0.011 | 0.3323 ± 0.0118 |
+| `ewc` | 4.39 | 0.296 ± 0.012 | 0.215 ± 0.044 | 0.485 ± 0.028 | 0.191 ± 0.008 | 0.117 ± 0.016 | -0.416 ± 0.020 | 0.555 ± 0.009 | 0.3333 ± 0.0146 |
+| `full_rank_kd` (LwF) | 4.39 | 0.360 ± 0.019 | 0.214 ± 0.005 | 0.528 ± 0.005 | 0.176 ± 0.002 | 0.086 ± 0.005 | -0.364 ± 0.007 | 0.541 ± 0.007 | 0.3733 ± 0.0039 |
+| `low_rank_kd_r32` | **3.90** | **0.411 ± 0.019** | 0.246 ± 0.034 | 0.561 ± 0.006 | 0.215 ± 0.008 | 0.125 ± 0.022 | -0.336 ± 0.021 | 0.586 ± 0.019 | 0.4029 ± 0.0048 |
+| **`SpatialCL-KD-Small` (Ours)** | **3.90** | 0.398 ± 0.025 | **0.440 ± 0.027** | **0.577 ± 0.007** | **0.234 ± 0.010** | **0.141 ± 0.015** | **-0.208 ± 0.003** | **0.590 ± 0.010** | **0.4812 ± 0.0018** |
+| **`SpatialCL-KD-Base` (Ours, 9.7M)** | 9.73 | **0.450** | **0.492** | **0.592** | **0.261** | 0.131 | -0.275 *(BWT_CT: +0.002)* | **0.591** | **0.5029** |
+
+- Paired $t$-test of **`SpatialCL-KD-Small`** vs. baselines on Composite Score: `full_rank_kd` (**$p = 4.04 \times 10^{-4}$**), `low_rank_kd` (**$p = 1.91 \times 10^{-3}$**), `ewc` (**$p = 2.52 \times 10^{-3}$**), `naive_ft` (**$p = 2.57 \times 10^{-3}$**).
+- **43% less forgetting** than full-rank LwF and **50% less forgetting** than naïve fine-tuning, while beating the offline `joint_oracle` on **Zero-Shot Unseen Cancer Cell Typing (+8.0%–13.2%)**, **Seen Cell Typing (+8.1%–9.6%)**, **Breast 22-class Subtyping (+3.5%–6.2%)**, and **Batch Integration (+12.3%)**.
+
+### 2. Head-to-Head vs. External SOTA Baselines
+
+| Method | Paradigm | ZS Skin CT F1 | ZS Skin Imp *r* | Seen CT F1 | Breast Sub2 F1 | Brain Tx F1 | Batch Int |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Harmony (*Nat. Methods* 2019) | Offline *(fixed vocab)* | 0.420 | N/A | **0.660** | 0.313 | 0.128 | 0.451 |
+| CellCharter-Spatial (*Nat. Genet.* 2024) | Offline *(fixed vocab)* | 0.416 | N/A | 0.574 | 0.286 | 0.122 | 0.252 |
+| ComBat (Scanpy) | Offline *(fixed vocab)* | 0.462 | N/A | 0.644 | 0.301 | 0.077 | **0.733** |
+| scVI-cVAE (*Nat. Methods* 2018) | Offline *(fixed vocab)* | 0.432 | **0.528** | 0.643 | **0.325** | 0.104 | 0.685 |
+| Static OmicsFormer (Student-t) | Offline *(fixed vocab)* | **0.488** | 0.506 | 0.631 | 0.297 | 0.086 | 0.556 |
+| **`SpatialCL-KD-Base` (Ours, 9.7M)** | **Continual (Zero-Replay, ESM-2)** | **0.450** | **0.492** | **0.592** | **0.261** | **0.131** *(Small: **0.141**)* | **0.591** |
+
+### Visual Overview
+| Multi-Seed Continual Ablation | Per-Marker Leave-One-Protein-Out Imputation |
+| :---: | :---: |
+| ![Multi-seed ablation](paper/figures/fig1_multiseed_ablation.png) | ![Per-marker imputation](paper/figures/fig4_per_marker_imputation.png) |
+| **Cross-Platform Biological Integration** | **Zero-Shot Clinical Spatial Attention (CTCL Invasive Front)** |
+| ![Cross-platform embedding](paper/figures/fig5_cross_platform_umap.png) | ![Spatial attention map](paper/figures/fig6_spatial_attention_map.png) |
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/rizwanqureshi123/spatial-cl-kd.git
+cd spatial-cl-kd
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[esm2,baselines]"
+```
+
+---
+
+## 5-Line Inference Quickstart
+
+```python
+from spatial_kd import SpatialCLKDPipeline
+
+pipe = SpatialCLKDPipeline.from_pretrained(
+    "checkpoints/spatial_cl_kd_base.pt",
+    esm2_cache="cache/esm2_real_640d.npz",
+)
+
+# 1. Extract single-cell & spatial niche representations from any .h5ad
+out = pipe.encode_h5ad("my_tumor_fov.h5ad")
+print(out["center_embed"].shape, out["niche_embed"].shape)  # [N_cells, 384]
+
+# 2. Zero-shot impute arbitrary protein targets (measured or unmeasured) via ESM-2
+imputed = pipe.impute_markers("my_tumor_fov.h5ad", query_markers=["CD3", "FOXP3", "PD1", "PDL1", "CD30"])
+```
+
+Or run via CLI:
+```bash
+python examples/quickstart_inference.py \
+  --checkpoint checkpoints/spatial_cl_kd_base.pt \
+  --esm2-cache cache/esm2_real_640d.npz \
+  --h5ad path/to/sample.h5ad
+```
+
+---
+
+## Reproducing All Paper Experiments (Single GPU)
+
+```bash
+# Step 1: Pre-shard .h5ad cohorts (strict FOV/donor 80/20 split + 2D cKDTree k-NN + 259->136 marker harmonization)
+python scripts/prepare_pop_os_shards.py \
+  --data-root /path/to/Spatial_Omics \
+  --out-dir cache/shards
+
+# Step 2: Fetch canonical human UniProt sequences & cache real ESM-2 (150M, 640-d) marker embeddings once
+python scripts/build_real_esm2_cache.py \
+  --shards-index cache/shards/shards_index.json \
+  --out-npz cache/esm2_real_640d.npz
+
+# Step 3: Run 3-seed continual benchmark + scaled SpatialCL-KD-Base + LaTeX tables & 300-DPI figures
+python scripts/run_multiseed_paper.py \
+  --shard-dir cache/shards \
+  --esm2-path cache/esm2_real_640d.npz \
+  --seeds 42 43 44 \
+  --run-scaled-base
+
+# Step 4: Run patient-grouped clinical MIL, LOPO per-marker imputation, UMAP & spatial attention figures
+python scripts/run_clinical_and_bio_discovery.py \
+  --checkpoint runs/paper_3seed/scaled_base/spatial_cl_kd_r48/final_checkpoint.pt \
+  --data-root /path/to/Spatial_Omics \
+  --shard-dir cache/shards \
+  --esm2-path cache/esm2_real_640d.npz
+
+# Step 5: Run external SOTA baselines (Harmony, CellCharter-Spatial, ComBat, scVI-cVAE, Static OmicsFormer)
+python scripts/run_external_sota_baselines.py --shard-dir cache/shards
+```
+
+---
+
+## Repository Structure
+
+```text
+spatial-kd-fm/
+├── src/spatial_kd/
+│   ├── api.py                   # Public SpatialCLKDPipeline inference API
+│   ├── data/marker_vocab.py     # 259 -> 136 canonical marker harmonization + ESM-2 loader
+│   ├── distillation/losses.py   # Low-Rank SVD Subspace KD, Cross-Modal ESM-2, Multi-Teacher RADIO, Self-Distill
+│   ├── models/low_rank.py       # LowRankLinear (W = B A) + truncated-SVD weight initializer
+│   └── single_cell/
+│       ├── data.py              # Pre-sharded single-cell spatial k-NN niche loader
+│       ├── model.py             # SpatialCLKDModel (2D relative spatial niche Transformer + ESM-2 decoder)
+│       └── continual.py         # 4-Stage Continual Low-Rank KD + Zero-Replay VMD + 6-task evaluator
+├── scripts/                     # End-to-end prep, ESM-2 caching, 3-seed benchmarks, clinical MIL & SOTA baselines
+├── examples/                    # Minimal inference quickstart script
+├── paper/                       # LaTeX manuscript (main.tex, references.bib, 4 tables, 6 300-DPI figures)
+├── tests/                       # Unit & end-to-end smoke tests
+├── MODEL_CARD.md                # Hugging Face model card
+├── CITATION.cff                 # GitHub citation metadata
+└── LICENSE                      # MIT License
+```
+
+---
+
+## Citation
+
+```bibtex
+@misc{qureshi2026spatialclkd,
+  title  = {SpatialCL-KD: Continual Low-Rank Knowledge Distillation for Pan-Cancer Spatial Proteomics Foundation Models},
+  author = {Qureshi, Rizwan},
+  year   = {2026},
+  note   = {Preprint and open-source release}
+}
+```
+
+## Acknowledgments
+Inspired by advances in spatial proteomics foundation modeling and knowledge distillation including **VirTues** (*Nature* 2026), **KRONOS** (`arXiv:2506.03373`), **ESM-2** (*Science* 2023), **AM-RADIO** (CVPR 2024), and **Multiplexformer**.

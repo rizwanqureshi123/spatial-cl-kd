@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "SpatialCL-KD: Continual Low-Rank Knowledge Distillation for Pan-Cancer Spatial Proteomics Foundation Models"
+message: "If you use SpatialCL-KD in your research, please cite this repository."
+type: software
+authors:
+  - family-names: Qureshi
+    given-names: Rizwan
+version: "0.2.0"
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/rizwanqureshi123/spatial-cl-kd"
+keywords:
+  - spatial-proteomics
+  - foundation-models
+  - continual-learning
+  - knowledge-distillation
+  - low-rank-adaptation
+  - tumor-microenvironment
+  - esm-2

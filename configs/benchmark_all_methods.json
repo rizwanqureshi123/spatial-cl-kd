@@ -1,0 +1,83 @@
+{
+  "seed": 42,
+  "output_dir": "runs/benchmark_all_methods",
+  "data": {
+    "use_synthetic": true,
+    "num_cohorts": 11,
+    "ldo_cohorts": 2,
+    "samples_per_cohort": 64,
+    "image_size": 32,
+    "patch_size": 8,
+    "max_markers_per_step": 16
+  },
+  "training": {
+    "epochs": 8,
+    "batch_size": 16,
+    "grad_accum_steps": 2,
+    "lr": 3e-4,
+    "weight_decay": 0.05,
+    "amp": true,
+    "grad_checkpointing": false
+  },
+  "student_base": {
+    "d_model": 192,
+    "depth": 4,
+    "num_heads": 6,
+    "mlp_ratio": 3.0,
+    "dropout": 0.1
+  },
+  "teacher_base": {
+    "d_model": 384,
+    "depth": 6,
+    "num_heads": 6,
+    "mlp_ratio": 4.0
+  },
+  "experiments": [
+    {
+      "name": "01_baseline_mae",
+      "kd_mode": "baseline_mae",
+      "low_rank_backbone": false
+    },
+    {
+      "name": "02_compression_fullrank",
+      "kd_mode": "compression",
+      "low_rank_backbone": false
+    },
+    {
+      "name": "03_multi_teacher_radio",
+      "kd_mode": "multi_teacher",
+      "low_rank_backbone": false
+    },
+    {
+      "name": "04_cross_modal_esm2",
+      "kd_mode": "cross_modal",
+      "low_rank_backbone": false
+    },
+    {
+      "name": "05_self_distill_dino_jepa",
+      "kd_mode": "self_distill",
+      "low_rank_backbone": false
+    },
+    {
+      "name": "06a_low_rank_kd_r32",
+      "kd_mode": "low_rank_kd",
+      "kd_rank": 32,
+      "low_rank_backbone": true,
+      "backbone_rank_ratio": 0.5
+    },
+    {
+      "name": "06b_low_rank_kd_r64",
+      "kd_mode": "low_rank_kd",
+      "kd_rank": 64,
+      "low_rank_backbone": true,
+      "backbone_rank_ratio": 0.5
+    },
+    {
+      "name": "07_hybrid_low_rank_all",
+      "kd_mode": "hybrid_low_rank",
+      "kd_rank": 64,
+      "low_rank_backbone": true,
+      "backbone_rank_ratio": 0.5
+    }
+  ]
+}

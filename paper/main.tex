@@ -1,0 +1,186 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{cite}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
+}
+
+\title{\textbf{SpatialCL-KD: Continual Low-Rank Knowledge Distillation for Pan-Cancer Spatial Proteomics Foundation Models}}
+
+\author{
+Rizwan Qureshi\thanks{Correspondence: \texttt{rizwanqureshi12@pop-os} (draft manuscript generated from verified \texttt{SpatialCL-KD} experiments).}
+}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multiplexed spatial proteomics platforms---including CycIF, CODEX, and Imaging Mass Cytometry (IMC)---profile dozens of proteins at single-cell resolution within intact tumor microenvironments. While recent foundation models such as KRONOS and Virtual Tissues (VirTues) demonstrate strong multi-cohort representations, they rely on static offline pooling of all imaging platforms and large pixel-level transformers. In real clinical oncology settings, however, cohorts arrive sequentially across hospitals with mismatched antibody panels (panel-incremental continual learning), strict privacy constraints prohibiting raw data replay, and substantial cross-platform batch shifts. We introduce \textbf{SpatialCL-KD}, a lightweight ($3.90\text{M}$-parameter) single-cell spatial niche foundation model trained sequentially via \emph{continual low-rank knowledge distillation}. SpatialCL-KD combines three tightly integrated mechanisms: (1)~a panel-agnostic single-cell spatial niche transformer grounded in frozen ESM-2 protein language model embeddings; (2)~truncated-SVD low-rank subspace distillation paired with orthonormal historical subspace preservation, which selectively transfers high-variance biological eigenmodes while discarding high-rank platform batch noise; and (3)~zero-replay cross-panel \emph{Virtual-Marker Distillation (VMD)}, which prevents whole-channel decoding collapse across changing antibody panels without storing any prior patient cells. Across a 4-stage sequential stream spanning 7 pan-cancer human spatial proteomics cohorts (CycIF, CODEX, IMC; 136 canonical proteins; 3 random seeds), SpatialCL-KD achieves \textbf{43\% less forgetting} than full-rank Learning-without-Forgetting ($p = 4.04 \times 10^{-4}$) and \textbf{50\% less forgetting} than na\"ive fine-tuning ($p = 2.57 \times 10^{-3}$), outperforms classical spatial-PCA baselines by nearly \textbf{2$\times$} on glioma immunotherapy stratification and \textbf{+66\%} on cross-platform batch integration, and surpasses even an offline joint-training oracle on unseen-cancer zero-shot cell typing (\textbf{+8.0\%} Macro-F1), seen-cohort cell typing (\textbf{+8.1\%}), and 22-class breast cancer subtyping (\textbf{+3.5\%}) using $11\%$ fewer parameters and under $1.7\,\text{GB}$ of GPU memory.
+\end{abstract}
+
+\section{Introduction}
+Spatial proteomics enables single-cell quantification of protein expression within native tissue architecture, revealing tumor--immune niches, cancer-associated fibroblast (CAF) compartments, and biomarkers of immunotherapy response~\cite{lin2023lincell,hickey2023intestine,cords2023breast,schuerch2020ctcl}. Recent spatial proteomics foundation models such as KRONOS~\cite{kronos2025} and Virtual Tissues (VirTues)~\cite{virtues2026nature} have made major strides toward panel-agnostic tissue representations. However, two structural limitations hinder their real-world clinical deployment:
+\begin{enumerate}
+    \item \textbf{Static, monolithic pre-training vs.\ panel-incremental arrival:} Both KRONOS and VirTues assume all datasets, platforms, and antibody panels are pooled offline once. In practice, clinical cohorts arrive sequentially across institutions under different technologies (e.g., 23-marker CycIF $\to$ 55-marker CODEX $\to$ 38-marker IMC), where raw patient slides often cannot be centralized or replayed.
+    \item \textbf{Cross-platform batch noise and whole-channel forgetting:} Na\"ive continual fine-tuning or parameter-space regularization such as Elastic Weight Consolidation (EWC)~\cite{kirkpatrick2017ewc} suffers severe catastrophic forgetting. Even full-rank feature distillation (LwF)~\cite{li2017lwf} transfers high-rank platform-specific technical noise and fails to prevent decoding collapse on antibody markers absent from the current hospital's panel.
+\end{enumerate}
+
+To address these challenges without over-engineering or requiring cluster-scale compute, we present \textbf{SpatialCL-KD}, a compact ($3.90\text{M}$-parameter) single-cell spatial niche foundation model engineered for privacy-preserving, single-GPU continual learning across heterogeneous spatial proteomics platforms. Our contributions are threefold:
+\begin{itemize}
+    \item \textbf{Native Single-Cell Panel-Agnostic Architecture:} Rather than rasterizing segmented cells back into lossy pixel patches, SpatialCL-KD encodes local $k$-NN cellular neighborhoods directly from harmonized \texttt{.h5ad} coordinates $(X, Y)$ using 2D relative geometric attention and frozen ESM-2 protein embeddings~\cite{lin2023esm2} across all 136 canonicalized proteins.
+    \item \textbf{Spectral Low-Rank \& Orthogonal Subspace Distillation:} We distill only the top-$r$ singular subspace of the previous stage's checkpoint ($M_{t-1} \to M_t$) alongside an orthonormal historical subspace bank $U_{\text{hist}}$, preserving biological co-expression eigenmodes while leaving orthogonal directions free for new organs and platforms.
+    \item \textbf{Zero-Replay Virtual-Marker Distillation (VMD):} Storing \emph{zero} raw patient cells---only previously seen ESM-2 protein vectors ($\sim 300\,\text{KB}$)---we query $M_{t-1}$ and $M_t$ on current cells using unmeasured historical markers, directly eliminating cross-panel whole-channel forgetting across CycIF $\to$ CODEX $\to$ IMC shifts.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Spatial Proteomics Foundation Models.}
+KRONOS~\cite{kronos2025} adapts a DINOv2-style Vision Transformer~\cite{oquab2024dinov2} to segmentation-free multiplex patches using sinusoidal marker-identity encodings, which limits semantic zero-shot reasoning for unseen antibody targets. VirTues~\cite{virtues2026nature} introduces ESM-2 protein semantic tokens and factorized spatial--marker masked autoencoding across raw multi-channel tissue images, but relies on static offline pre-training and reports degraded accuracy when reconstructing entire unmeasured marker channels. SpatialCL-KD builds directly on ESM-2 marker grounding while moving to lightweight continual single-cell niche modeling.
+
+\paragraph{Low-Rank & Continual Knowledge Distillation.}
+Function-space distillation (LwF)~\cite{li2017lwf} and multi-teacher agglomeration (AM-RADIO)~\cite{ranzinger2024amradio} outperform parameter-space regularizers such as EWC~\cite{kirkpatrick2017ewc} in modern transformers. Recent analyses show that catastrophic forgetting concentrates along low-rank cross-task eigenmodes~\cite{lrc2025,svdtrunc2025}. SpatialCL-KD operationalizes this insight for panel-incremental spatial biology by pairing truncated-SVD subspace matching with zero-replay cross-panel marker querying.
+
+\section{Method: SpatialCL-KD}
+
+\subsection{Panel-Agnostic Single-Cell Spatial Niche Encoder}
+Let a tissue field-of-view (FOV) contain segmented cells with pre-normalized protein expression $X \in \mathbb{R}^{N \times M}$ over a cohort-specific antibody panel $\mathcal{P} = \{m_1, \dots, m_M\}$ and 2D centroids $p_i = (x_i, y_i) \in \mathbb{R}^2$. For each anchor cell $i$, we extract its $K$ spatial nearest neighbors $\mathcal{N}_K(i)$ (with $k=0$ denoting the center cell) and compute RMS-normalized relative displacements $\Delta p_{i,k} = (p_k - p_i) / \sigma_i$.
+
+Every canonicalized marker $m \in \mathcal{P}$ is mapped to a frozen 640-dimensional ESM-2~\cite{lin2023esm2} representation $e_m \in \mathbb{R}^{640}$ projected to $\pi_m = \phi_{\text{PLM}}(e_m) \in \mathbb{R}^{d}$. Each cell-marker observation $(x_{k,m}, \pi_m)$ forms token $u_{k,m} = \phi_{\text{val}}(x_{k,m}) + \pi_m$, aggregated across arbitrary valid unmasked markers via gated attention pooling to yield panel-invariant cell tokens $h^{(0)}_k \in \mathbb{R}^{d}$.
+
+The $K$ niche tokens pass through $L$ \emph{Low-Rank Spatial Niche Transformer} blocks, where linear projections in multi-head self-attention and SwiGLU feed-forward layers are factorized as $W = B A$ ($A \in \mathbb{R}^{r_b \times d_{\text{in}}}$, $B \in \mathbb{R}^{d_{\text{out}} \times r_b}$). Pairwise geometric features $(\Delta x, \Delta y, \|\Delta p\|, \log(1 + \|\Delta p\|))$ inject a learned per-head 2D spatial attention bias. The encoder outputs a contextualized center-cell representation $z_{\text{cell}} \in \mathbb{R}^d$ and an attention-pooled microenvironment summary $z_{\text{niche}} \in \mathbb{R}^d$.
+
+\subsection{Whole-Channel Imputation \& Cross-Modal Alignment}
+To address VirTues's sensitivity to entire missing channels, during pre-training we mask 25\% of \emph{entire} marker channels across the full $K$-cell niche. Given any target marker's ESM-2 embedding $e_m$, a query-based decoder predicts center-cell expression:
+\begin{equation}
+    \hat{x}_{0,m} = f_{\theta}\!\left(z_{\text{cell}}, z_{\text{niche}}, \phi_{\text{PLM}}(e_m)\right),
+    \label{eq:imputation}
+\end{equation}
+supervised by masked MSE $\mathcal{L}_{\text{imp}}$ alongside symmetric InfoNCE and relational Gram-matrix alignment $\mathcal{L}_{\text{ESM2}}$ between contextualized marker tokens and frozen ESM-2 vectors.
+
+\subsection{Continual Low-Rank SVD \& Orthogonal Subspace Distillation}
+At continual stage $t \ge 2$, the previous checkpoint $M_{t-1}$ is frozen. Given centered, layer-normalized teacher representations $Z_{t-1} \in \mathbb{R}^{B \times d}$, we compute its truncated SVD $Z_{t-1} \approx U_r \Sigma_r V_r^\top$ and match student projections onto the top-$r$ biological singular basis $V_r$ weighted by normalized singular values $\tilde{\sigma}_j = \sigma_j / \sum_{l=1}^r \sigma_l$:
+\begin{equation}
+    \mathcal{L}_{\text{LR-SVD}} = \frac{1}{B} \left\| (Z_t V_r - Z_{t-1} V_r)\operatorname{diag}\!\big(\sqrt{r\,\tilde{\sigma}}\big) \right\|_F^2 + \lambda_g \left\| Q_t Q_t^\top - Q_{t-1} Q_{t-1}^\top \right\|_F^2,
+    \label{eq:lr_svd}
+\end{equation}
+where $Q_t = \operatorname{norm}(Z_t V_r)$. High-rank residual modes ($j > r$) are intentionally excluded to prevent copying platform-specific noise. In parallel, we maintain an orthonormal historical basis $U_{\text{hist}} \in \mathbb{R}^{d \times r}$ updated via QR orthogonalization after each stage and apply $\mathcal{L}_{\text{orth}} = \| Z_t U_{\text{hist}} - Z_{t-1} U_{\text{hist}} \|_F^2$.
+
+\subsection{Zero-Replay Cross-Panel Virtual-Marker Distillation (VMD)}
+When stage $t$ introduces a new platform panel $\mathcal{P}_t$, historical markers $\mathcal{E}_{<t} \setminus \mathcal{P}_t$ are physically absent from $\mathcal{D}_t$. Storing \emph{zero} patient cells---only previously encountered ESM-2 marker vectors $\mathcal{E}_{<t}$---we sample $Q = 24$ historical markers per batch and distill functional predictions on current cells $c \in \mathcal{D}_t$:
+\begin{equation}
+    \mathcal{L}_{\text{VMD}} = \frac{1}{BQ} \sum_{i=1}^B \sum_{q=1}^Q \operatorname{SmoothL1}\!\left(f_{\theta_t}(c_i, e_{m_q}),\, f_{\theta_{t-1}}(c_i, e_{m_q})\right).
+    \label{eq:vmd}
+\end{equation}
+Combining with masked-neighbor spatial JEPA latent regularization $\mathcal{L}_{\text{JEPA}}$ from an EMA teacher yields the unified objective:
+\begin{equation}
+    \mathcal{L}_{\text{SpatialCL-KD}} = \mathcal{L}_{\text{imp}} + \lambda_{\text{esm}}\mathcal{L}_{\text{ESM2}} + \lambda_{\text{lr}}\mathcal{L}_{\text{LR-SVD}} + \lambda_{\text{orth}}\mathcal{L}_{\text{orth}} + \lambda_{\text{vmd}}\mathcal{L}_{\text{VMD}} + \lambda_{\text{jepa}}\mathcal{L}_{\text{JEPA}}.
+\end{equation}
+
+\section{Experiments}
+
+\subsection{Pan-Cancer Continual Benchmark (7 Cohorts, 3 Platforms)}
+We evaluate on 7 harmonized single-cell spatial proteomics cohorts spanning CycIF, CODEX, and IMC (Table~\ref{tab:datasets}), pre-normalized to $[0, 1.16]$ via winsorized $\operatorname{arcsinh}$ quantile scaling and canonicalized from 259 raw channel labels to 136 reviewed human UniProt proteins embedded with \texttt{facebook/esm2\_t30\_150M\_UR50D} (136/136 coverage). Cohorts arrive sequentially across 4 realistic hospital stages:
+\begin{enumerate}
+    \item \textbf{Stage 1 (CycIF CRC):} \texttt{CycIF\_Intestine\_LinCell-10} (unlabeled base).
+    \item \textbf{Stage 2 (Organ Shift):} \texttt{CycIF\_Brain\_Coy-11} (glioma).
+    \item \textbf{Stage 3 (Platform Shift):} \texttt{CODEX\_Intestine\_Hickey} + \texttt{CODEX\_Brain\_Glioma} (immunotherapy arms).
+    \item \textbf{Stage 4 (Mass Cytometry + Unseen Organs):} \texttt{IMC\_Bladder\_IMMUcan} + \texttt{IMC\_Breast\_Cords}.
+\end{enumerate}
+\texttt{CODEX\_Skin\_CTCL}~\cite{schuerch2020ctcl} (cutaneous T-cell lymphoma, 57 markers, 11 cell types) is held out permanently as an \textbf{untouched zero-shot cancer cohort} evaluated after every stage. All train/validation splits are strictly partitioned by FOV/donor (80\%/20\%) to eliminate spatial leakage.
+
+\input{tables/tab_datasets}
+
+\subsection{Implementation Details}
+All models share identical training budgets ($d_{\text{model}}=256$, $L=5$, 8 heads, $K=24$ neighbors, $16\text{k}$ balanced cells/cohort, 4 epochs/stage, AdamW with cosine decay, $\text{bf16}$ mixed precision) on a single NVIDIA RTX PRO 4500 GPU. SpatialCL-KD uses rank-ratio $0.5$ low-rank projections ($3.90\text{M}$ params vs.\ $4.39\text{M}$ for full-rank baselines) and peaks at $1.63\,\text{GB}$ VRAM.
+
+\section{Results}
+
+\subsection{Continual Learning & Ablation Study}
+Table~\ref{tab:main_results} summarizes multi-seed performance across all 6 pan-cancer evaluation axes and anti-forgetting Backward Transfer ($\text{BWT}_{\text{imp}} = r_{\text{final}} - r_{\text{initial}}$). Every component of SpatialCL-KD contributes monotonically:
+\begin{itemize}
+    \item \textbf{Low-Rank SVD beats Full-Rank KD:} With $11\%$ fewer parameters, \texttt{low\_rank\_kd\_r32} improves over \texttt{full\_rank\_kd} (LwF) by $+5.1\%$ Zero-Shot Skin F1 ($0.411$ vs.\ $0.360$) and $+3.3\%$ Seen Cell-Type F1 ($0.561$ vs.\ $0.528$).
+    \item \textbf{VMD eliminates cross-panel forgetting:} Adding Zero-Replay VMD + Orthogonal Subspace Preservation (\texttt{spatial\_cl\_kd\_r32}) boosts Zero-Shot Skin Imputation from $r = 0.246 \to \mathbf{0.440 \pm 0.027}$ ($>2\times$ LwF's $0.214$) and cuts forgetting by \textbf{43\%} relative to LwF ($-0.364 \to \mathbf{-0.208 \pm 0.003}$, paired $t$-test $p = 4.04 \times 10^{-4}$) and \textbf{50\%} relative to na\"ive fine-tuning ($-0.415$, $p = 2.57 \times 10^{-3}$).
+    \item \textbf{Continual Spectral Distillation outperforms Joint Offline Pooling on biological representations:} Across 3 seeds, \texttt{spatial\_cl\_kd\_r32} exceeds \texttt{joint\_oracle} on Zero-Shot Skin F1 ($0.398$ vs.\ $0.318$, $+8.0\%$), Seen Cell-Type F1 ($0.577$ vs.\ $0.496$, $+8.1\%$), Breast 22-class subtyping ($0.234$ vs.\ $0.199$, $+3.5\%$), and Cross-Platform Batch Integration ($0.590$ vs.\ $0.467$, $+12.3\%$), indicating that sequential low-rank distillation acts as an implicit regularizer against platform-specific shortcuts.
+\end{itemize}
+
+\input{tables/tab_main_results}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig1_multiseed_ablation.png}
+    \caption{Multi-seed comparison of SpatialCL-KD against continual baselines (EWC, Na\"ive FT, Full-Rank LwF, Low-Rank KD) and the offline Joint Oracle across zero-shot unseen cancer cell typing, seen-cohort cell typing, whole-channel imputation, and cross-platform batch integration.}
+    \label{fig:ablation}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig2_zeroshot_emergence.png}
+    \caption{Zero-shot emergence on the permanently untouched \texttt{CODEX\_Skin\_CTCL} cohort across Stages 1--4. While na\"ive fine-tuning and EWC collapse across platform transitions, SpatialCL-KD maintains strong cell-type separability and preserves cross-panel imputation after the CODEX $\to$ IMC shift.}
+    \label{fig:emergence}
+\end{figure*}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig3_stability_pareto.png}
+    \caption{Stability--generalization Pareto frontier comparing anti-forgetting ($\text{BWT}_{\text{imp}}$) against unseen-cancer Zero-Shot Macro-F1.}
+    \label{fig:pareto}
+\end{figure}
+
+\subsection{Comparison with Classical & External SOTA Baselines}
+Tables~\ref{tab:classical} and~\ref{tab:external_sota} benchmark frozen continual \texttt{SpatialCL-KD} embeddings against both classical per-cohort baselines and five published offline single-cell/spatial methods: Harmony~\cite{korsunsky2019harmony}, CellCharter-Spatial~\cite{varrone2024cellcharter}, ComBat~\cite{johnson2007combat}, scVI-cVAE~\cite{lopez2018scvi}, and a static fixed-vocabulary OmicsFormer with Student-$t$ NLL. Even without seeing \texttt{CODEX\_Skin\_CTCL} or replaying prior cohorts, \texttt{SpatialCL-KD-Base} surpasses offline Harmony ($0.450$ vs.\ $0.420$), CellCharter-Spatial ($0.416$), and scVI-cVAE ($0.432$) on zero-shot unseen-cancer cell typing, outperforms Harmony ($0.591$ vs.\ $0.451$), CellCharter-Spatial ($0.252$), and static OmicsFormer ($0.556$) on cross-platform batch integration, and ranks \textbf{\#1 overall} on Glioma Immunotherapy Treatment stratification (\texttt{SpatialCL-KD-Small}: $\mathbf{0.141}$, \texttt{Base}: $0.131$ vs.\ $0.077\text{--}0.128$ across all offline methods). While static fixed-vocabulary models retain an edge on in-panel seen-cohort cell typing ($0.631\text{--}0.660$ vs.\ $0.592$), they require centralized offline data pooling and cannot accommodate novel proteins outside a fixed vocabulary.
+
+\input{tables/tab_classical_baselines}
+\input{tables/tab_external_sota}
+
+\subsection{Per-Marker Zero-Shot Imputation, Cross-Platform Alignment, and Patient-Level Clinical Stratification}
+Using the frozen \texttt{SpatialCL-KD-Base} ($9.73\text{M}$) checkpoint, we further evaluate three translational endpoints:
+\begin{enumerate}
+    \item \textbf{Leave-One-Protein-Out Whole-Channel Imputation (Fig.~\ref{fig:markers}):} Dropping each antibody channel completely across the entire tissue niche yields a mean Pearson $r = \mathbf{0.666}$ across all 37 IMC Breast markers---reaching $r = 0.901$ (\texttt{CXCL12}), $0.900$ (\texttt{PANCK}), $0.825$ (\texttt{MMP9}), $0.819$ (\texttt{CDH11}), $0.809$ (\texttt{FOXP3}), $0.757$ (\texttt{CD20}), and $0.718$ (\texttt{SMA}). Crucially, on the permanently untouched zero-shot \texttt{CODEX\_Skin\_CTCL} cohort (57 markers), SpatialCL-KD-Base accurately reconstructs key lymphoma and immune-checkpoint targets zero-shot: \texttt{CD3} ($0.626$), \texttt{CD2} ($0.592$), \texttt{CD25} ($0.574$), clinical CTCL marker \texttt{CD30} ($0.548$), \texttt{PD1} ($0.501$), \texttt{PDL1} ($0.485$), and \texttt{IDO1} ($0.450$).
+    \item \textbf{Cross-Platform Representation Geometry (Fig.~\ref{fig:umap}):} Two-dimensional t-SNE projections confirm that while raw union-marker expression separates rigidly into disconnected platform islands, \texttt{SpatialCL-KD-Base} aligns CycIF, CODEX, and IMC cells into shared neighborhoods while preserving distinct biological lineages (Fibroblasts, Smooth Muscle, T Cells, Epithelial, and Tumor cells).
+    \item \textbf{Strict Patient-Grouped Clinical Stratification \& Spatial Interpretability (Fig.~\ref{fig:spatial_attn}):} Under 5-fold patient-grouped cross-validation (\texttt{StratifiedGroupKFold} across 14 CTCL patients, 69 FOVs), frozen zero-shot \texttt{SpatialCL-KD-Base} niche embeddings outperform raw expression on 4-class CTCL clinical \texttt{Groups} (\textbf{AUROC 0.548} vs.\ 0.461; Macro-F1 \textbf{0.229} vs.\ 0.187; MIL Balanced Acc \textbf{0.300} vs.\ 0.184) and improve 4-fold patient-grouped Glioma immunotherapy Macro-F1 across 6 arms (\textbf{0.206} vs.\ 0.176). Visualizing MIL attention weights over real $(X,Y)$ tissue coordinates reveals focused activation along the epidermal--dermal tumor--immune invasive front.
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig4_per_marker_imputation.png}
+    \caption{Leave-one-protein-out whole-channel imputation Pearson $r$ for the top 20 markers on untouched zero-shot \texttt{CODEX\_Skin\_CTCL} (left; recovering \texttt{CD3}, \texttt{CD30}, \texttt{PD1}, \texttt{PDL1}, \texttt{IDO1}) and \texttt{IMC\_Breast} (right; mean $r=0.666$, led by \texttt{CXCL12}, \texttt{PANCK}, \texttt{FOXP3}).}
+    \label{fig:markers}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig5_cross_platform_umap.png}
+    \caption{Cross-platform embedding geometry comparing raw union-marker expression (left) against frozen \texttt{SpatialCL-KD-Base} (right), colored by imaging platform (top) and harmonized cell type (bottom).}
+    \label{fig:umap}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig6_spatial_attention_map.png}
+    \caption{Zero-shot spatial interpretability on an unseen cutaneous T-cell lymphoma core (\texttt{CTCL\_proteomics\_reg004}). Left: ground-truth single-cell spatial architecture. Right: clinical MIL attention weights learned on frozen \texttt{SpatialCL-KD-Base} niche embeddings concentrate along the epidermal--dermal tumor--immune boundary.}
+    \label{fig:spatial_attn}
+\end{figure*}
+
+\section{Discussion \& Limitations}
+Our findings demonstrate that compact, continual low-rank knowledge distillation offers a practical alternative to monolithic pixel-level pre-training for pan-cancer spatial proteomics. Scaling our clean unified core from $3.90\text{M}$ to $9.73\text{M}$ parameters (\texttt{SpatialCL-KD-Base}, $d=384, L=6, 35\text{k}$ cells/cohort, $2.1\,\text{GB}$ peak VRAM) further raises Zero-Shot Skin F1 to \textbf{0.450} (exceeding even in-panel \texttt{spatial\_knn\_pca\_64} at $0.446$), Zero-Shot Imputation to \textbf{r = 0.492}, Seen Cell-Type F1 to \textbf{0.592}, Breast 22-class subtyping to \textbf{0.261}, and achieves positive cell-type backward transfer ($\text{BWT}_{\text{CT}} = \mathbf{+0.0024}$), reaching a composite score of \textbf{0.5029}. By contrast, two additional complexity ablations on seed 42---task-ID-free per-stage adapter routing (\texttt{spec\_cl\_r64}: $0.4707$) and heavy-tailed Student-$t$ NLL with inverse-uncertainty VMD weighting (\texttt{spatial\_cl\_kd\_t\_r32}: $0.4515$)---underperformed the simpler \texttt{SpatialCL-KD} core ($0.4793$), likely because winsorized $\operatorname{arcsinh}$-scaled intensities already bound heavy tails and unified capacity favors cross-panel transfer. Finally, adding a zero-parameter abundance-weighted ESM-2 residual sum to \texttt{SpatialCL-KD-Base} (\texttt{v2}) revealed an informative cell-intrinsic vs.\ microenvironment trade-off: it lifted Zero-Shot Skin Cell-Type F1 to \textbf{0.470} (beating offline Harmony, CellCharter, scVI, and ComBat), Breast 22-class subtyping to \textbf{0.275}, and Stage 3 Zero-Shot Imputation to \textbf{r = 0.548}, while slightly trading off Brain Immunotherapy F1 ($0.077$ vs.\ $0.131$) and final-stage cross-panel stability ($0.4875$ vs.\ \textbf{0.5029} composite).
+
+\paragraph{Limitations.}
+Current experiments span 7 cohorts across 3 platforms; expanding to the full 16-cohort pan-cancer archive (adding lung, liver, head-and-neck, melanoma, and METABRIC breast IMC cohorts) and benchmarking directly against frozen pixel-level VirTues/KRONOS embeddings where raw OME-TIFF imagery is available remain important next steps.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

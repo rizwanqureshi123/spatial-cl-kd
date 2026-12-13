@@ -1,0 +1,41 @@
+{
+  "esm2_embeddings_path": "artifacts/esm2_marker_embeddings.npz",
+  "patch_size": 64,
+  "stride": 64,
+  "normalization": "arcsinh_zscore",
+  "arcsinh_cofactor": 5.0,
+  "datasets": [
+    {
+      "name": "cohort_01_imc_tnbc",
+      "platform": "IMC",
+      "split": "train",
+      "format": "npz_patches",
+      "path": "/data/spatial/cohort_01_imc_tnbc",
+      "markers": ["CD3", "CD4", "CD8A", "CD20", "CD68", "PANCK", "SMA", "KI67", "PDL1", "FOXP3", "VIM", "ECAD"]
+    },
+    {
+      "name": "cohort_02_codex_crc",
+      "platform": "CODEX",
+      "split": "train",
+      "format": "ometiff",
+      "path": "/data/spatial/cohort_02_codex_crc",
+      "markers": ["CD3", "CD8A", "CD20", "CD31", "CD45", "CD68", "PANCK", "KI67", "PD1", "PDL1", "SMA", "HLADR"]
+    },
+    {
+      "name": "cohort_10_mibi_ldo_val",
+      "platform": "MIBI",
+      "split": "val_ldo",
+      "format": "h5ad",
+      "path": "/data/spatial/cohort_10_mibi_ldo.h5ad",
+      "markers": ["CD3", "CD4", "CD8A", "CD45", "CD68", "PANCK", "PDL1", "IDO1", "LAG3", "SMA"]
+    },
+    {
+      "name": "cohort_11_cycif_ldo_test",
+      "platform": "CyCIF",
+      "split": "test_ldo",
+      "format": "ometiff",
+      "path": "/data/spatial/cohort_11_cycif_ldo",
+      "markers": ["CD3", "CD8A", "CD20", "CD68", "ECAD", "PANCK", "KI67", "PCNA", "SMA", "VIM"]
+    }
+  ]
+}

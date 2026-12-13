@@ -1,0 +1,45 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Large data, shards, caches, model checkpoints & logs (root-level only)
+/data/
+/cache/
+/runs/
+/artifacts/
+/checkpoints/
+*.h5ad
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+*.ome.tif
+*.tif
+*.tiff
+*.zarr
+*.log
+*.zip
+
+# LaTeX build outputs
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS & editor clutter
+.DS_Store
+.vscode/
+.idea/
+*.swp

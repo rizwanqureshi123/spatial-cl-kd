@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Pan-cancer single-cell spatial proteomics cohorts used in the 4-stage continual benchmark (136 canonical human proteins mapped to ESM-2 640-d embeddings). Train/validation splits are strictly partitioned by FOV/donor (80\%/20\%).}
+\label{tab:datasets}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrcl}
+\toprule
+Continual Stage & Cohort Identifier & Platform & Markers & FOVs & Ground-Truth Supervision / Role \\
+\midrule
+Stage 1 & \texttt{CycIF\_Intestine\_LinCell-10} & CycIF & 23 & 41 & Unlabeled CRC whole-slide base pre-training \\
+Stage 2 & \texttt{CycIF\_Brain\_Coy-11} & CycIF & 33 & 204 & Unlabeled glioma organ-shift pre-training \\
+Stage 3 & \texttt{CODEX\_Intestine\_Hickey-35} & CODEX & 45 & 64 & 12 harmonized \texttt{CellType} classes (healthy comparator) \\
+Stage 3 & \texttt{CODEX\_Brain\_Glioma} & CODEX & 55 & 58 & Immunotherapy \texttt{Treatment} arms (\texttt{Ipi+aCD47}, \texttt{Nivo+aCD47}, \texttt{aCD47}, \texttt{GBM}) \\
+Stage 4 & \texttt{IMC\_Bladder\_ElingSchulz-28} & IMC & 38 & 32 & 9 harmonized \texttt{CellType} classes (IMMUcan) \\
+Stage 4 & \texttt{IMC\_Breast\_Cords-33} & IMC & 37 & 31 & 4 coarse \texttt{CellType} + 22 fine \texttt{cell\_subtype2} phenotypes \\
+\midrule
+Zero-Shot LDO & \texttt{CODEX\_Skin\_CTCL\_Schuerch-16} & CODEX & 57 & 69 & Permanently held-out cancer: 11 \texttt{CellType} + clinical \texttt{Groups} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

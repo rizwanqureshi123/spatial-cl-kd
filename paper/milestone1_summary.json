@@ -1,0 +1,146 @@
+{
+  "skin_ctcl_mil": {
+    "cohort": "CODEX_human_Skin_ctcl_schuerch-16",
+    "label_col": "Groups",
+    "group_col": "Patients",
+    "split_protocol": "StratifiedGroupKFold(k=5, patients=14)",
+    "n_bags": 69,
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "spatial_cl_kd_mil": {
+      "auroc": 0.47414427591509767,
+      "macro_f1": 0.2159090909090909,
+      "balanced_acc": 0.2996894409937888
+    },
+    "spatial_cl_kd_mean": {
+      "auroc": 0.5480232962348681,
+      "macro_f1": 0.2286220043572985,
+      "balanced_acc": 0.23263914261356713
+    },
+    "raw_expression_mean": {
+      "auroc": 0.4614706834234059,
+      "macro_f1": 0.18660938173560895,
+      "balanced_acc": 0.18417975886006577
+    }
+  },
+  "brain_glioma_mil": {
+    "cohort": "CODEX_human_Brain_glioma_f9hfcfyt93-1",
+    "label_col": "Treatment",
+    "group_col": "BTB-ID",
+    "split_protocol": "StratifiedGroupKFold(k=4, patients=7)",
+    "n_bags": 56,
+    "classes": [
+      "D0",
+      "GBM",
+      "Ipi+aCD47",
+      "Nivo",
+      "Nivo+aCD47",
+      "aCD47"
+    ],
+    "spatial_cl_kd_mil": {
+      "auroc": 0.40551184926184924,
+      "macro_f1": 0.14503579209461562,
+      "balanced_acc": 0.15782828282828285
+    },
+    "spatial_cl_kd_mean": {
+      "auroc": 0.5718803418803419,
+      "macro_f1": 0.20564757303887737,
+      "balanced_acc": 0.21085858585858586
+    },
+    "raw_expression_mean": {
+      "auroc": 0.5818531468531468,
+      "macro_f1": 0.1764281880223909,
+      "balanced_acc": 0.22601010101010102
+    }
+  },
+  "lopo_imputation_skin_mean_r": 0.2794144479231092,
+  "lopo_imputation_breast_mean_r": 0.6663275602701548,
+  "top10_skin_markers": [
+    [
+      "CD3",
+      0.6259760856628418
+    ],
+    [
+      "CD2",
+      0.5922572016716003
+    ],
+    [
+      "MMP12",
+      0.574916422367096
+    ],
+    [
+      "CD25",
+      0.5738022923469543
+    ],
+    [
+      "CD30",
+      0.5481896996498108
+    ],
+    [
+      "CD5",
+      0.5175762176513672
+    ],
+    [
+      "PD1",
+      0.5006160140037537
+    ],
+    [
+      "CD45RO",
+      0.48884135484695435
+    ],
+    [
+      "PDL1",
+      0.4846327602863312
+    ],
+    [
+      "IDO1",
+      0.4501802921295166
+    ]
+  ],
+  "top10_breast_markers": [
+    [
+      "CXCL12",
+      0.9007026553153992
+    ],
+    [
+      "PANCK",
+      0.899616539478302
+    ],
+    [
+      "MMP9",
+      0.8245658278465271
+    ],
+    [
+      "CDH11",
+      0.818749725818634
+    ],
+    [
+      "FOXP3",
+      0.8088531494140625
+    ],
+    [
+      "CD146",
+      0.7623881697654724
+    ],
+    [
+      "CD20",
+      0.7574360966682434
+    ],
+    [
+      "VIM",
+      0.7534056305885315
+    ],
+    [
+      "CD10",
+      0.7477260231971741
+    ],
+    [
+      "SMA",
+      0.7184368968009949
+    ]
+  ]
+}

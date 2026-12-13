@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatial-cl-kd"
+version = "0.2.0"
+description = "SpatialCL-KD: Continual Low-Rank Knowledge Distillation for Pan-Cancer Spatial Proteomics Foundation Models"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Rizwan Qureshi" },
+]
+keywords = [
+    "spatial-proteomics",
+    "foundation-models",
+    "continual-learning",
+    "knowledge-distillation",
+    "low-rank",
+    "esm-2",
+    "oncology",
+]
+dependencies = [
+    "torch>=2.2.0",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.3.0",
+    "anndata>=0.10.0",
+    "tqdm>=4.66.0",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+esm2 = [
+    "transformers>=4.40.0",
+]
+baselines = [
+    "scanpy>=1.10.0",
+    "harmonypy>=0.0.9",
+    "umap-learn>=0.5.5",
+    "leidenalg>=0.10.0",
+]
+imaging = [
+    "tifffile>=2024.2.12",
+    "zarr>=2.16.0",
+    "h5py>=3.10.0",
+    "safetensors>=0.4.2",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

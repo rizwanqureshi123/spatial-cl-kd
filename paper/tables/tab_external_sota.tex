@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Head-to-head comparison against published external single-cell and spatial SOTA baselines on the identical 7-cohort pan-cancer splits. Unlike offline methods that require centralized pooling and fixed marker vocabularies, \texttt{SpatialCL-KD} learns sequentially without raw-data replay and generalizes zero-shot to arbitrary unseen markers via ESM-2.}
+\label{tab:external_sota}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Method & Paradigm & ZS Skin CT F1 & ZS Skin Imp $r$ & Seen CT F1 & Breast Sub2 F1 & Brain Tx F1 & Batch Int \\
+\midrule
+Harmony~\cite{korsunsky2019harmony} & Offline (fixed vocab) & 0.420 & -- & \textbf{0.660} & 0.313 & 0.128 & 0.451 \\
+CellCharter-Spatial~\cite{varrone2024cellcharter} & Offline (fixed vocab) & 0.416 & -- & 0.574 & 0.286 & 0.122 & 0.252 \\
+ComBat~\cite{johnson2007combat} & Offline (fixed vocab) & 0.462 & -- & 0.644 & 0.301 & 0.077 & \textbf{0.733} \\
+scVI-cVAE~\cite{lopez2018scvi} & Offline (fixed vocab) & 0.432 & \textbf{0.528} & 0.643 & \textbf{0.325} & 0.104 & 0.685 \\
+Static OmicsFormer (Student-$t$) & Offline (fixed vocab) & \textbf{0.488} & 0.506 & 0.631 & 0.297 & 0.086 & 0.556 \\
+\midrule
+\textbf{\texttt{SpatialCL-KD-Small} (Ours, 3.9M, 3-seed)} & \textbf{Continual (Zero-Replay, ESM-2)} & $0.398 \pm 0.025$ & $0.440 \pm 0.027$ & $0.577 \pm 0.007$ & $0.234 \pm 0.010$ & $\mathbf{0.141 \pm 0.015}$ & $0.590 \pm 0.010$ \\
+\textbf{\texttt{SpatialCL-KD-Base} (Ours, 9.7M)} & \textbf{Continual (Zero-Replay, ESM-2)} & 0.450 & 0.492 & 0.592 & 0.261 & 0.131 & 0.591 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
