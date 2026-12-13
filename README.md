@@ -57,7 +57,7 @@ All external baselines below were run using their **official published libraries
 
 ---
 
-## Installation
+## Installation:
 
 ```bash
 git clone https://github.com/rizwanqureshi123/spatial-cl-kd.git
