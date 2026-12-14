@@ -140,6 +140,14 @@ python scripts/run_clinical_and_bio_discovery.py \
 
 # Step 5: Run official published external SOTA packages & checkpoints (harmonypy, ComBat, scvi-tools/scArches, cellcharter, novae)
 python scripts/run_real_official_baselines.py --shard-dir cache/shards
+
+# Step 6: Run raw multiplex pixel-image benchmark vs. official pretrained VirTues-SP32 (IMC + CycIF, Table 5, Fig 7)
+python scripts/run_multiplex_image_benchmark.py \
+  --bodenmiller-dir /path/to/bodenmiller_imc \
+  --cycif-dir /path/to/exemplar-001 \
+  --virtues-root /path/to/virtues \
+  --virtues-ckpt /path/to/virtues-sp32/model.safetensors \
+  --esm2-path cache/esm2_real_640d.npz
 ```
 
 ---
@@ -152,14 +160,16 @@ spatial-kd-fm/
 │   ├── api.py                   # Public SpatialCLKDPipeline inference API
 │   ├── data/marker_vocab.py     # 259 -> 136 canonical marker harmonization + ESM-2 loader
 │   ├── distillation/losses.py   # Low-Rank SVD Subspace KD, Cross-Modal ESM-2, Multi-Teacher RADIO, Self-Distill
+│   ├── imaging/model.py         # SpatialCL-KD-Img compact low-rank multiplex pixel-image model (4.37M)
 │   ├── models/low_rank.py       # LowRankLinear (W = B A) + truncated-SVD weight initializer
 │   └── single_cell/
 │       ├── data.py              # Pre-sharded single-cell spatial k-NN niche loader
 │       ├── model.py             # SpatialCLKDModel (2D relative spatial niche Transformer + ESM-2 decoder)
 │       └── continual.py         # 4-Stage Continual Low-Rank KD + Zero-Replay VMD + 6-task evaluator
-├── scripts/                     # End-to-end prep, ESM-2 caching, 3-seed benchmarks, clinical MIL & SOTA baselines
+├── scripts/                     # End-to-end prep, ESM-2 caching, 3-seed benchmarks, clinical MIL, SOTA & VirTues-SP32 image benchmarks
+├── docs/                        # Static GitHub Pages academic project site
 ├── examples/                    # Minimal inference quickstart script
-├── paper/                       # LaTeX manuscript (main.tex, references.bib, 4 tables, 6 300-DPI figures)
+├── paper/                       # LaTeX manuscript (main.tex, references.bib, 5 tables, 7 300-DPI figures)
 ├── tests/                       # Unit & end-to-end smoke tests
 ├── MODEL_CARD.md                # Hugging Face model card
 ├── CITATION.cff                 # GitHub citation metadata

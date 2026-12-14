@@ -69,7 +69,7 @@ Trained sequentially across 6 harmonized human pan-cancer & reference cohorts (3
 
 ## Intended Use & Limitations
 - **Research use only**; not validated for clinical diagnostic decision-making.
-- Pretrained on segmented single-cell `.h5ad` expression (`arcsinh` winsorized quantile-scaled) with 2D coordinates in `obs["X"], obs["Y"]` or `obsm["spatial"]`; does not directly ingest raw multi-channel pixel OME-TIFFs without prior cell segmentation.
+- The published single-cell checkpoints (`spatial_cl_kd_base.pt`, `spatial_cl_kd_small.pt`) are pretrained on segmented single-cell `.h5ad` expression (`arcsinh` winsorized quantile-scaled) with 2D coordinates in `obs["X"], obs["Y"]` or `obsm["spatial"]`. For raw multi-channel pixel OME-TIFF stacks (IMC / CycIF), see the companion `SpatialCL-KD-Img` (4.37M) architecture in `src/spatial_kd/imaging/model.py` and `scripts/run_multiplex_image_benchmark.py`.
 
 ## Citation
 
