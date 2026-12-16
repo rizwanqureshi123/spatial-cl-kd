@@ -338,6 +338,13 @@
         <strong>Raw Multiplex Tissue Imagery vs. Official VirTues-SP32 (<em>Nature</em> 2026).</strong> Extended directly to multi-channel tissue pixel stacks across 5 human cancers (IMC &amp; CycIF), compact <code>SpatialCL-KD-Img</code> (4.37M params, 9.7&times; smaller, 18.8&times; faster than <code>VirTues-SP32</code>) surpasses VirTues on held-out CRC whole-channel virtual staining (<em>r</em> = 0.351 vs. 0.291), retains 88&ndash;93% of VirTues&rsquo;s pixel cell-phenotyping F1 across 2,185 segmented Breast IMC cells, and cuts cross-platform continual forgetting by 58% across <code>IMC &rarr; CycIF</code>.
       </div>
     </div>
+
+    <div class="figure-card">
+      <img src="assets/fig8_external_zenodo_benchmark.png" alt="External 650-patient Zenodo IMC validation and 5-stage continual pixel adaptation" />
+      <div class="figure-caption">
+        <strong>External 650-Patient Multi-Institution IMC Validation &amp; 5-Stage Continual Pixel Adaptation.</strong> Evaluated strictly zero-shot across 650 real patients from three CC-BY Zenodo IMC cohorts (including post-VirTues <code>IMMUcan 2025</code> and <code>Desharnais 2025</code> plus 416-patient <code>Sorin 2023</code>), compact <code>SpatialCL-KD-Img</code> (4.37M) outperforms official <code>VirTues-SP32</code> (42.45M) on <code>IMMUcan 2025</code> 5-cancer virtual staining (<em>r</em> = 0.415 vs. 0.337; 8.6&times; higher SSIM) and 14-class cell phenotyping, sweeps all four metrics on 416-patient <code>Sorin 2023</code> 5-class lung histology stratification (OVR AUROC 0.674 vs. 0.656), retains 94% of VirTues&rsquo;s AUROC on <code>Desharnais 2025</code> LUAD vs. LUSC (0.888 vs. 0.946; +23.0 pts over raw pixels), and cuts 5-stage cross-institution continual forgetting by 49% vs. Na&iuml;ve FT and 30% vs. LwF.
+      </div>
+    </div>
   </section>
 
   <section id="quickstart">

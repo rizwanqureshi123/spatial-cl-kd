@@ -105,13 +105,13 @@ ZENODO_IMC_CATALOG: dict[str, ZenodoIMCStudy] = {
         study="Jacob et al., Nature Communications 2026",
         cancer_tissue="High-grade serous ovarian cancer (HGSOC)",
         num_images=302,
-        approx_gb=0.2,
+        approx_gb=1.6,
         modality="single_cell_tables",
         priority_tier="starter_pack",
-        preferred_files=(),  # download all table files in deposit
+        preferred_files=("TuPro_HGSOC_IMC_singleCellExperiment_comp.RDS",),
         zenodo_url="https://zenodo.org/records/19113819",
         paper_doi="https://doi.org/10.1038/s41467-026-74585-w",
-        notes="Brand-new 2026 unseen ovarian cancer single-cell IMC tables (302 cores) for zero-shot SpatialCL-KD-Base eval.",
+        notes="Brand-new 2026 unseen ovarian cancer single-cell IMC SingleCellExperiment RDS (1.6 GB, 302 cores).",
     ),
     "danenberg_2022": ZenodoIMCStudy(
         key="danenberg_2022",

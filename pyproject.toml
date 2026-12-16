@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spatial-cl-kd"
-version = "0.3.0"
+version = "0.4.0"
 description = "SpatialCL-KD: Continual Low-Rank Knowledge Distillation for Pan-Cancer Spatial Proteomics Foundation Models"
 readme = "README.md"
 license = { file = "LICENSE" }

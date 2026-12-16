@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Qureshi
     given-names: Rizwan
-version: "0.3.0"
-date-released: "2026-12-13"
+version: "0.4.0"
+date-released: "2026-12-16"
 license: MIT
 repository-code: "https://github.com/rizwanqureshi123/spatial-cl-kd"
 keywords:

@@ -1,0 +1,253 @@
+{
+  "runtime_sec": 887.8,
+  "immucan_2025": {
+    "num_patients": 30,
+    "num_channels": 38,
+    "virtual_staining": {
+      "SpatialCL-KD-Img": {
+        "mean_r": 0.4152,
+        "mean_ssim": 0.1734
+      },
+      "Official VirTues-SP32": {
+        "mean_r": 0.3371,
+        "mean_ssim": 0.0202
+      }
+    },
+    "five_cancer_classification": {
+      "Raw Pixels": {
+        "cv": "StratifiedKFold(3)",
+        "n": 30,
+        "classes": 5,
+        "macro_f1": 0.2333,
+        "bal_acc": 0.2548,
+        "acc": 0.4667,
+        "auroc_ovr": 0.5419
+      },
+      "Official VirTues-SP32": {
+        "cv": "StratifiedKFold(3)",
+        "n": 30,
+        "classes": 5,
+        "macro_f1": 0.1933,
+        "bal_acc": 0.1667,
+        "acc": 0.2667,
+        "auroc_ovr": 0.5457
+      },
+      "SpatialCL-KD-Img": {
+        "cv": "StratifiedKFold(3)",
+        "n": 30,
+        "classes": 5,
+        "macro_f1": 0.1628,
+        "bal_acc": 0.1524,
+        "acc": 0.2333,
+        "auroc_ovr": 0.4519
+      }
+    },
+    "cell_phenotyping": {
+      "total_cells_eval": 18000,
+      "num_patients": 30,
+      "Raw Pixels": {
+        "cv": "StratifiedGroupKFold(5)",
+        "n": 18000,
+        "classes": 14,
+        "macro_f1": 0.5737,
+        "bal_acc": 0.6241,
+        "acc": 0.6964,
+        "auroc_ovr": 0.8984
+      },
+      "Official VirTues-SP32": {
+        "cv": "StratifiedGroupKFold(5)",
+        "n": 18000,
+        "classes": 14,
+        "macro_f1": 0.294,
+        "bal_acc": 0.3146,
+        "acc": 0.5296,
+        "auroc_ovr": 0.7965
+      },
+      "SpatialCL-KD-Img": {
+        "cv": "StratifiedGroupKFold(5)",
+        "n": 18000,
+        "classes": 14,
+        "macro_f1": 0.297,
+        "bal_acc": 0.3193,
+        "acc": 0.5422,
+        "auroc_ovr": 0.8076
+      }
+    }
+  },
+  "five_stage_continual_pixel": {
+    "Naive FT (Image)": {
+      "diag_init": {
+        "S1_Bodenmiller": 0.3539,
+        "S2_IMMUcan25": 0.382,
+        "S3_Desharnais25": 0.1796,
+        "S4_Sorin23": 0.2052,
+        "S5_CycIF": 0.2118
+      },
+      "final": {
+        "after_stage": "S5_CycIF",
+        "S1_Bodenmiller": 0.295,
+        "S2_IMMUcan25": 0.3117,
+        "S3_Desharnais25": 0.105,
+        "S4_Sorin23": 0.1463,
+        "S5_CycIF": 0.2118
+      },
+      "bwt_s1": -0.0589,
+      "bwt_s2": -0.0703,
+      "bwt_s3": -0.0746,
+      "bwt_s4": -0.0589,
+      "mean_bwt_s1_s4": -0.0657,
+      "mean_final_imc_r": 0.2145,
+      "final_cycif_r": 0.2118,
+      "history": [
+        {
+          "after_stage": "S2_IMMUcan25",
+          "S1_Bodenmiller": 0.3643,
+          "S2_IMMUcan25": 0.382,
+          "S3_Desharnais25": 0.1315,
+          "S4_Sorin23": 0.0783,
+          "S5_CycIF": 0.1634
+        },
+        {
+          "after_stage": "S3_Desharnais25",
+          "S1_Bodenmiller": 0.3146,
+          "S2_IMMUcan25": 0.3169,
+          "S3_Desharnais25": 0.1796,
+          "S4_Sorin23": 0.0733,
+          "S5_CycIF": 0.1107
+        },
+        {
+          "after_stage": "S4_Sorin23",
+          "S1_Bodenmiller": 0.2399,
+          "S2_IMMUcan25": 0.2447,
+          "S3_Desharnais25": 0.0924,
+          "S4_Sorin23": 0.2052,
+          "S5_CycIF": 0.0179
+        },
+        {
+          "after_stage": "S5_CycIF",
+          "S1_Bodenmiller": 0.295,
+          "S2_IMMUcan25": 0.3117,
+          "S3_Desharnais25": 0.105,
+          "S4_Sorin23": 0.1463,
+          "S5_CycIF": 0.2118
+        }
+      ]
+    },
+    "Full-Rank LwF (Image)": {
+      "diag_init": {
+        "S1_Bodenmiller": 0.3539,
+        "S2_IMMUcan25": 0.38,
+        "S3_Desharnais25": 0.1746,
+        "S4_Sorin23": 0.1892,
+        "S5_CycIF": 0.2599
+      },
+      "final": {
+        "after_stage": "S5_CycIF",
+        "S1_Bodenmiller": 0.313,
+        "S2_IMMUcan25": 0.3337,
+        "S3_Desharnais25": 0.1204,
+        "S4_Sorin23": 0.1386,
+        "S5_CycIF": 0.2599
+      },
+      "bwt_s1": -0.0409,
+      "bwt_s2": -0.0463,
+      "bwt_s3": -0.0542,
+      "bwt_s4": -0.0506,
+      "mean_bwt_s1_s4": -0.048,
+      "mean_final_imc_r": 0.2264,
+      "final_cycif_r": 0.2599,
+      "history": [
+        {
+          "after_stage": "S2_IMMUcan25",
+          "S1_Bodenmiller": 0.3661,
+          "S2_IMMUcan25": 0.38,
+          "S3_Desharnais25": 0.1302,
+          "S4_Sorin23": 0.065,
+          "S5_CycIF": 0.1653
+        },
+        {
+          "after_stage": "S3_Desharnais25",
+          "S1_Bodenmiller": 0.3262,
+          "S2_IMMUcan25": 0.3257,
+          "S3_Desharnais25": 0.1746,
+          "S4_Sorin23": 0.0744,
+          "S5_CycIF": 0.0493
+        },
+        {
+          "after_stage": "S4_Sorin23",
+          "S1_Bodenmiller": 0.2572,
+          "S2_IMMUcan25": 0.2697,
+          "S3_Desharnais25": 0.093,
+          "S4_Sorin23": 0.1892,
+          "S5_CycIF": 0.0364
+        },
+        {
+          "after_stage": "S5_CycIF",
+          "S1_Bodenmiller": 0.313,
+          "S2_IMMUcan25": 0.3337,
+          "S3_Desharnais25": 0.1204,
+          "S4_Sorin23": 0.1386,
+          "S5_CycIF": 0.2599
+        }
+      ]
+    },
+    "SpatialCL-KD-Img (Zero-Replay VMD)": {
+      "diag_init": {
+        "S1_Bodenmiller": 0.3539,
+        "S2_IMMUcan25": 0.3814,
+        "S3_Desharnais25": 0.1732,
+        "S4_Sorin23": 0.1634,
+        "S5_CycIF": 0.2269
+      },
+      "final": {
+        "after_stage": "S5_CycIF",
+        "S1_Bodenmiller": 0.3214,
+        "S2_IMMUcan25": 0.3454,
+        "S3_Desharnais25": 0.1206,
+        "S4_Sorin23": 0.15,
+        "S5_CycIF": 0.2269
+      },
+      "bwt_s1": -0.0325,
+      "bwt_s2": -0.036,
+      "bwt_s3": -0.0526,
+      "bwt_s4": -0.0134,
+      "mean_bwt_s1_s4": -0.0336,
+      "mean_final_imc_r": 0.2344,
+      "final_cycif_r": 0.2269,
+      "history": [
+        {
+          "after_stage": "S2_IMMUcan25",
+          "S1_Bodenmiller": 0.3634,
+          "S2_IMMUcan25": 0.3814,
+          "S3_Desharnais25": 0.1259,
+          "S4_Sorin23": 0.0616,
+          "S5_CycIF": 0.1783
+        },
+        {
+          "after_stage": "S3_Desharnais25",
+          "S1_Bodenmiller": 0.3466,
+          "S2_IMMUcan25": 0.3606,
+          "S3_Desharnais25": 0.1732,
+          "S4_Sorin23": 0.0755,
+          "S5_CycIF": 0.1422
+        },
+        {
+          "after_stage": "S4_Sorin23",
+          "S1_Bodenmiller": 0.3176,
+          "S2_IMMUcan25": 0.3406,
+          "S3_Desharnais25": 0.1262,
+          "S4_Sorin23": 0.1634,
+          "S5_CycIF": 0.1278
+        },
+        {
+          "after_stage": "S5_CycIF",
+          "S1_Bodenmiller": 0.3214,
+          "S2_IMMUcan25": 0.3454,
+          "S3_Desharnais25": 0.1206,
+          "S4_Sorin23": 0.15,
+          "S5_CycIF": 0.2269
+        }
+      ]
+    }
+  }
+}

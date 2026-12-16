@@ -40,6 +40,7 @@ library_name: pytorch
 
 - Beats official **CellCharter** (`cellcharter 0.3.10`) 5–0 across all metrics, official **scVI + scArches** (`scvi-tools 1.5.3`) by `+20.2` pts on Zero-Shot Skin F1 (`0.450` vs. `0.248`), official **Harmony** (`harmonypy 2.1.0`) by `+6.1` pts ZS Skin F1 and `+21.0` pts Batch Integration, and pretrained zero-shot **Novae** (`MICS-Lab/novae-human-0`) by `4.5×` on Zero-Shot Skin F1 (`0.450` vs. `0.101`).
 - Achieves **`r = 0.666`** mean leave-one-protein-out whole-channel imputation across 37 IMC Breast markers (`CXCL12` 0.901, `PANCK` 0.900, `FOXP3` 0.809) and zero-shot recovers `CD3` (0.626), `CD30` (0.548), `PD1` (0.501), and `PDL1` (0.485) on untouched cutaneous T-cell lymphoma (`CODEX_Skin_CTCL`).
+- Companion raw-pixel model **`SpatialCL-KD-Img`** (4.37M, 9.7× smaller & 8.0×–18.8× faster than official `VirTues-SP32`) validated across **650 real external IMC patients** (`IMMUcan 2025`, `Desharnais 2025`, `Sorin 2023`): beats `VirTues-SP32` on post-VirTues `IMMUcan 2025` 5-cancer virtual staining (`r = 0.415` vs. `0.337`) and 14-class cell phenotyping, beats `VirTues-SP32` on 416-patient `Sorin 2023` 5-class lung histology stratification (`AUROC 0.674` vs. `0.656`), and cuts 5-stage cross-institution continual pixel forgetting by **49% vs. Naïve FT** and **30% vs. LwF**.
 
 ## 5-Line Quickstart
 

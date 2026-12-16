@@ -63,6 +63,23 @@ Evaluated directly on raw multi-channel pixel stacks across **3 real human cance
 
 ![Raw multiplex virtual staining vs VirTues-SP32](paper/figures/fig7_multiplex_image_inpainting.png)
 
+### 4. External 650-Patient Multi-Institution IMC Validation & 5-Stage Continual Pixel Adaptation
+
+Evaluated strictly zero-shot (frozen `SpatialCL-KD-Img`, 4.37M vs. official `VirTues-SP32`, 42.45M) across **650 real human cancer patients** from three public CC-BY Zenodo IMC cohorts — including two **post-VirTues 2025** cohorts (`IMMUcan 2025`, `Desharnais 2025`) and the 416-patient `Sorin 2023` lung adenocarcinoma atlas:
+
+| External Cohort (Panel) | Method | Params | Virtual Stain *r* / SSIM | Cell Pheno F1 (Bal. Acc) | Primary Clinical Endpoint |
+| :--- | :--- | ---: | :---: | :---: | :---: |
+| **IMMUcan 2025** *(30 pts, 5 cancers, 38 ch)* | Official `VirTues-SP32` | 42.45M | 0.337 / 0.020 | 0.294 (31.5%) | 14-cls Cell OVR AUROC: 0.797 |
+| **IMMUcan 2025** *(30 pts, 5 cancers, 38 ch)* | **`SpatialCL-KD-Img` (Ours)** | **4.37M** | **0.415 / 0.173** *(+23% r, 8.6× SSIM)* | **0.297 (31.9%)** | **14-cls Cell OVR AUROC: 0.808** |
+| **Desharnais 2025** *(204 pts, LUAD/LUSC, 15 ch)* | Official `VirTues-SP32` | 42.45M | **0.149** / 0.067 | **0.293** (33.1%) | LUAD vs. LUSC AUROC: **0.946** (F1 0.853) |
+| **Desharnais 2025** *(204 pts, LUAD/LUSC, 15 ch)* | **`SpatialCL-KD-Img` (Ours)** | **4.37M** | 0.122 / **0.080** | 0.283 (**33.5%**) | LUAD vs. LUSC AUROC: **0.888** (+23.0 vs. raw) |
+| **Sorin 2023** *(416 pts, LUAD, 15 ch)* | Official `VirTues-SP32` | 42.45M | **0.121 / 0.051** | **0.420** (44.2%) | 5-cls Histology AUROC: 0.656 (F1 0.324) |
+| **Sorin 2023** *(416 pts, LUAD, 15 ch)* | **`SpatialCL-KD-Img` (Ours)** | **4.37M** | 0.082 / 0.048 | 0.417 (**46.2%**) | **5-cls Histology AUROC: 0.674 (F1 0.354)** |
+
+- **5-Stage Multi-Institution Zero-Replay Continual Pixel Adaptation** (`Bodenmiller 38ch → IMMUcan '25 38ch → Desharnais '25 15ch uint8 → Sorin '23 15ch uint8 → CycIF 8ch`): `SpatialCL-KD-Img (Zero-Replay VMD)` cuts mean IMC forgetting by **49% vs. Naïve FT** (`Mean BWT = -0.0336` vs. `-0.0657`) and **30% vs. Full-Rank LwF** (`-0.0480`), achieving the highest final retention on **all 4 IMC cohorts** (`Mean Final IMC r = 0.2344` vs. `0.2264` LwF / `0.2145` Naïve).
+
+![External 650-patient Zenodo IMC validation and 5-stage continual pixel adaptation](paper/figures/fig8_external_zenodo_benchmark.png)
+
 ### Visual Overview
 | Multi-Seed Continual Ablation | Per-Marker Leave-One-Protein-Out Imputation |
 | :---: | :---: |
@@ -184,7 +201,7 @@ spatial-kd-fm/
 ├── scripts/                     # End-to-end prep, ESM-2 caching, 3-seed benchmarks, clinical MIL, SOTA, VirTues-SP32 & Zenodo IMC scripts
 ├── docs/                        # Static GitHub Pages academic project site
 ├── examples/                    # Minimal inference quickstart script
-├── paper/                       # LaTeX manuscript (main.tex, references.bib, 5 tables, 7 300-DPI figures)
+├── paper/                       # LaTeX manuscript (main.tex, references.bib, 6 tables, 8 300-DPI figures)
 ├── tests/                       # Unit & end-to-end smoke tests
 ├── MODEL_CARD.md                # Hugging Face model card
 ├── CITATION.cff                 # GitHub citation metadata
