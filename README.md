@@ -148,6 +148,19 @@ python scripts/run_multiplex_image_benchmark.py \
   --virtues-root /path/to/virtues \
   --virtues-ckpt /path/to/virtues-sp32/model.safetensors \
   --esm2-path cache/esm2_real_640d.npz
+
+# Step 7 (Optional): Download & inspect public CC-BY Zenodo IMC cohorts (Desharnais 2025, IMMUcan 2025, Sorin 2023, Jacob 2026; ~3.8 GB starter pack)
+python scripts/download_zenodo_imc.py --list
+python scripts/download_zenodo_imc.py \
+  --out-dir data/zenodo_imc \
+  --esm2-path cache/esm2_real_640d.npz
+
+# Run zero-shot external raw-pixel virtual staining & patient-grouped clinical probe on any downloaded Zenodo IMC cohort
+python scripts/eval_external_zenodo_imc.py \
+  --cohort-dir data/zenodo_imc/desharnais_2025 \
+  --esm2-path cache/esm2_real_640d.npz \
+  --student-ckpt runs/multiplex_images/spatial_cl_kd_img_distilled.pt \
+  --out-json runs/multiplex_images/external_desharnais_2025.json
 ```
 
 ---
@@ -160,13 +173,15 @@ spatial-kd-fm/
 │   ├── api.py                   # Public SpatialCLKDPipeline inference API
 │   ├── data/marker_vocab.py     # 259 -> 136 canonical marker harmonization + ESM-2 loader
 │   ├── distillation/losses.py   # Low-Rank SVD Subspace KD, Cross-Modal ESM-2, Multi-Teacher RADIO, Self-Distill
-│   ├── imaging/model.py         # SpatialCL-KD-Img compact low-rank multiplex pixel-image model (4.37M)
+│   ├── imaging/
+│   │   ├── model.py             # SpatialCL-KD-Img compact low-rank multiplex pixel-image model (4.37M)
+│   │   └── zenodo_imc.py        # Public Zenodo IMC catalog (9 cohorts), resumable downloader, ESM-2 inspector & manifest builder
 │   ├── models/low_rank.py       # LowRankLinear (W = B A) + truncated-SVD weight initializer
 │   └── single_cell/
 │       ├── data.py              # Pre-sharded single-cell spatial k-NN niche loader
 │       ├── model.py             # SpatialCLKDModel (2D relative spatial niche Transformer + ESM-2 decoder)
 │       └── continual.py         # 4-Stage Continual Low-Rank KD + Zero-Replay VMD + 6-task evaluator
-├── scripts/                     # End-to-end prep, ESM-2 caching, 3-seed benchmarks, clinical MIL, SOTA & VirTues-SP32 image benchmarks
+├── scripts/                     # End-to-end prep, ESM-2 caching, 3-seed benchmarks, clinical MIL, SOTA, VirTues-SP32 & Zenodo IMC scripts
 ├── docs/                        # Static GitHub Pages academic project site
 ├── examples/                    # Minimal inference quickstart script
 ├── paper/                       # LaTeX manuscript (main.tex, references.bib, 5 tables, 7 300-DPI figures)
