@@ -4,11 +4,12 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{hyperref}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{multirow}
+\usepackage{placeins}
 \usepackage{cite}
+\usepackage{hyperref}
 
 \hypersetup{
     colorlinks=true,
@@ -57,7 +58,7 @@ Function-space distillation (LwF)~\cite{li2017lwf} and multi-teacher agglomerati
 
 Figure~\ref{fig:overview} summarizes the unified \texttt{SpatialCL-KD} architecture and continual low-rank knowledge distillation pipeline across both single-cell spatial niches (\texttt{.h5ad}) and raw multi-channel multiplex imagery (\texttt{OME-TIFF}).
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.98\textwidth]{figures/fig0_architecture_overview.png}
     \caption{Overview of \textbf{SpatialCL-KD}. Panel-incremental hospital cohorts arrive sequentially with mismatched antibody panels and zero raw-data replay. Panel-agnostic single-cell (\texttt{SpatialCL-KD}, $3.90\text{M}\text{--}9.73\text{M}$) and raw-pixel (\texttt{SpatialCL-KD-Img}, $4.37\text{M}$) low-rank encoders ground arbitrary channels in frozen ESM-2 protein embeddings ($640$-d), while continual truncated-SVD subspace distillation ($\mathcal{L}_{\text{LR-SVD}}$), QR-updated orthonormal subspace preservation ($\mathcal{L}_{\text{orth}}$), and zero-replay Virtual-Marker Distillation ($\mathcal{L}_{\text{VMD}}$) eliminate cross-panel forgetting across \texttt{CycIF} $\leftrightarrow$ \texttt{CODEX} $\leftrightarrow$ \texttt{IMC}.}
@@ -127,27 +128,28 @@ Table~\ref{tab:main_results} summarizes multi-seed performance across all 6 pan-
 
 \input{tables/tab_main_results}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.95\textwidth]{figures/fig1_multiseed_ablation.png}
     \caption{Multi-seed comparison of SpatialCL-KD against continual baselines (EWC, Na\"ive FT, Full-Rank LwF, Low-Rank KD) and the offline Joint Oracle across zero-shot unseen cancer cell typing, seen-cohort cell typing, whole-channel imputation, and cross-platform batch integration.}
     \label{fig:ablation}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.95\textwidth]{figures/fig2_zeroshot_emergence.png}
     \caption{Zero-shot emergence on the permanently untouched \texttt{CODEX\_Skin\_CTCL} cohort across Stages 1--4. While na\"ive fine-tuning and EWC collapse across platform transitions, SpatialCL-KD maintains strong cell-type separability and preserves cross-panel imputation after the CODEX $\to$ IMC shift.}
     \label{fig:emergence}
 \end{figure*}
 
-\begin{figure}[t]
+\begin{figure}[tbp]
     \centering
     \includegraphics[width=\columnwidth]{figures/fig3_stability_pareto.png}
     \caption{Stability--generalization Pareto frontier comparing anti-forgetting ($\text{BWT}_{\text{imp}}$) against unseen-cancer Zero-Shot Macro-F1.}
     \label{fig:pareto}
 \end{figure}
 
+\FloatBarrier
 \subsection{Comparison with Classical \& Official External SOTA Baselines}
 Tables~\ref{tab:classical} and~\ref{tab:external_sota} benchmark frozen continual \texttt{SpatialCL-KD} embeddings against both classical per-cohort baselines and five \textbf{official published} single-cell and spatial packages/checkpoints evaluated on the exact same 7-cohort splits: \texttt{harmonypy} (Harmony~\cite{korsunsky2019harmony}), \texttt{scanpy.pp.combat} (ComBat~\cite{johnson2007combat}), \texttt{scvi-tools} (\texttt{SCVI}~\cite{lopez2018scvi} with \texttt{scArches}~\cite{lotfollahi2022scarches} query surgery on the unseen skin cohort), \texttt{cellcharter} (CellCharter~\cite{varrone2024cellcharter} 3-hop Delaunay neighborhood aggregation over scVI), and the pretrained zero-shot spatial foundation model \texttt{novae} (\texttt{MICS-Lab/novae-human-0}~\cite{blampey2025novae}, matching 99.6\% of mapped HGNC marker symbols across all 7 cohorts). Even without ever observing \texttt{CODEX\_Skin\_CTCL} or replaying prior stages, \texttt{SpatialCL-KD-Base} dramatically outperforms official \texttt{scVI + scArches} ($0.450$ vs.\ $0.248$, $+20.2\%$), official \texttt{CellCharter} ($0.301$, $+14.9\%$), official \texttt{Harmony} ($0.389$, $+6.1\%$), and pretrained zero-shot \texttt{Novae} ($0.101$, $4.5\times$ higher) on unseen-cancer cell typing, surpasses official \texttt{CellCharter} across \textbf{all five} evaluated metrics (including Seen CT F1 $0.592$ vs.\ $0.489$ and Batch Integration $0.591$ vs.\ $0.518$), beats official \texttt{scVI + scArches} on Seen CT F1 ($0.592$ vs.\ $0.581$) and Brain Immunotherapy stratification ($0.131$ vs.\ $0.115$), and beats official \texttt{Harmony} on Batch Integration ($0.591$ vs.\ $0.381$, $+21.0\%$). Notably, while pretrained transcriptomic \texttt{Novae} captures coarse glioma treatment context ($0.184$), its severe drop on cellular phenotyping ($0.101$ ZS Skin F1, $0.255$ Seen CT F1) underscores the modality gap between spatial RNA-seq pretraining and multiplex proteomics. Offline transductive \texttt{ComBat} achieves strong in-panel classification ($0.661$) and transductive skin F1 ($0.471$) because it pools the held-out cohort directly with all training cohorts during batch estimation, but drops to $0.077$ on glioma treatment stratification and cannot perform zero-shot marker imputation or sequential zero-replay updates.
 
@@ -162,27 +164,28 @@ Using the frozen \texttt{SpatialCL-KD-Base} ($9.73\text{M}$) checkpoint, we furt
     \item \textbf{Strict Patient-Grouped Clinical Stratification \& Spatial Interpretability (Fig.~\ref{fig:spatial_attn}):} Under 5-fold patient-grouped cross-validation (\texttt{StratifiedGroupKFold} across 14 CTCL patients, 69 FOVs), frozen zero-shot \texttt{SpatialCL-KD-Base} niche embeddings outperform raw expression on 4-class CTCL clinical \texttt{Groups} (\textbf{AUROC 0.548} vs.\ 0.461; Macro-F1 \textbf{0.229} vs.\ 0.187; MIL Balanced Acc \textbf{0.300} vs.\ 0.184) and improve 4-fold patient-grouped Glioma immunotherapy Macro-F1 across 6 arms (\textbf{0.206} vs.\ 0.176). Visualizing MIL attention weights over real $(X,Y)$ tissue coordinates reveals focused activation along the epidermal--dermal tumor--immune invasive front.
 \end{enumerate}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.96\textwidth]{figures/fig4_per_marker_imputation.png}
     \caption{Leave-one-protein-out whole-channel imputation Pearson $r$ for the top 20 markers on untouched zero-shot \texttt{CODEX\_Skin\_CTCL} (left; recovering \texttt{CD3}, \texttt{CD30}, \texttt{PD1}, \texttt{PDL1}, \texttt{IDO1}) and \texttt{IMC\_Breast} (right; mean $r=0.666$, led by \texttt{CXCL12}, \texttt{PANCK}, \texttt{FOXP3}).}
     \label{fig:markers}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.92\textwidth]{figures/fig5_cross_platform_umap.png}
     \caption{Cross-platform embedding geometry comparing raw union-marker expression (left) against frozen \texttt{SpatialCL-KD-Base} (right), colored by imaging platform (top) and harmonized cell type (bottom).}
     \label{fig:umap}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.95\textwidth]{figures/fig6_spatial_attention_map.png}
     \caption{Zero-shot spatial interpretability on an unseen cutaneous T-cell lymphoma core (\texttt{CTCL\_proteomics\_reg004}). Left: ground-truth single-cell spatial architecture. Right: clinical MIL attention weights learned on frozen \texttt{SpatialCL-KD-Base} niche embeddings concentrate along the epidermal--dermal tumor--immune boundary.}
     \label{fig:spatial_attn}
 \end{figure*}
 
+\FloatBarrier
 \subsection{Extension to Raw Multiplex Tissue Imagery \& Direct Comparison with Official VirTues-SP32}
 To evaluate our low-rank continual distillation framework directly on raw pixel-level multiplexed imagery and benchmark head-to-head against the official pretrained \texttt{VirTues-SP32} checkpoint (\textit{Nature} 2026, $42.45\text{M}$ parameters, \texttt{bunnelab/virtues})~\cite{virtues2026nature}, we introduce \texttt{SpatialCL-KD-Img} ($4.37\text{M}$ parameters, $9.7\times$ smaller than VirTues-SP32). \texttt{SpatialCL-KD-Img} replaces VirTues's dense channel$\times$patch attention ($40\times256=10{,}240$ tokens per $128\times128$ crop) with a shared single-channel patch Conv stem, ESM-2 FiLM conditioning, 4-head abundance-weighted channel pooling into $16\times16=256$ spatial tokens, a 6-layer low-rank factorized spatial ViT, and a query-based ESM-2 pixel decoder with a lightweight $3\times3$ seam-removal refiner.
 
@@ -194,13 +197,14 @@ We evaluate across three real multi-channel human cancer image cohorts spanning 
 
 \input{tables/tab_multiplex_images}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.98\textwidth]{figures/fig7_multiplex_image_inpainting.png}
     \caption{Raw-pixel whole-channel multiplex virtual staining on untouched human Breast Cancer IMC ($128\times128$, 40 channels) comparing 100\%-masked inputs, official \texttt{VirTues-SP32} ($42.45\text{M}$, \textit{Nature} 2026), compact \texttt{SpatialCL-KD-Img} ($4.37\text{M}$, $9.7\times$ smaller, $18.8\times$ faster), and ground-truth antibody staining, alongside zero-shot pixel cell-phenotyping F1 (2,185 segmented cells) and single-GPU inference latency.}
     \label{fig:img_inpaint}
 \end{figure*}
 
+\FloatBarrier
 \subsection{External 650-Patient Multi-Institution Validation \& 5-Stage Continual Pixel Scaling}
 To rule out pretraining overlap and evaluate multi-patient clinical generalization at scale, we further benchmark frozen \texttt{SpatialCL-KD-Img} ($4.37\text{M}$, distilled solely on 3 Bodenmiller IMC patients) head-to-head against official \texttt{VirTues-SP32} ($42.45\text{M}$) across \textbf{650 real human cancer patients} from three open-access CC-BY Zenodo IMC cohorts, including two \textbf{post-VirTues 2025} studies: (i)~\texttt{IMMUcan 2025}~\cite{eling2025immucan} (179 pan-cancer ROIs, 30 externally labeled patients across Breast, Lung/THOR, Head \& Neck, CRC/GI, and Bladder/GU, 38 proteins, 80,988 segmented cells across 14 cell types), (ii)~\texttt{Desharnais 2025}~\cite{desharnais2025lung} (204 LUAD and LUSC lung cancer ROIs strictly restricted to the 15 shared ESM-2 proteins to prevent panel-length shortcuts, plus nuclear masks and 17 cell-type annotations), and (iii)~\texttt{Sorin 2023}~\cite{sorin2023lung} (416 unique LUAD patients, 15 matched proteins, 17 cell types, and clinical endpoints including 5-class predominant histological pattern, stage, progression, and overall survival). All downstream linear probes use strict patient-grouped 5-fold cross-validation (\texttt{StratifiedGroupKFold}).
 
@@ -215,13 +219,14 @@ Notably, Table~\ref{tab:external_zenodo} also illuminates an architectural compl
 
 \input{tables/tab_external_zenodo_imc}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.98\textwidth]{figures/fig8_external_zenodo_benchmark.png}
     \caption{External multi-patient validation across \textbf{650 real cancer patients} (\texttt{IMMUcan 2025}, \texttt{Desharnais 2025}, \texttt{Sorin 2023}) and 5-stage zero-replay continual pixel adaptation. \textbf{(A)}~Zero-shot whole-channel virtual staining ($r$); \texttt{SpatialCL-KD-Img} ($4.37\text{M}$) surpasses official \texttt{VirTues-SP32} ($42.45\text{M}$) on post-VirTues \texttt{IMMUcan 2025} ($+23\%$ $r$, $8.6\times$ SSIM). \textbf{(B)}~Patient-grouped zero-shot cell phenotyping across 58,000 segmented cells. \textbf{(C)}~Multi-patient clinical stratification AUROC across 620 lung cancer patients. \textbf{(D)}~5-stage zero-replay continual retention trajectory across hospital, panel ($38\to 15\to 8$ ch), bit-depth (\texttt{uint16} $\to$ \texttt{uint8}), and IMC $\to$ CycIF shifts.}
     \label{fig:external_zenodo}
 \end{figure*}
 
+\FloatBarrier
 \subsection{Arrival-Order Invariance, Spectral Rank Sensitivity, and Multi-Seed Scaling}
 To test whether continual anti-forgetting depends on platform arrival sequence or sensitive hyperparameter tuning, we conduct three targeted robustness ablations (Table~\ref{tab:robustness_ablations} and Fig.~\ref{fig:robustness}):
 \begin{itemize}
@@ -232,13 +237,14 @@ To test whether continual anti-forgetting depends on platform arrival sequence o
 
 \input{tables/tab_robustness_ablations}
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
     \centering
     \includegraphics[width=0.98\textwidth]{figures/fig9_reviewer_ablations.png}
     \caption{Robustness and sensitivity ablations. \textbf{(A)}~Single-cell forgetting magnitude $|\text{BWT}_{\text{imp}}|$ across Forward, Reversed (3 seeds), and Interleaved arrival orders: \texttt{SpatialCL-KD} cuts forgetting by 43\%--58\% regardless of platform sequence. \textbf{(B)}~Truncated-SVD rank $r \in \{8, 16, 32, 64, 128\}$ sweep (3 seeds) showing an inverted-U peak at $r \in \{32, 64\}$ and $>+0.10$ composite margin over Full-Rank LwF across a $16\times$ span. \textbf{(C)}~5-stage continual pixel forgetting across 3-seed Forward ($p=0.011$ vs.\ LwF/FT) and Reversed Optical-to-IMC streams ($-60\%$ vs.\ FT, $-49\%$ vs.\ LwF).}
     \label{fig:robustness}
 \end{figure*}
 
+\FloatBarrier
 \section{Discussion \& Limitations}
 Our findings demonstrate that compact, continual low-rank knowledge distillation offers a practical alternative to monolithic pixel-level pre-training for pan-cancer spatial proteomics. Scaling our clean unified core from $3.90\text{M}$ to $9.73\text{M}$ parameters (\texttt{SpatialCL-KD-Base}, $d=384, L=6, 35\text{k}$ cells/cohort, $2.1\,\text{GB}$ peak VRAM) further raises Zero-Shot Skin F1 to \textbf{0.450} (exceeding even in-panel \texttt{spatial\_knn\_pca\_64} at $0.446$), Zero-Shot Imputation to \textbf{r = 0.492}, Seen Cell-Type F1 to \textbf{0.592}, Breast 22-class subtyping to \textbf{0.261}, and achieves positive cell-type backward transfer ($\text{BWT}_{\text{CT}} = \mathbf{+0.0024}$), reaching a composite score of \textbf{0.5029}. By contrast, two additional complexity ablations on seed 42---task-ID-free per-stage adapter routing (\texttt{spec\_cl\_r64}: $0.4707$) and heavy-tailed Student-$t$ NLL with inverse-uncertainty VMD weighting (\texttt{spatial\_cl\_kd\_t\_r32}: $0.4515$)---underperformed the simpler \texttt{SpatialCL-KD} core ($0.4793$), likely because winsorized $\operatorname{arcsinh}$-scaled intensities already bound heavy tails and unified capacity favors cross-panel transfer. Finally, adding a zero-parameter abundance-weighted ESM-2 residual sum to \texttt{SpatialCL-KD-Base} (\texttt{v2}) revealed an informative cell-intrinsic vs.\ microenvironment trade-off: it lifted Zero-Shot Skin Cell-Type F1 to \textbf{0.470} (matching offline transductive ComBat at $0.471$ strictly zero-shot while beating official Harmony, CellCharter, scVI+scArches, and Novae), Breast 22-class subtyping to \textbf{0.275}, and Stage 3 Zero-Shot Imputation to \textbf{r = 0.548}, while slightly trading off Brain Immunotherapy F1 ($0.077$ vs.\ $0.131$) and final-stage cross-panel stability ($0.4875$ vs.\ \textbf{0.5029} composite).
 

@@ -1,4 +1,4 @@
-\begin{table*}[t]
+\begin{table*}[tbp]
 \centering
 \caption{External multi-patient zero-shot IMC validation across \textbf{650 real human cancer patients} (3 public CC-BY Zenodo cohorts, including two \textbf{post-VirTues 2025} cohorts) and \textbf{5-stage zero-replay multi-institution continual pixel adaptation}. \textbf{Top:} Strictly frozen head-to-head evaluation comparing official pretrained \texttt{VirTues-SP32} (\textit{Nature} 2026, $42.45\text{M}$) against compact \texttt{SpatialCL-KD-Img} ($4.37\text{M}$, $9.7\times$ smaller, $8.0\times$--$18.8\times$ faster, $43\%$ less VRAM) and raw-pixel baselines under patient-grouped 5-fold CV. \textbf{Bottom:} 5-stage continual adaptation across distinct hospitals, antibody panels ($38\to 15\to 8$ channels), bit-depths (\texttt{uint16} $\to$ \texttt{uint8}), and modalities (IMC $\to$ optical CycIF) with zero raw-image replay.}
 \label{tab:external_zenodo}
@@ -9,17 +9,17 @@
 \midrule
 External Cohort (Panel) & Method & Params (M) & Virtual Stain $r$ & Virtual Stain SSIM & Cell Pheno F1 (Bal.\ Acc) & Primary Clinical Endpoint & Clinical Metric \\
 \midrule
-\multirow{3}{*}{\shortstack[l]{\textbf{IMMUcan 2025}~\cite{eling2025immucan}\\(30 pts, 5 cancers, 38 ch)}}
+\multirow{3}{*}{\textbf{IMMUcan 2025}~\cite{eling2025immucan} (30 pts, 5c, 38ch)}
   & Raw Pixels (in-panel) & -- & -- & -- & 0.574 (62.4\%) & 14-cls Cell OVR AUROC & 0.898 \\
   & Official \texttt{VirTues-SP32} & 42.45 & 0.337 & 0.020 & 0.294 (31.5\%) & 14-cls Cell OVR AUROC & 0.797 \\
   & \textbf{\texttt{SpatialCL-KD-Img} (Ours)} & \textbf{4.37} & \textbf{0.415} & \textbf{0.173} & \textbf{0.297} (\textbf{31.9\%}) & 14-cls Cell OVR AUROC & \textbf{0.808} \\
 \midrule
-\multirow{3}{*}{\shortstack[l]{\textbf{Desharnais 2025}~\cite{desharnais2025lung}\\(204 pts, LUAD/LUSC, 15 ch)}}
+\multirow{3}{*}{\textbf{Desharnais 2025}~\cite{desharnais2025lung} (204 pts, 15ch)}
   & Raw Pixels (in-panel) & -- & -- & -- & 0.435 (46.8\%) & LUAD vs.\ LUSC AUROC (F1) & 0.658 (0.622) \\
   & Official \texttt{VirTues-SP32} & 42.45 & \textbf{0.149} & 0.067 & \textbf{0.293} (33.1\%) & LUAD vs.\ LUSC AUROC (F1) & \textbf{0.946} (\textbf{0.853}) \\
   & \textbf{\texttt{SpatialCL-KD-Img} (Ours)} & \textbf{4.37} & 0.122 & \textbf{0.080} & 0.283 (\textbf{33.5\%}) & LUAD vs.\ LUSC AUROC (F1) & 0.888 (0.809) \\
 \midrule
-\multirow{3}{*}{\shortstack[l]{\textbf{Sorin 2023}~\cite{sorin2023lung}\\(416 pts, LUAD, 15 ch)}}
+\multirow{3}{*}{\textbf{Sorin 2023}~\cite{sorin2023lung} (416 pts, LUAD, 15ch)}
   & Raw Pixels (in-panel) & -- & -- & -- & 0.643 (71.1\%) & 5-cls Histology AUROC (F1) & 0.643 (0.306) \\
   & Official \texttt{VirTues-SP32} & 42.45 & \textbf{0.121} & \textbf{0.051} & \textbf{0.420} (44.2\%) & 5-cls Histology AUROC (F1) & 0.656 (0.324) \\
   & \textbf{\texttt{SpatialCL-KD-Img} (Ours)} & \textbf{4.37} & 0.082 & 0.048 & 0.417 (\textbf{46.2\%}) & 5-cls Histology AUROC (F1) & \textbf{0.674} (\textbf{0.354}) \\

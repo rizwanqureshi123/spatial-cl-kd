@@ -1,4 +1,4 @@
-\begin{table*}[t]
+\begin{table*}[tbp]
 \centering
 \caption{Robustness and sensitivity ablations for \texttt{SpatialCL-KD} (3-seed Mean $\pm$ Std unless noted). \textbf{Top:} Arrival-order invariance across Forward (\texttt{CycIF} $\to$ \texttt{CODEX} $\to$ \texttt{IMC}), Reversed (\texttt{IMC} $\to$ \texttt{CODEX} $\to$ \texttt{CycIF}, 3 seeds), and Interleaved (\texttt{CODEX} $\to$ \texttt{IMC} $\to$ \texttt{CycIF}) single-cell streams. \textbf{Bottom:} Truncated-SVD distillation rank $r \in \{8, 16, 32, 64, 128\}$ sensitivity sweep (3 seeds each), showing a smooth inverted-U peak at $r \in \{32, 64\}$ and $>+0.10$ composite margin over Full-Rank LwF ($0.3733$) across a $16\times$ span of $r$.}
 \label{tab:robustness_ablations}
@@ -10,7 +10,7 @@
 Arrival Order & Method & Params (M) & ZS Skin F1 & ZS Skin Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & Composite ($\uparrow$) \\
 \midrule
 \multirow{3}{*}{\textbf{Reversed} (\texttt{IMC} $\to$ \texttt{CODEX} $\to$ \texttt{CycIF}, 3 seeds)}
-  & \texttt{naive\_ft} & 4.39 & \textbf{0.360 $\pm$ 0.057} & $0.242 \pm 0.031$ & $-0.216 \pm 0.004$ & $0.4106 \pm 0.0112$ \\
+  & \texttt{naive\_ft} & 4.39 & $\mathbf{0.360 \pm 0.057}$ & $0.242 \pm 0.031$ & $-0.216 \pm 0.004$ & $0.4106 \pm 0.0112$ \\
   & \texttt{full\_rank\_kd} (LwF) & 4.39 & $0.297 \pm 0.020$ & $0.245 \pm 0.017$ & $-0.199 \pm 0.005$ & $0.3850 \pm 0.0074$ \\
   & \textbf{\texttt{spatial\_cl\_kd\_r32} (Ours)} & \textbf{3.90} & $0.318 \pm 0.023$ & $\mathbf{0.452 \pm 0.013}$ & $\mathbf{-0.097 \pm 0.003}$ & $\mathbf{0.4555 \pm 0.0077}$ \\
 \midrule
