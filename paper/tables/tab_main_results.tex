@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Final 3-seed continual spatial proteomics benchmark across 7 pan-cancer cohorts (Seeds 42, 43, 44; Mean $\pm$ Std). Best continual result in \textbf{bold}. Paired $t$-test confirms \texttt{spatial\_cl\_kd\_r32} significantly outperforms \texttt{full\_rank\_kd} ($p=4.04\times 10^{-4}$), \texttt{low\_rank\_kd\_r32} ($p=1.91\times 10^{-3}$), \texttt{ewc} ($p=2.52\times 10^{-3}$), and \texttt{naive\_ft} ($p=2.57\times 10^{-3}$). $^\dagger$Scaled single-seed (seed~42) run with $d_{\text{model}}=384$, $L=6$, $r=48$, and $35\text{k}$ cells/cohort.}
+\caption{Final 3-seed continual spatial proteomics benchmark across 7 pan-cancer cohorts (Seeds 42, 43, 44; Mean $\pm$ Std). Best continual result in \textbf{bold}. Paired $t$-test confirms \texttt{spatial\_cl\_kd\_r32} significantly outperforms \texttt{full\_rank\_kd} ($p=4.04\times 10^{-4}$), \texttt{low\_rank\_kd\_r32} ($p=1.91\times 10^{-3}$), \texttt{ewc} ($p=2.52\times 10^{-3}$), and \texttt{naive\_ft} ($p=2.57\times 10^{-3}$). Scaled \texttt{SpatialCL-KD-Base} ($d_{\text{model}}=384, L=6, r=48, 35\text{k}$ cells/cohort) is also evaluated across all 3 seeds.}
 \label{tab:main_results}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccccc}
@@ -15,7 +15,7 @@ Method & Params (M) & ZS Skin F1 & ZS Imp $r$ & Seen CT F1 & Breast Sub2 F1 & Br
 \texttt{low\_rank\_kd\_r32} & \textbf{3.90} & $\mathbf{0.411 \pm 0.019}$ & $0.246 \pm 0.034$ & $0.561 \pm 0.006$ & $0.215 \pm 0.008$ & $0.125 \pm 0.022$ & $-0.336 \pm 0.021$ & $0.586 \pm 0.019$ & $0.4029 \pm 0.0048$ \\
 \textbf{\texttt{spatial\_cl\_kd\_r32} (Ours, 3.9M)} & \textbf{3.90} & $0.398 \pm 0.025$ & $\mathbf{0.440 \pm 0.027}$ & $\mathbf{0.577 \pm 0.007}$ & $\mathbf{0.234 \pm 0.010}$ & $\mathbf{0.141 \pm 0.015}$ & $\mathbf{-0.208 \pm 0.003}$ & $\mathbf{0.590 \pm 0.010}$ & $\mathbf{0.4812 \pm 0.0018}$ \\
 \midrule
-\textbf{\texttt{SpatialCL-KD-Base} (Ours, 9.7M$^\dagger$)} & 9.73 & $\mathbf{0.450}$ & $\mathbf{0.492}$ & $\mathbf{0.592}$ & $\mathbf{0.261}$ & $0.131$ & $-0.275$ & $\mathbf{0.591}$ & $\mathbf{0.5029}$ \\
+\textbf{\texttt{SpatialCL-KD-Base} (Ours, 9.7M, 3-seed)} & 9.73 & $\mathbf{0.457 \pm 0.021}$ & $\mathbf{0.450 \pm 0.051}$ & $\mathbf{0.586 \pm 0.006}$ & $\mathbf{0.258 \pm 0.004}$ & $0.136 \pm 0.031$ & $-0.283 \pm 0.009$ & $0.586 \pm 0.004$ & $\mathbf{0.4915 \pm 0.0145}$ \\
 \bottomrule
 \end{tabular}}
 \end{table*}

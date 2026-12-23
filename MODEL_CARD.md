@@ -28,6 +28,7 @@ library_name: pytorch
 | :--- | ---: | :--- |
 | `spatial_cl_kd_base.pt` | `38 MB` | **`SpatialCL-KD-Base`** (9.73M params, `d_model=384, depth=6, heads=8, rank_ratio=0.5`, KD rank `r=48`) |
 | `spatial_cl_kd_small.pt` | `15 MB` | **`SpatialCL-KD-Small`** (3.90M params, `d_model=256, depth=5, heads=8, rank_ratio=0.5`, KD rank `r=32`, seed 42) |
+| `spatial_cl_kd_img_distilled.pt` | `17 MB` | **`SpatialCL-KD-Img`** (4.37M params, compact raw multiplex OME-TIFF pixel ViT distilled from VirTues-SP32) |
 | `esm2_real_640d.npz` | `346 KB` | Cached real `facebook/esm2_t30_150M_UR50D` 640-d embeddings for all 136 canonical human markers |
 | `config.json` | `1 KB` | Architecture & benchmark metadata |
 
@@ -36,7 +37,7 @@ library_name: pytorch
 | Variant | Params | Peak VRAM (`bf16`) | ZS Skin CT F1 | ZS Skin Imp *r* | Seen CT F1 | Breast Sub2 (22-cls) F1 | Brain Tx F1 | Batch Integration |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `SpatialCL-KD-Small` (3-seed) | `3.90M` | `1.6 GB` | `0.398 ± 0.025` | `0.440 ± 0.027` | `0.577 ± 0.007` | `0.234 ± 0.010` | `0.141 ± 0.015` | `0.590 ± 0.010` |
-| **`SpatialCL-KD-Base`** | **`9.73M`** | **`2.1 GB`** | **`0.450`** | **`0.492`** | **`0.592`** | **`0.261`** | **`0.131`** | **`0.591`** |
+| **`SpatialCL-KD-Base` (3-seed)** | **`9.73M`** | **`2.1 GB`** | **`0.457 ± 0.021`** | **`0.450 ± 0.051`** | **`0.586 ± 0.006`** | **`0.258 ± 0.004`** | **`0.136 ± 0.031`** | **`0.586 ± 0.004`** |
 
 - Beats official **CellCharter** (`cellcharter 0.3.10`) 5–0 across all metrics, official **scVI + scArches** (`scvi-tools 1.5.3`) by `+20.2` pts on Zero-Shot Skin F1 (`0.450` vs. `0.248`), official **Harmony** (`harmonypy 2.1.0`) by `+6.1` pts ZS Skin F1 and `+21.0` pts Batch Integration, and pretrained zero-shot **Novae** (`MICS-Lab/novae-human-0`) by `4.5×` on Zero-Shot Skin F1 (`0.450` vs. `0.101`).
 - Achieves **`r = 0.666`** mean leave-one-protein-out whole-channel imputation across 37 IMC Breast markers (`CXCL12` 0.901, `PANCK` 0.900, `FOXP3` 0.809) and zero-shot recovers `CD3` (0.626), `CD30` (0.548), `PD1` (0.501), and `PDL1` (0.485) on untouched cutaneous T-cell lymphoma (`CODEX_Skin_CTCL`).

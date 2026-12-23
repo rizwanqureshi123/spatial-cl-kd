@@ -381,6 +381,7 @@ def run_continual_method(
     batch_size: int = 96,
     lr: float = 4e-4,
     seed: int = 42,
+    custom_stages: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Run 4-stage continual learning (or joint_oracle) & 6-task benchmark."""
     run_name, method, eff_rank = parse_method_spec(method_spec, kd_rank)
@@ -438,8 +439,9 @@ def run_continual_method(
     autocast_device = "cuda" if device.type == "cuda" else "cpu"
 
     # Build stage schedule (joint_oracle pools all 6 training cohorts into 1 offline stage)
+    stage_defs = CONTINUAL_STAGES if custom_stages is None else custom_stages
     if method == "joint_oracle":
-        all_train_cohorts = [c for st in CONTINUAL_STAGES for c in st["cohorts"]]
+        all_train_cohorts = [c for st in stage_defs for c in st["cohorts"]]
         schedule = [
             {
                 "stage_id": 1,
@@ -449,7 +451,7 @@ def run_continual_method(
             }
         ]
     else:
-        schedule = [{**st, "epochs": epochs_per_stage} for st in CONTINUAL_STAGES]
+        schedule = [{**st, "epochs": epochs_per_stage} for st in stage_defs]
 
     stage_records: list[dict[str, Any]] = []
     first_seen_imp: dict[str, float] = {}

@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{Robustness and sensitivity ablations for \texttt{SpatialCL-KD} (3-seed Mean $\pm$ Std unless noted). \textbf{Top:} Arrival-order invariance across Forward (\texttt{CycIF} $\to$ \texttt{CODEX} $\to$ \texttt{IMC}), Reversed (\texttt{IMC} $\to$ \texttt{CODEX} $\to$ \texttt{CycIF}, 3 seeds), and Interleaved (\texttt{CODEX} $\to$ \texttt{IMC} $\to$ \texttt{CycIF}) single-cell streams. \textbf{Bottom:} Truncated-SVD distillation rank $r \in \{8, 16, 32, 64, 128\}$ sensitivity sweep (3 seeds each), showing a smooth inverted-U peak at $r \in \{32, 64\}$ and $>+0.10$ composite margin over Full-Rank LwF ($0.3733$) across a $16\times$ span of $r$.}
+\label{tab:robustness_ablations}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\multicolumn{7}{l}{\textit{Part A: Platform Arrival-Order Sensitivity (Single-Cell 4-Stage Continual Stream, Zero Raw-Data Replay)}} \\
+\midrule
+Arrival Order & Method & Params (M) & ZS Skin F1 & ZS Skin Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & Composite ($\uparrow$) \\
+\midrule
+\multirow{3}{*}{\textbf{Reversed} (\texttt{IMC} $\to$ \texttt{CODEX} $\to$ \texttt{CycIF}, 3 seeds)}
+  & \texttt{naive\_ft} & 4.39 & \textbf{0.360 $\pm$ 0.057} & $0.242 \pm 0.031$ & $-0.216 \pm 0.004$ & $0.4106 \pm 0.0112$ \\
+  & \texttt{full\_rank\_kd} (LwF) & 4.39 & $0.297 \pm 0.020$ & $0.245 \pm 0.017$ & $-0.199 \pm 0.005$ & $0.3850 \pm 0.0074$ \\
+  & \textbf{\texttt{spatial\_cl\_kd\_r32} (Ours)} & \textbf{3.90} & $0.318 \pm 0.023$ & $\mathbf{0.452 \pm 0.013}$ & $\mathbf{-0.097 \pm 0.003}$ & $\mathbf{0.4555 \pm 0.0077}$ \\
+\midrule
+\multirow{3}{*}{\textbf{Interleaved} (\texttt{CODEX} $\to$ \texttt{IMC} $\to$ \texttt{CycIF}, seed 42)}
+  & \texttt{naive\_ft} & 4.39 & \textbf{0.354} & 0.117 & $-0.290$ & $0.3584$ \\
+  & \texttt{full\_rank\_kd} (LwF) & 4.39 & 0.252 & 0.285 & $-0.220$ & $0.3769$ \\
+  & \textbf{\texttt{spatial\_cl\_kd\_r32} (Ours)} & \textbf{3.90} & 0.317 & \textbf{0.427} & $\mathbf{-0.123}$ & $\mathbf{0.4633}$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Part B: Truncated-SVD Distillation Rank $r$ Sensitivity Sweep (\texttt{spatial\_cl\_kd}, Forward Order, 3 Seeds)}} \\
+\midrule
+Rank Setting & Description & Params (M) & ZS Skin F1 & ZS Skin Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & Composite ($\uparrow$) \\
+\midrule
+$r = 8$ & Ultra-compressed eigenmodes & 3.90 & $0.392 \pm 0.023$ & $0.440 \pm 0.016$ & $-0.210 \pm 0.003$ & $0.4763 \pm 0.0024$ \\
+$r = 16$ & Compact spectral subspace & 3.90 & $0.389 \pm 0.032$ & $0.445 \pm 0.026$ & $-0.212 \pm 0.006$ & $0.4773 \pm 0.0011$ \\
+$r = 32$ & Default (\texttt{SpatialCL-KD-Small}) & 3.90 & $0.398 \pm 0.025$ & $0.440 \pm 0.027$ & $\mathbf{-0.208 \pm 0.003}$ & $0.4812 \pm 0.0018$ \\
+$r = 64$ & Peak biological transfer & 3.90 & $\mathbf{0.402 \pm 0.030}$ & $\mathbf{0.447 \pm 0.016}$ & $-0.213 \pm 0.003$ & $\mathbf{0.4832 \pm 0.0040}$ \\
+$r = 128$ & High-rank noise re-entry & 3.90 & $0.394 \pm 0.024$ & $0.435 \pm 0.022$ & $-0.211 \pm 0.007$ & $0.4788 \pm 0.0012$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -24,13 +24,17 @@ External Cohort (Panel) & Method & Params (M) & Virtual Stain $r$ & Virtual Stai
   & Official \texttt{VirTues-SP32} & 42.45 & \textbf{0.121} & \textbf{0.051} & \textbf{0.420} (44.2\%) & 5-cls Histology AUROC (F1) & 0.656 (0.324) \\
   & \textbf{\texttt{SpatialCL-KD-Img} (Ours)} & \textbf{4.37} & 0.082 & 0.048 & 0.417 (\textbf{46.2\%}) & 5-cls Histology AUROC (F1) & \textbf{0.674} (\textbf{0.354}) \\
 \midrule
-\multicolumn{8}{l}{\textit{Part B: 5-Stage Multi-Institution Zero-Replay Continual Pixel Adaptation (\texttt{Bodenmiller} $\to$ \texttt{IMMUcan '25} $\to$ \texttt{Desharnais '25} $\to$ \texttt{Sorin '23} $\to$ \texttt{CycIF})}} \\
+\multicolumn{8}{l}{\textit{Part B: 5-Stage Multi-Institution Zero-Replay Continual Pixel Adaptation (Forward 3-Seed: $p=0.011$ vs.\ FT \& LwF; Reversed: Optical $\to$ IMC)}} \\
 \midrule
-Continual Method (4.37M) & Mean $\text{BWT}_{\text{S1--S4}}$ ($\uparrow$) & S1 Bodenm.\ $r$ & S2 IMMUcan $r$ & S3 Desh.\ $r$ & S4 Sorin $r$ & Mean Final IMC $r$ ($\uparrow$) & S5 CycIF $r$ \\
+Continual Stream \& Method (4.37M) & Mean $\text{BWT}$ ($\uparrow$) & S1 Bodenm.\ $r$ & S2 IMMUcan $r$ & S3 Desh.\ $r$ & S4 Sorin $r$ & Mean Final $r$ ($\uparrow$) & CycIF $r$ (BWT) \\
 \midrule
-\texttt{Naive FT (Image)} & $-0.0657$ & 0.295 & 0.312 & 0.105 & 0.146 & 0.2145 & 0.2118 \\
-\texttt{Full-Rank LwF (Image)} & $-0.0480$ & 0.313 & 0.334 & 0.120 & 0.139 & 0.2264 & \textbf{0.2599} \\
-\textbf{\texttt{SpatialCL-KD-Img} (Zero-Replay VMD)} & $\mathbf{-0.0336}$ & \textbf{0.321} & \textbf{0.345} & \textbf{0.121} & \textbf{0.150} & \textbf{0.2344} & 0.2269 \\
+\texttt{Naive FT} (Forward, 3 seeds) & $-0.0665 \pm 0.0008$ & 0.305 & 0.304 & 0.107 & 0.138 & $0.2129 \pm 0.0004$ & 0.233 \\
+\texttt{Full-Rank LwF} (Forward, 3 seeds) & $-0.0524 \pm 0.0034$ & 0.311 & 0.320 & 0.107 & 0.146 & $0.2211 \pm 0.0031$ & \textbf{0.273} \\
+\textbf{\texttt{SpatialCL-KD-Img} (Forward VMD, 3 seeds)} & $\mathbf{-0.0399 \pm 0.0056}$ & \textbf{0.318} & \textbf{0.327} & \textbf{0.112} & \textbf{0.149} & $\mathbf{0.2266 \pm 0.0059}$ & 0.241 \\
+\midrule
+\texttt{Naive FT} (Reversed: \texttt{CycIF} $\to$ \texttt{IMC}) & $-0.0539$ & 0.361 & \textbf{0.375} & 0.143 & 0.102 & 0.2321 & 0.180 ($-0.106$) \\
+\texttt{Full-Rank LwF} (Reversed: \texttt{CycIF} $\to$ \texttt{IMC}) & $-0.0418$ & 0.362 & \textbf{0.375} & \textbf{0.150} & \textbf{0.106} & 0.2405 & 0.210 ($-0.076$) \\
+\textbf{\texttt{SpatialCL-KD-Img} (Reversed VMD)} & $\mathbf{-0.0215}$ & \textbf{0.364} & 0.374 & 0.148 & 0.102 & \textbf{0.2471} & \textbf{0.248} ($\mathbf{-0.038}$) \\
 \bottomrule
 \end{tabular}}
 \end{table*}

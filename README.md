@@ -27,7 +27,7 @@ Unlike static pixel-level or fixed-vocabulary spatial proteomics models—which 
 | `full_rank_kd` (LwF) | 4.39 | 0.360 ± 0.019 | 0.214 ± 0.005 | 0.528 ± 0.005 | 0.176 ± 0.002 | 0.086 ± 0.005 | -0.364 ± 0.007 | 0.541 ± 0.007 | 0.3733 ± 0.0039 |
 | `low_rank_kd_r32` | **3.90** | **0.411 ± 0.019** | 0.246 ± 0.034 | 0.561 ± 0.006 | 0.215 ± 0.008 | 0.125 ± 0.022 | -0.336 ± 0.021 | 0.586 ± 0.019 | 0.4029 ± 0.0048 |
 | **`SpatialCL-KD-Small` (Ours)** | **3.90** | 0.398 ± 0.025 | **0.440 ± 0.027** | **0.577 ± 0.007** | **0.234 ± 0.010** | **0.141 ± 0.015** | **-0.208 ± 0.003** | **0.590 ± 0.010** | **0.4812 ± 0.0018** |
-| **`SpatialCL-KD-Base` (Ours, 9.7M)** | 9.73 | **0.450** | **0.492** | **0.592** | **0.261** | 0.131 | -0.275 *(BWT_CT: +0.002)* | **0.591** | **0.5029** |
+| **`SpatialCL-KD-Base` (Ours, 9.7M, 3-seed)** | 9.73 | **0.457 ± 0.021** | **0.450 ± 0.051** | **0.586 ± 0.006** | **0.258 ± 0.004** | 0.136 ± 0.031 | -0.283 ± 0.009 *(BWT_CT: -0.008)* | **0.586 ± 0.004** | **0.4915 ± 0.0145** |
 
 - Paired $t$-test of **`SpatialCL-KD-Small`** vs. baselines on Composite Score: `full_rank_kd` (**$p = 4.04 \times 10^{-4}$**), `low_rank_kd` (**$p = 1.91 \times 10^{-3}$**), `ewc` (**$p = 2.52 \times 10^{-3}$**), `naive_ft` (**$p = 2.57 \times 10^{-3}$**).
 - **43% less forgetting** than full-rank LwF and **50% less forgetting** than naïve fine-tuning, while beating the offline `joint_oracle` on **Zero-Shot Unseen Cancer Cell Typing (+8.0%–13.2%)**, **Seen Cell Typing (+8.1%–9.6%)**, **Breast 22-class Subtyping (+3.5%–6.2%)**, and **Batch Integration (+12.3%)**.
@@ -79,6 +79,14 @@ Evaluated strictly zero-shot (frozen `SpatialCL-KD-Img`, 4.37M vs. official `Vir
 - **5-Stage Multi-Institution Zero-Replay Continual Pixel Adaptation** (`Bodenmiller 38ch → IMMUcan '25 38ch → Desharnais '25 15ch uint8 → Sorin '23 15ch uint8 → CycIF 8ch`): `SpatialCL-KD-Img (Zero-Replay VMD)` cuts mean IMC forgetting by **49% vs. Naïve FT** (`Mean BWT = -0.0336` vs. `-0.0657`) and **30% vs. Full-Rank LwF** (`-0.0480`), achieving the highest final retention on **all 4 IMC cohorts** (`Mean Final IMC r = 0.2344` vs. `0.2264` LwF / `0.2145` Naïve).
 
 ![External 650-patient Zenodo IMC validation and 5-stage continual pixel adaptation](paper/figures/fig8_external_zenodo_benchmark.png)
+
+### 5. Arrival-Order Invariance & Spectral Rank Sensitivity (3-Seed Reviewer Ablations)
+
+- **Arrival-Order Invariance (Single-Cell):** Reversing arrival order (`IMC → CODEX → CycIF`, 3 seeds) still cuts forgetting by **55% vs. Naïve FT** (`-0.097 ± 0.003` vs. `-0.216 ± 0.004`) and **51% vs. Full-Rank LwF** (`-0.199 ± 0.005`); interleaved order (`CODEX → IMC → CycIF`) cuts forgetting by **58% vs. Naïve FT** and **44% vs. LwF**.
+- **SVD Rank-$r$ Sweep ($r \in \{8, 16, 32, 64, 128\}$, 3 seeds):** Smooth inverted-U peak at $r \in \{32, 64\}$ (`0.4812–0.4832`), remaining tightly within `0.476–0.483` across a $16\times$ span of $r$ ($>+0.10$ above LwF `0.3733`).
+- **5-Stage Pixel Continual (3 seeds & Reversed Optical-to-IMC):** Statistically significant anti-forgetting across 3 seeds (`Mean BWT = -0.0399 ± 0.0056`, **p = 0.0113 vs. Naïve FT**, **p = 0.0115 vs. LwF**), and **60% less forgetting** under reversed `CycIF 8ch → IMC 38ch` panel expansion (`-0.0215` vs. `-0.0539`).
+
+![Robustness ablations across arrival orders, SVD ranks, and 3-seed pixel continual streams](paper/figures/fig9_reviewer_ablations.png)
 
 ### Visual Overview
 | Multi-Seed Continual Ablation | Per-Marker Leave-One-Protein-Out Imputation |
@@ -201,7 +209,8 @@ spatial-kd-fm/
 ├── scripts/                     # End-to-end prep, ESM-2 caching, 3-seed benchmarks, clinical MIL, SOTA, VirTues-SP32 & Zenodo IMC scripts
 ├── docs/                        # Static GitHub Pages academic project site
 ├── examples/                    # Minimal inference quickstart script
-├── paper/                       # LaTeX manuscript (main.tex, references.bib, 6 tables, 8 300-DPI figures)
+├── paper/                       # LaTeX manuscript (main.tex, references.bib, 7 tables, 10 300-DPI figures)
+├── MD_ANDERSON_PROTOCOL.md      # 1-page collaborator validation & checkpoint download protocol
 ├── tests/                       # Unit & end-to-end smoke tests
 ├── MODEL_CARD.md                # Hugging Face model card
 ├── CITATION.cff                 # GitHub citation metadata

@@ -299,6 +299,13 @@
         <p>Stores only previously seen ESM-2 protein vectors (~300&nbsp;KB, zero raw cells) and queries teacher and student on unmeasured historical markers during new stages&mdash;preventing whole-channel collapse across CycIF &rarr; CODEX &rarr; IMC shifts.</p>
       </div>
     </div>
+
+    <div class="figure-card" style="margin-top:22px;">
+      <img src="assets/fig0_architecture_overview.png" alt="SpatialCL-KD unified continual low-rank knowledge distillation architecture" />
+      <div class="figure-caption">
+        <strong>Architecture &amp; Continual Learning Overview.</strong> Unified single-cell (<code>SpatialCL-KD</code>) and raw-pixel (<code>SpatialCL-KD-Img</code>) low-rank encoders grounded in frozen ESM-2 protein embeddings, paired with truncated-SVD subspace KD, QR-updated orthonormal subspace preservation, and zero-replay Virtual-Marker Distillation.
+      </div>
+    </div>
   </section>
 
   <section id="results">
@@ -342,7 +349,14 @@
     <div class="figure-card">
       <img src="assets/fig8_external_zenodo_benchmark.png" alt="External 650-patient Zenodo IMC validation and 5-stage continual pixel adaptation" />
       <div class="figure-caption">
-        <strong>External 650-Patient Multi-Institution IMC Validation &amp; 5-Stage Continual Pixel Adaptation.</strong> Evaluated strictly zero-shot across 650 real patients from three CC-BY Zenodo IMC cohorts (including post-VirTues <code>IMMUcan 2025</code> and <code>Desharnais 2025</code> plus 416-patient <code>Sorin 2023</code>), compact <code>SpatialCL-KD-Img</code> (4.37M) outperforms official <code>VirTues-SP32</code> (42.45M) on <code>IMMUcan 2025</code> 5-cancer virtual staining (<em>r</em> = 0.415 vs. 0.337; 8.6&times; higher SSIM) and 14-class cell phenotyping, sweeps all four metrics on 416-patient <code>Sorin 2023</code> 5-class lung histology stratification (OVR AUROC 0.674 vs. 0.656), retains 94% of VirTues&rsquo;s AUROC on <code>Desharnais 2025</code> LUAD vs. LUSC (0.888 vs. 0.946; +23.0 pts over raw pixels), and cuts 5-stage cross-institution continual forgetting by 49% vs. Na&iuml;ve FT and 30% vs. LwF.
+        <strong>External 650-Patient Multi-Institution IMC Validation &amp; 5-Stage Continual Pixel Adaptation.</strong> Evaluated strictly zero-shot across 650 real patients from three CC-BY Zenodo IMC cohorts (including post-VirTues <code>IMMUcan 2025</code> and <code>Desharnais 2025</code> plus 416-patient <code>Sorin 2023</code>), compact <code>SpatialCL-KD-Img</code> (4.37M) outperforms official <code>VirTues-SP32</code> (42.45M) on <code>IMMUcan 2025</code> 5-cancer virtual staining (<em>r</em> = 0.415 vs. 0.337; 8.6&times; higher SSIM) and 14-class cell phenotyping, sweeps all four metrics on 416-patient <code>Sorin 2023</code> 5-class lung histology stratification (OVR AUROC 0.674 vs. 0.656), retains 94% of VirTues&rsquo;s AUROC on <code>Desharnais 2025</code> LUAD vs. LUSC (0.888 vs. 0.946; +23.0 pts over raw pixels), and cuts 5-stage cross-institution continual forgetting by 40% across 3 seeds (<em>p</em> = 0.011).
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img src="assets/fig9_reviewer_ablations.png" alt="Arrival-order invariance, SVD rank sensitivity, and 3-seed pixel continual ablations" />
+      <div class="figure-caption">
+        <strong>Arrival-Order Invariance &amp; Spectral Rank Sensitivity.</strong> Across Forward, Reversed (<code>IMC &rarr; CODEX &rarr; CycIF</code>, 3 seeds), and Interleaved single-cell sequences, <code>SpatialCL-KD</code> cuts forgetting by 43&ndash;58%, maintains a smooth inverted-U peak across a 16&times; span of SVD rank <em>r</em> &isin; {8, 16, 32, 64, 128} (&gt;+0.10 above LwF everywhere), and reduces reversed optical-to-IMC pixel forgetting by 60% vs. Na&iuml;ve FT.
       </div>
     </div>
   </section>
