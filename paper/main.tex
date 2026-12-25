@@ -1,6 +1,6 @@
 \documentclass[10pt,twocolumn]{article}
 
-\usepackage[margin=0.8in]{geometry}
+\usepackage[margin=0.78in,columnsep=0.25in]{geometry}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -8,20 +8,29 @@
 \usepackage{xcolor}
 \usepackage{multirow}
 \usepackage{placeins}
+\usepackage{titlesec}
+\usepackage{caption}
 \usepackage{cite}
 \usepackage{hyperref}
 
+\definecolor{spnavy}{HTML}{1B365D}
+\definecolor{spteal}{HTML}{0F766E}
+
 \hypersetup{
     colorlinks=true,
-    linkcolor=blue!60!black,
-    citecolor=blue!60!black,
-    urlcolor=blue!60!black
+    linkcolor=spnavy,
+    citecolor=spteal,
+    urlcolor=spnavy
 }
 
-\title{\textbf{Continual Learning Under Changing Antibody Panels via Virtual-Marker Distillation and Subspace Preservation in Spatial Proteomics}}
+\titleformat{\section}{\large\bfseries\color{spnavy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{spnavy!90!black}}{\thesubsection}{0.5em}{}
+\captionsetup{font=small,labelfont={bf,color=spnavy},skip=4pt}
+
+\title{\textbf{\color{spnavy}Virtual-Marker Distillation and Subspace Preservation Enable Zero-Replay Continual Learning Across Shifting Spatial Proteomics Panels}}
 
 \author{
-Rizwan Qureshi\thanks{Code, scripts, and reproducible checkpoints: \url{https://github.com/rizwanqureshi123/spatial-cl-kd}.}
+Rizwan Qureshi\thanks{Code, scripts, and reproducible results: \url{https://github.com/rizwanqureshi123/spatial-cl-kd}.}
 }
 
 \date{\today}
@@ -30,7 +39,7 @@ Rizwan Qureshi\thanks{Code, scripts, and reproducible checkpoints: \url{https://
 \maketitle
 
 \begin{abstract}
-Multiplexed single-cell spatial proteomics assays---including CycIF, CODEX, Imaging Mass Cytometry (IMC), and MIBI-TOF---profile heterogeneous, site-specific antibody panels within intact tumor microenvironments. While offline models learn strong multi-cohort representations when datasets are centralized, clinical oncology cohorts arrive sequentially across institutions with shifting antibody schemas (panel-incremental continual learning) and governance restrictions that discourage pooling raw patient data. We introduce \textbf{SpatialCL-KD}, a compact ($3.90\text{M}$-parameter) panel-agnostic single-cell spatial niche Transformer trained sequentially with \emph{zero raw-data replay}. Through a complete 5-seed matched-backbone factorial ablation across a 4-stage pan-cancer stream (7 cohorts; CycIF $\to$ CODEX $\to$ IMC; 136 canonical proteins), we uncover a mechanistic \textbf{double dissociation}: encoder-side subspace preservation (orthonormal historical subspace bank or truncated-SVD distillation) preserves cell-type representation geometry (held-out organ linear-probe F1 $0.428$ vs.\ $0.284$ for na\"ive fine-tuning) but suffers severe cross-panel imputation forgetting ($\text{BWT}_{\text{imp}} = -0.337$), whereas decoder-side \emph{Virtual-Marker Distillation (VMD)}---querying the frozen prior model on absent historical protein markers---preserves cross-panel imputation ($r = 0.430$) but loses cell-type geometry (F1 $0.280$). Combining VMD with orthogonal subspace control yields super-additive gains (Composite $0.4937 \pm 0.0117$, held-out F1 $0.438$, Imp $r=0.442$, $\text{BWT}_{\text{imp}} = -0.205$), cutting forgetting by \textbf{53\%} vs.\ na\"ive fine-tuning and \textbf{42\%--43\%} vs.\ full-rank LwF and Gradient Projection Memory (GPM), \textbf{outperforming} 5\% raw-data Experience Replay ($0.4820$; $+0.157$ held-out F1, scIB $0.527$ vs.\ $0.470$) and Adapter CL ($0.4490$), and closing 67\% of the gap to a converged 5-seed 12-epoch offline oracle ($0.5837$). Under controlled synthetic panel-overlap sweeps ($0\%$, $50\%$, $90\%$ shared markers) and a 10-stage pseudo-hospital stream, VMD+Subspace cuts Stage-1 forgetting by \textbf{69\%--76\%} even under disjoint within-lineage panels. We further map two crucial mechanistic boundary conditions: (i)~a 10-protein holdout test shows frozen ESM-2 improves cross-organ transfer of previously observed proteins ($r=0.373$ vs.\ $0.278$ random, $0.243$ learned IDs) but ties co-expression baselines ($r\approx 0.26\text{--}0.27$) on genuinely never-seen proteins; and (ii)~evaluating a 4th unseen proteomics platform (MIBI-TOF colorectal carcinoma) confirms cross-platform shift resilience ($+64\%$--$77\%$ relative F1 over zero-filled raw expression under $36\to 24$-marker drops), whereas extending to a second modality---targeted spatial transcriptomics (\texttt{Xenium} $\to$ \texttt{CosMx} $\to$ \texttt{MERSCOPE}; 350 organ-specific genes with near-zero cross-platform overlap, Jaccard $0.000\text{--}0.046$)---reveals that ungated VMD degrades ($0.480$ vs.\ na\"ive FT $0.523$) when teacher queries lack shared input support, whereas teacher-free subspace protection (\texttt{GPM} $0.562$, \texttt{Orth} $0.532$) remains robust and matches 30M-cell pretrained \texttt{Novae} on cross-platform scIB ($0.554$ vs.\ $0.546$). Finally, across \textbf{1,027 permanently unseen clinical cancer patients} spanning two organs---Sorin et al.\ LUAD IMC ($N=416$, 230 deaths) and Danenberg et al.\ METABRIC Breast IMC ($N=611$, 296 OS deaths, 246 RFS events)---frozen continual embeddings outperform raw expression and expert 17-cell-type proportions on lung cancer survival (multivariable Cox $\text{HR}=1.29$, $p=2.1\times 10^{-4}$ vs.\ raw $p=0.31$) and preserve survival and receptor accuracy under cross-hospital panel drops ($+0.072$ METABRIC RFS C-index, $+0.081$ unmeasured PR AUROC, $+0.057$ ER AUROC, $+0.036$ LUAD OS C-index).
+Multiplexed single-cell spatial proteomics assays---including CycIF, CODEX, Imaging Mass Cytometry (IMC), and MIBI-TOF---profile heterogeneous, site-specific antibody panels within intact tumor microenvironments. While offline models learn strong multi-cohort representations when datasets are centralized, clinical oncology cohorts arrive sequentially across institutions with shifting antibody schemas (panel-incremental continual learning) and governance restrictions that discourage pooling raw patient data. We introduce \textbf{SpatialCL-KD}, a compact ($3.90\text{M}$-parameter) panel-agnostic single-cell spatial niche Transformer trained sequentially with \emph{zero raw-data replay}. Through a complete 5-seed matched-backbone factorial ablation across a 4-stage multi-organ stream (7 cohorts; CycIF $\to$ CODEX $\to$ IMC; 136 canonical proteins), we uncover a mechanistic \textbf{double dissociation}: encoder-side subspace preservation (orthonormal historical subspace bank or truncated-SVD distillation) preserves cell-type representation geometry (held-out organ linear-probe F1 $0.428$ vs.\ $0.284$ for na\"ive fine-tuning) but suffers severe cross-panel imputation forgetting ($\text{BWT}_{\text{imp}} = -0.337$), whereas decoder-side \emph{Virtual-Marker Distillation (VMD)}---querying the frozen prior model on absent historical protein markers---preserves cross-panel imputation ($r = 0.430$) but loses cell-type geometry (F1 $0.280$). Combining VMD with orthogonal subspace control yields super-additive gains (Composite $0.4937 \pm 0.0117$, held-out F1 $0.438$, Imp $r=0.442$, $\text{BWT}_{\text{imp}} = -0.205$), cutting forgetting by \textbf{53\%} vs.\ na\"ive fine-tuning and \textbf{42\%--43\%} vs.\ full-rank LwF and Gradient Projection Memory (GPM), \textbf{outperforming} 5\% raw-data Experience Replay ($0.4820$; $+0.157$ held-out F1, scIB $0.527$ vs.\ $0.470$) and Adapter CL ($0.4490$), and closing 67\% of the gap to a converged 5-seed 12-epoch offline oracle ($0.5837$). Under controlled synthetic panel-overlap sweeps ($0\%$, $50\%$, $90\%$ shared markers) and a 10-stage pseudo-hospital stream, VMD+Subspace cuts Stage-1 forgetting by \textbf{69\%--76\%} even under disjoint within-lineage panels. We further map two crucial mechanistic boundary conditions: (i)~a 10-protein holdout test shows frozen ESM-2 improves cross-organ transfer of previously observed proteins ($r=0.373$ vs.\ $0.278$ random, $0.243$ learned IDs) but ties co-expression baselines ($r\approx 0.26\text{--}0.27$) on genuinely never-seen proteins; and (ii)~evaluating a 4th unseen proteomics platform (MIBI-TOF colorectal carcinoma) confirms cross-platform shift resilience ($+64\%$--$77\%$ relative F1 over zero-filled raw expression under $36\to 24$-marker drops), whereas extending to a second modality---targeted spatial transcriptomics (\texttt{Xenium} $\to$ \texttt{CosMx} $\to$ \texttt{MERSCOPE}; 350 organ-specific genes with near-zero cross-platform overlap, Jaccard $0.000\text{--}0.046$)---reveals that ungated VMD degrades ($0.480$ vs.\ na\"ive FT $0.523$) when teacher queries lack shared input support, whereas teacher-free subspace protection (\texttt{GPM} $0.562$, \texttt{Orth} $0.532$) remains robust and matches 30M-cell pretrained \texttt{Novae} on cross-platform scIB ($0.554$ vs.\ $0.546$). Finally, across \textbf{1,027 permanently unseen clinical cancer patients} spanning two organs---Sorin et al.\ LUAD IMC ($N=416$, 230 deaths) and Danenberg et al.\ METABRIC Breast IMC ($N=611$, 296 OS deaths, 246 RFS events)---frozen continual embeddings outperform raw expression and expert 17-cell-type proportions on lung cancer survival (multivariable Cox $\text{HR}=1.29$, $p=2.1\times 10^{-4}$ vs.\ raw $p=0.31$) and preserve survival and receptor accuracy under cross-hospital panel drops ($+0.072$ METABRIC RFS C-index, $+0.081$ unmeasured PR AUROC, $+0.057$ ER AUROC, $+0.036$ LUAD OS C-index).
 \end{abstract}
 
 \section{Introduction}
@@ -109,7 +118,7 @@ with default weights $(\lambda_{\text{vmd}}, \lambda_{\text{orth}}, \lambda_{\te
 
 \subsection{Datasets, Splits, Evaluation Metrics, and Baselines}
 \paragraph{4-Stage Continual Stream and Permanently Held-Out Organ.}
-Six pan-cancer cohorts arrive across four stages (Table~\ref{tab:datasets}; strict 80\%/20\% FOV/donor train/validation splits; 16,000 training cells/cohort, 4 epochs/stage, AdamW $\text{lr}=4\times 10^{-4}$ decaying by $0.7\times$ after Stage 1, cosine schedule, batch size 96, 5 seeds 42--46 for all 12 headline methods and 3 seeds 42--44 for secondary JEPA/dense ablations). A seventh cohort from an unseen organ and malignancy---\texttt{CODEX\_Skin\_CTCL\_Schuerch-16} (57 markers, 69 FOVs, 11 cell types)---is permanently excluded from all continual training stages.
+Six multi-organ cohorts arrive across four stages (Table~\ref{tab:datasets}; strict 80\%/20\% FOV/donor train/validation splits; 16,000 training cells/cohort, 4 epochs/stage, AdamW $\text{lr}=4\times 10^{-4}$ decaying by $0.7\times$ after Stage 1, cosine schedule, batch size 96, 5 seeds 42--46 for all 12 headline methods and 3 seeds 42--44 for secondary JEPA/dense ablations). A seventh cohort from an unseen organ and malignancy---\texttt{CODEX\_Skin\_CTCL\_Schuerch-16} (57 markers, 69 FOVs, 11 cell types)---is permanently excluded from all continual training stages.
 
 \input{tables/tab_datasets}
 
