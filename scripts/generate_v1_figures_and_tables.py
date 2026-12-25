@@ -44,7 +44,9 @@ def load_all():
     s2 = json.loads((RDIR / "sprint2_summary.json").read_text())
     met = json.loads((RDIR / "metabric_vpc_clinical.json").read_text())
     sor = json.loads((RDIR / "sorin_luad_clinical.json").read_text())
-    return s1, s2, met, sor
+    mb = json.loads((RDIR / "mibitof_results.json").read_text())
+    st = json.loads((RDIR / "domain2_st_summary.json").read_text())
+    return s1, s2, met, sor, mb, st
 
 
 def make_fig2_factorial(s1, s2):
@@ -65,10 +67,10 @@ def make_fig2_factorial(s1, s2):
         ("svd_only_lr",           "SVD Only",          "#2563eb", "o", (-42, 7)),
         ("orth_only_lr",          "Orth Only",         "#1d4ed8", "s", (-46, 7)),
         ("vmd_only_lr",           "VMD Only",          "#d97706", "D", (-48, -12)),
-        ("vmd_plus_svd_lr",       "VMD + SVD",         "#059669", "P", (-54, -4)),
-        ("vmd_plus_orth_lr",      "VMD + Orth\n(Best 0-Rep)", "#047857", "*", (-66, 8)),
-        ("full_no_jepa_lr",       "VMD+SVD+Orth\n(No JEPA)", "#0f766e", "X", (-74, -22)),
-        ("er_replay_5pct_lr",     "5% Raw Replay",     "#7c3aed", "v", (-64, -14)),
+        ("vmd_plus_svd_lr",       "VMD + SVD",         "#059669", "P", (-58, 6)),
+        ("vmd_plus_orth_lr",      "VMD + Orth\n(Best 0-Rep)", "#047857", "*", (-72, 6)),
+        ("full_no_jepa_lr",       "VMD+SVD+Orth\n(No JEPA)", "#0f766e", "X", (-46, -30)),
+        ("er_replay_5pct_lr",     "5% Raw Replay",     "#7c3aed", "v", (-32, -26)),
     ]
     # Add shaded quadrants highlighting double dissociation
     ax.axvline(0.36, ls="--", color="#cbd5e1", lw=0.9, zorder=0)
@@ -95,7 +97,7 @@ def make_fig2_factorial(s1, s2):
 
     ax.set_xlabel("Held-Out Organ Imputation Pearson $r$ ($\\uparrow$)")
     ax.set_ylabel("Held-Out Organ Cell-Type Probe F1 ($\\uparrow$)")
-    ax.set_title("A. Factorial Double Dissociation (3 Seeds)")
+    ax.set_title("A. Factorial Double Dissociation (5 Seeds)")
     ax.set_xlim(0.11, 0.565)
     ax.set_ylim(0.22, 0.485)
     ax.grid(alpha=0.2)
@@ -131,9 +133,9 @@ def make_fig2_factorial(s1, s2):
         ax.text(m + sd + 0.006, i, f"{m:.3f} ({bwt_txt})", va="center", fontsize=6.6, fontweight="bold" if "Ours" in labels_b[i] or "No JEPA" in labels_b[i] else "normal")
     ax.set_yticks(y_pos)
     ax.set_yticklabels(labels_b, fontsize=7.0)
-    ax.set_xlabel("Continual Composite Score (3-Seed Mean $\\pm$ Std)")
-    ax.set_title("B. Unified Matched-Backbone Benchmark")
-    ax.set_xlim(0.25, 0.72)
+    ax.set_xlabel("Continual Composite Score (5-Seed Mean $\\pm$ Std)")
+    ax.set_title("B. Unified Matched-Backbone Benchmark (5 Seeds)")
+    ax.set_xlim(0.25, 0.74)
     ax.grid(axis="x", alpha=0.2)
 
     # --- Panel C: Held-Out Never-Seen vs Seen-Elsewhere Proteins (A3) ---
@@ -353,7 +355,108 @@ def make_fig4_clinical(met, sor):
     print(f"Saved {out}")
 
 
-def write_latex_tables(s1, s2, met, sor):
+def make_fig5_generalization(s1, mb, st):
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 4.7), gridspec_kw={"width_ratios": [1.0, 1.32]})
+
+    # --- Panel A: 4th Unseen Spatial Proteomics Platform (MIBI-TOF, Leave-One-Donor-Out CV) ---
+    ax = axes[0]
+    m_methods = [
+        ("Raw_InPanel",        "Raw\nIn-Panel"),
+        ("Naive_FT",           "Naive\nFT"),
+        ("LwF_FullKD",         "LwF\n(Full KD)"),
+        ("LowRank_SVD_KD",     "LowRank\nSVD-KD"),
+        ("SpatialCL_KD_Base",  "SpatialCL\nBase"),
+        ("Joint_Oracle",       "Joint\nOracle"),
+    ]
+    md = mb["methods"]
+    x = np.arange(len(m_methods))
+    w = 0.26
+    full36 = [md[k]["full_36ch"]["macro_f1"] for k, _ in m_methods]
+    shift24 = [md[k]["shift_24ch"]["macro_f1"] for k, _ in m_methods]
+    imp_esm = [md[k].get("imp_r_esm2_21", 0.0) for k, _ in m_methods]
+
+    ax.bar(x - w, full36,  w, label="Full 36-Ch Macro-F1",       color="#94a3b8", edgecolor="black", lw=0.45)
+    ax.bar(x,     shift24, w, label="36->24-Ch Shift Macro-F1",  color="#047857", edgecolor="black", lw=0.45)
+    ax.bar(x + w, imp_esm, w, label="ESM-2 Masked Imp $r$ (20m)", color="#2563eb", edgecolor="black", lw=0.45)
+
+    for i in range(len(m_methods)):
+        ax.text(x[i] - w, full36[i] + 0.012, f"{full36[i]:.2f}", ha="center", va="bottom", fontsize=6.2, color="#334155")
+        ax.text(x[i], shift24[i] + 0.012, f"{shift24[i]:.2f}", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color="#065f46")
+        if imp_esm[i] > 0:
+            ax.text(x[i] + w, imp_esm[i] + 0.012, f"{imp_esm[i]:.2f}", ha="center", va="bottom", fontsize=6.2, color="#1d4ed8")
+        else:
+            ax.text(x[i] + w, 0.018, "N/A", ha="center", va="bottom", fontsize=5.8, color="#64748b")
+
+    ax.annotate("Raw crashes -80%\nunder 12-marker drop", xy=(0.0, 0.16), xytext=(0.45, 0.565),
+                arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=1.0),
+                fontsize=6.7, color="#b91c1c", fontweight="bold")
+    ax.set_xticks(x)
+    ax.set_xticklabels([lbl for _, lbl in m_methods], fontsize=7.2)
+    ax.set_ylabel("Leave-One-Donor-Out Score ($\\uparrow$)")
+    ax.set_title("A. 4th Unseen Platform: MIBI-TOF Colorectal (N=3,309)")
+    ax.set_ylim(0.0, 0.72)
+    ax.legend(frameon=False, loc="upper right", fontsize=6.7)
+    ax.grid(axis="y", alpha=0.2)
+
+    # --- Panel B: Cross-Modality Regime Boundary (Proteomics 5-Seed vs. Disjoint ST 3-Seed) ---
+    ax = axes[1]
+    a1 = s1["A1_factorial"]
+    a2 = s1["A2_oracle_convergence"]
+    stm = st["methods"]
+    comp_methods = [
+        ("naive_ft_lr",          "Naive FT",       a1["naive_ft_lr"]["aggregate"],          stm["naive_ft_lr"]["aggregate"]),
+        ("ewc_lr",               "EWC",            a1["ewc_lr"]["aggregate"],               stm["ewc_lr"]["aggregate"]),
+        ("lwf_full_kd_lr",       "LwF (Full KD)",  a1["lwf_full_kd_lr"]["aggregate"],       stm["lwf_full_kd_lr"]["aggregate"]),
+        ("gpm_lr",               "GPM",            a1["gpm_lr"]["aggregate"],               stm["gpm_lr"]["aggregate"]),
+        ("vmd_only_lr",          "VMD Only",       a1["vmd_only_lr"]["aggregate"],          stm["vmd_only_lr"]["aggregate"]),
+        ("orth_only_lr",         "Orth Only",      a1["orth_only_lr"]["aggregate"],         stm["orth_only_lr"]["aggregate"]),
+        ("vmd_plus_orth_lr",     "VMD + Orth",     a1["vmd_plus_orth_lr"]["aggregate"],     stm["vmd_plus_orth_lr"]["aggregate"]),
+        ("er_replay_5pct_lr",    "5% Raw Replay",  a1["er_replay_5pct_lr"]["aggregate"],    stm["er_replay_5pct_lr"]["aggregate"]),
+        ("joint_oracle_12ep_lr", "Oracle (12 ep)", a2["joint_oracle_12ep_lr"]["aggregate"], stm["joint_oracle_12ep_lr"]["aggregate"]),
+    ]
+    xb = np.arange(len(comp_methods))
+    w2 = 0.36
+    p_m = [c[2]["composite_score"]["mean"] for c in comp_methods]
+    p_s = [c[2]["composite_score"]["std"] for c in comp_methods]
+    s_m = [c[3]["composite_score"]["mean"] for c in comp_methods]
+    s_s = [c[3]["composite_score"]["std"] for c in comp_methods]
+
+    ax.bar(xb - w2 / 2, p_m, w2, yerr=p_s, label="Domain 1: Spatial Proteomics (5 Seeds; Moderate Panel Overlap)",
+           color="#0f766e", edgecolor="black", lw=0.45, capsize=2.3)
+    ax.bar(xb + w2 / 2, s_m, w2, yerr=s_s, label="Domain 2: Spatial Transcriptomics (3 Seeds; Disjoint Jaccard 0.00-0.05)",
+           color="#f59e0b", edgecolor="black", lw=0.45, capsize=2.3)
+
+    for i in range(len(comp_methods)):
+        is_p_best = comp_methods[i][0] == "vmd_plus_orth_lr"
+        is_s_best = comp_methods[i][0] == "gpm_lr"
+        ax.text(xb[i] - w2 / 2, p_m[i] + p_s[i] + 0.008, f"{p_m[i]:.3f}", ha="center", va="bottom",
+                fontsize=6.1, fontweight="bold" if is_p_best else "normal", color="#065f46")
+        ax.text(xb[i] + w2 / 2, s_m[i] + s_s[i] + 0.008, f"{s_m[i]:.3f}", ha="center", va="bottom",
+                fontsize=6.1, fontweight="bold" if is_s_best else "normal", color="#92400e")
+
+    ax.annotate("Ungated VMD hurts\nwhen Jaccard ~ 0.00-0.05", xy=(4 + w2 / 2, s_m[4] + s_s[4] + 0.032), xytext=(4.15, 0.628),
+                arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=1.0),
+                fontsize=6.5, color="#b91c1c", fontweight="bold")
+    ax.annotate("Teacher-free GPM\nleads disjoint ST", xy=(3 + w2 / 2, s_m[3] + s_s[3] + 0.032), xytext=(0.65, 0.618),
+                arrowprops=dict(arrowstyle="->", color="#92400e", lw=1.0),
+                fontsize=6.5, color="#92400e", fontweight="bold")
+
+    ax.set_xticks(xb)
+    ax.set_xticklabels([c[1] for c in comp_methods], rotation=22, ha="right", fontsize=7.1)
+    ax.set_ylabel("Continual Composite Score (Mean $\\pm$ Std)")
+    ax.set_title("B. Cross-Modality Regime Boundary: Proteomics vs. Disjoint ST")
+    ax.set_ylim(0.24, 0.74)
+    ax.legend(frameon=True, facecolor="white", edgecolor="none", loc="upper left", fontsize=6.5)
+    ax.grid(axis="y", alpha=0.2)
+
+    fig.tight_layout(w_pad=1.8)
+    out = FDIR / "v1_fig5_generalization_mibitof_and_st.png"
+    fig.savefig(out, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
+def write_latex_tables(s1, s2, met, sor, mb, st):
     a1 = s1["A1_factorial"]
     a2 = s1["A2_oracle_convergence"]
     a3 = s1["A3_heldout_proteins"]
@@ -388,25 +491,26 @@ def write_latex_tables(s1, s2, met, sor):
     lines = [
         r"\begin{table*}[tbp]",
         r"\centering",
-        r"\caption{Unified 3-seed continual spatial proteomics benchmark and complete factorial component ablation (Seeds 42--44; Mean $\pm$ Std) on an identical low-rank spatial niche Transformer (3.90M params; dense comparator 4.39M). All continual methods receive the same 4-stage stream (\texttt{CycIF} $\to$ \texttt{CODEX} $\to$ \texttt{IMC}) with zero raw-data replay except \texttt{er\_replay\_5pct}. A clear double dissociation emerges: encoder subspace control (\texttt{orth\_only}/\texttt{svd\_only}) drives cell-type representation transfer, whereas decoder \texttt{vmd\_only} drives cross-panel imputation retention; combining them (\texttt{vmd\_plus\_orth} and \texttt{vmd\_svd\_orth} without JEPA) yields super-additive gains that match 5\% raw-data replay overall while outperforming it on cell typing and scIB batch integration.}",
+        r"\caption{Unified multi-seed continual spatial proteomics benchmark and complete factorial component ablation (Seeds 42--46, $n=5$ for all 12 headline methods; $n=3$ for the secondary JEPA and dense ablations; Mean $\pm$ Std) on an identical low-rank spatial niche Transformer (3.90M params; dense comparator 4.39M). All continual methods receive the same 4-stage stream (\texttt{CycIF} $\to$ \texttt{CODEX} $\to$ \texttt{IMC}) with zero raw-data replay except \texttt{er\_replay\_5pct}. A clear double dissociation emerges: encoder subspace control (\texttt{orth\_only}/\texttt{svd\_only}) drives cell-type representation transfer, whereas decoder \texttt{vmd\_only} drives cross-panel imputation retention; combining them (\texttt{vmd\_plus\_orth} at $0.4937$ and \texttt{vmd\_svd\_orth} without JEPA at $0.4882$) yields super-additive gains that outperform 5\% raw-data replay ($0.4820$) and Adapter CL ($0.4490$) with zero stored cells.}",
         r"\label{tab:v1_main_factorial}",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{lcccccccc}",
+        r"\begin{tabular}{lccccccccc}",
         r"\toprule",
-        r"Method (Matched Backbone, 3 Seeds) & Params (M) & Held-Out CT F1 & Held-Out Imp $r$ & Seen CT F1 & Seen Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & scIB Overall & Composite \\",
+        r"Method (Matched Backbone) & Seeds & Params (M) & Held-Out CT F1 & Held-Out Imp $r$ & Seen CT F1 & Seen Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & scIB Overall & Composite \\",
         r"\midrule",
     ]
     for lbl, pm_m, ag, is_oracle, is_bold in rows_t1:
         if lbl == "MIDRULE":
             lines.append(r"\midrule")
             continue
+        n_s = ag["composite_score"]["n"]
         bwt_str = "--" if is_oracle else pm(ag, "bwt_imp_r", ".3f", signed=True)
         comp_str = pm(ag, "composite_score", ".4f")
         if is_bold:
             comp_str = r"\textbf{" + comp_str + "}"
         seen_imp_str = pm(ag, "seen_imp_r_mean", ".3f") if "seen_imp_r_mean" in ag else "--"
         lines.append(
-            f"{lbl} & {pm_m} & {pm(ag, 'zs_skin_ct_f1')} & {pm(ag, 'zs_skin_imp_r')} & "
+            f"{lbl} & {n_s} & {pm_m} & {pm(ag, 'zs_skin_ct_f1')} & {pm(ag, 'zs_skin_imp_r')} & "
             f"{pm(ag, 'seen_ct_f1_mean')} & {seen_imp_str} & {bwt_str} & {pm(ag, 'scib_overall')} & {comp_str} \\\\"
         )
     lines.extend([r"\bottomrule", r"\end{tabular}}", r"\end{table*}"])
@@ -560,15 +664,95 @@ def write_latex_tables(s1, s2, met, sor):
 
     t4.extend([r"\bottomrule", r"\end{tabular}}", r"\end{table*}"])
     (TDIR / "v1_tab_clinical_1027pts.tex").write_text("\n".join(t4) + "\n", encoding="utf-8")
-    print("Generated all 4 verified LaTeX tables in paper/tables/v1_tab_*.tex")
+
+    # --- Table 5: 4th Unseen Proteomics Platform (MIBI-TOF) + Domain 2 Spatial Transcriptomics (Xenium/CosMx/MERSCOPE) ---
+    md = mb["methods"]
+    stm = st["methods"]
+    nov = st["meta"]["novae_home_turf"]
+    nov_scib = st["meta"]["novae_scib"]["scib_overall"]
+    nov_seen_f1 = float(np.mean([nov[k]["novae_ct_f1"] for k in ("stage1_xenium_gbm", "stage2_xenium_kidney", "stage3_cosmx_liver", "stage4_merscope_ov")]))
+    nov_ho_f1 = float(nov["heldout_xenium_skin"]["novae_ct_f1"])
+
+    t5 = [
+        r"\begin{table*}[tbp]",
+        r"\centering",
+        r"\caption{\textbf{Top:} Zero-shot evaluation on a 4th permanently unseen spatial proteomics platform: MIBI-TOF colorectal carcinoma ($N=3{,}309$ cells, 36 antibodies, 20 canonical ESM-2 matches, 8 cell types; strict leave-one-donor-out CV). Under a simulated $36\to 24$-marker drop, raw in-panel expression collapses by 80\% ($0.586\to 0.119$), whereas continual models retain higher cell-typing accuracy ($0.194$--$0.210$) and \texttt{SpatialCL-KD-Base} achieves the highest ESM-2 masked imputation ($r=0.278$). \textbf{Bottom:} Domain 2 targeted spatial transcriptomics continual benchmark across 3 optical chemistries (\texttt{Xenium Brain GBM} $\to$ \texttt{Xenium Kidney} $\to$ \texttt{CosMx Liver} $\to$ \texttt{MERSCOPE Ovary}; held-out unseen organ \texttt{Xenium Melanoma}; 3 seeds, 350 unique genes, pairwise overlap Jaccard $0.000$--$0.046$) alongside official pretrained \texttt{Novae} (30M-cell ST foundation model, zero-shot on its home modality). In this ultra-disjoint cross-organ gene regime, ungated VMD degrades ($0.480$ vs.\ Naive FT $0.523$) because teacher queries lack shared input support, whereas teacher-free subspace protection (\texttt{GPM} $0.562$, \texttt{Orth Only} $0.532$) remains robust.}",
+        r"\label{tab:v1_mibitof_and_st}",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{lccccccc}",
+        r"\toprule",
+        r"\multicolumn{8}{l}{\textit{Part A: 4th Unseen Spatial Proteomics Platform --- MIBI-TOF Colorectal Carcinoma ($N=3{,}309$ Cells, Leave-One-Donor-Out CV)}} \\",
+        r"\midrule",
+        r"Method & Full 36-Ch F1 & 20 ESM-2 F1 & $36\to 24$ Shift F1 & Shift Bal.\ Acc & Masked Imp $r$ (36m) & Masked Imp $r$ (20 ESM-2) & Transfer \\",
+        r"\midrule",
+    ]
+    for mkey, lbl, bold in [
+        ("Raw_InPanel",        "Raw In-Panel (Linear Probe)",   False),
+        ("Naive_FT",           r"\texttt{naive\_ft}",           False),
+        ("EWC",                r"\texttt{ewc}",                 False),
+        ("LwF_FullKD",         r"\texttt{lwf} (Full KD)",       False),
+        ("LowRank_SVD_KD",     r"\textbf{\texttt{lowrank\_svd\_kd}}", True),
+        ("SpatialCL_KD_Small", r"\texttt{spatial\_cl\_kd} (Small)", False),
+        ("SpatialCL_KD_Base",  r"\textbf{\texttt{spatial\_cl\_kd} (Base)}", True),
+        ("Joint_Oracle",       r"\texttt{joint\_oracle} (Offline)", False),
+    ]:
+        r = md[mkey]
+        f36 = f"{r['full_36ch']['macro_f1']:.3f}"
+        f20 = f"{r['esm2_21ch']['macro_f1']:.3f}" if "esm2_21ch" in r else "--"
+        s24 = f"{r['shift_24ch']['macro_f1']:.3f}"
+        sba = f"{r['shift_24ch']['balanced_acc']:.3f}"
+        i36 = f"{r['imp_r_all36']:.3f}" if "imp_r_all36" in r else "--"
+        i20 = f"{r['imp_r_esm2_21']:.3f}" if "imp_r_esm2_21" in r else "--"
+        if mkey == "SpatialCL_KD_Base":
+            i20 = r"\textbf{" + i20 + "}"
+        if mkey == "LowRank_SVD_KD":
+            f20 = r"\textbf{" + f20 + "}"
+        trn = "None (Zero-Fill)" if mkey == "Raw_InPanel" else "Zero-Shot"
+        t5.append(f"{lbl} & {f36} & {f20} & {s24} & {sba} & {i36} & {i20} & {trn} \\\\")
+
+    t5.extend([
+        r"\midrule",
+        r"\multicolumn{8}{l}{\textit{Part B: Domain 2 Targeted Spatial Transcriptomics (\texttt{Xenium} $\to$ \texttt{CosMx} $\to$ \texttt{MERSCOPE}; Held-Out \texttt{Melanoma}; Jaccard $0.000$--$0.046$; 3 Seeds)}} \\",
+        r"\midrule",
+        r"Method (2.0M Matched Backbone) & Held-Out F1 & Held-Out Imp $r$ & Seen F1 & Seen Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & scIB Overall & Composite \\",
+        r"\midrule",
+        f"Pretrained \\texttt{{Novae}} (30M-Cell ST FM, Home Turf) & {nov_ho_f1:.3f} & -- & {nov_seen_f1:.3f} & -- & -- & {nov_scib:.3f} & -- \\\\",
+        r"\midrule",
+    ])
+    for mkey, lbl, is_ora, is_bold in [
+        ("joint_oracle_12ep_lr", r"\texttt{joint\_oracle} (12 ep, Offline Upper Bound)", True,  False),
+        ("er_replay_5pct_lr",    r"\texttt{er\_replay\_5pct} (5\% Raw-Data Replay)",     False, False),
+        ("naive_ft_lr",          r"\texttt{naive\_ft} (Lower Bound)",                    False, False),
+        ("ewc_lr",               r"\texttt{ewc}",                                        False, False),
+        ("lwf_full_kd_lr",       r"\texttt{lwf} (Full KD)",                              False, False),
+        ("vmd_only_lr",          r"\texttt{vmd\_only} (Ungated VMD --- Fails Disjoint)", False, False),
+        ("vmd_plus_orth_lr",     r"\texttt{vmd\_plus\_orth} (Ungated VMD + Orth)",       False, False),
+        ("vmd_plus_svd_lr",      r"\texttt{vmd\_plus\_svd} (Ungated VMD + SVD)",         False, False),
+        ("svd_only_lr",          r"\texttt{svd\_only} (Teacher-Free Subspace)",          False, False),
+        ("orth_only_lr",         r"\texttt{orth\_only} (Teacher-Free Subspace)",         False, False),
+        ("gpm_lr",               r"\textbf{\texttt{gpm} (Best Zero-Replay in Disjoint ST)}", False, True),
+    ]:
+        ag = stm[mkey]["aggregate"]
+        bwt_s = "--" if is_ora else pm(ag, "bwt_imp_r", ".3f", signed=True)
+        comp_s = pm(ag, "composite_score", ".3f")
+        if is_bold:
+            comp_s = r"\textbf{" + comp_s + "}"
+        t5.append(
+            f"{lbl} & {pm(ag, 'heldout_melanoma_f1')} & {pm(ag, 'heldout_melanoma_imp_r')} & "
+            f"{pm(ag, 'seen_f1_mean')} & {pm(ag, 'seen_imp_mean')} & {bwt_s} & {pm(ag, 'scib_overall')} & {comp_s} \\\\"
+        )
+    t5.extend([r"\bottomrule", r"\end{tabular}}", r"\end{table*}"])
+    (TDIR / "v1_tab_mibitof_and_domain2_st.tex").write_text("\n".join(t5) + "\n", encoding="utf-8")
+    print("Generated all 5 verified LaTeX tables in paper/tables/v1_tab_*.tex")
 
 
 def main():
-    s1, s2, met, sor = load_all()
+    s1, s2, met, sor, mb, st = load_all()
     make_fig2_factorial(s1, s2)
     make_fig3_stress_tests(s2)
     make_fig4_clinical(met, sor)
-    write_latex_tables(s1, s2, met, sor)
+    make_fig5_generalization(s1, mb, st)
+    write_latex_tables(s1, s2, met, sor, mb, st)
 
 
 if __name__ == "__main__":

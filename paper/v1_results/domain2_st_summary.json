@@ -1,0 +1,2104 @@
+{
+  "meta": {
+    "n_unique_genes": 350,
+    "gene_emb_dim": 512,
+    "slides": {
+      "stage1_xenium_gbm": {
+        "pattern": "Xenium_V1_FFPE_Human_Brain_Glioblastoma_With_Addon_outs",
+        "n_cells_used": 24000,
+        "n_train": 19200,
+        "n_val": 4800,
+        "n_raw_genes": 318,
+        "n_selected_genes": 80,
+        "genes": [
+          "AIF1",
+          "ALOX5AP",
+          "ANXA1",
+          "APH1A",
+          "APOD",
+          "APOE",
+          "AQP4",
+          "BACE1",
+          "BCAN",
+          "BEX1",
+          "C3",
+          "CAPN3",
+          "CCN2",
+          "CD68",
+          "CD74",
+          "CLDN11",
+          "CNDP1",
+          "CNTN2",
+          "DNER",
+          "DUSP1",
+          "EFHD1",
+          "ENC1",
+          "ERBB3",
+          "ERMN",
+          "FCER1G",
+          "FCGR3A",
+          "FGFR2",
+          "GJA1",
+          "GPR34",
+          "HHATL",
+          "HLA-DMB",
+          "HPCA",
+          "HS3ST2",
+          "IDH2",
+          "IFITM3",
+          "IGFBP5",
+          "IGFBP7",
+          "MAF",
+          "MAG",
+          "MAL",
+          "MEST",
+          "MGST1",
+          "MMD",
+          "MOBP",
+          "MOG",
+          "MS4A6A",
+          "MYRF",
+          "NOTCH1",
+          "NPTX1",
+          "NPTXR",
+          "NRGN",
+          "NRN1",
+          "OLIG2",
+          "OPALIN",
+          "PARK7",
+          "PCNA",
+          "PCSK6",
+          "PRNP",
+          "PROX1",
+          "PSEN1",
+          "PTEN",
+          "PTPRZ1",
+          "RAPGEF5",
+          "RGS4",
+          "RNASET2",
+          "SERPINA3",
+          "SLC17A7",
+          "SLC6A1",
+          "SNCA",
+          "SOX10",
+          "SOX2",
+          "SOX9",
+          "SPOCK3",
+          "ST18",
+          "STAT3",
+          "SV2B",
+          "SYNPR",
+          "TMIGD3",
+          "UGT8",
+          "VSIG4"
+        ]
+      },
+      "stage2_xenium_kidney": {
+        "pattern": "Xenium_V1_hKidney_cancer_section_outs",
+        "n_cells_used": 24000,
+        "n_train": 19200,
+        "n_val": 4800,
+        "n_raw_genes": 376,
+        "n_selected_genes": 80,
+        "genes": [
+          "ACTA2",
+          "ACTG2",
+          "ADAMTS1",
+          "AIF1",
+          "BASP1",
+          "BCL2L11",
+          "C1ORF162",
+          "CAVIN1",
+          "CCL5",
+          "CD14",
+          "CD163",
+          "CD2",
+          "CD247",
+          "CD28",
+          "CD3D",
+          "CD3E",
+          "CD4",
+          "CD68",
+          "CD86",
+          "CD8A",
+          "CD93",
+          "CFB",
+          "CNN1",
+          "COL5A2",
+          "CRISPLD2",
+          "CTLA4",
+          "CTSK",
+          "CXCL9",
+          "CXCR4",
+          "CYTIP",
+          "DST",
+          "FBLN1",
+          "FBN1",
+          "FCGR1A",
+          "FCGR3A",
+          "FGL2",
+          "FHL2",
+          "GEM",
+          "GLIPR1",
+          "GPR183",
+          "GZMA",
+          "GZMK",
+          "HAVCR2",
+          "IGSF6",
+          "IL2RA",
+          "IL7R",
+          "KCNMA1",
+          "LILRB2",
+          "LTBP2",
+          "MDM2",
+          "MPEG1",
+          "MS4A4A",
+          "MS4A6A",
+          "MYH11",
+          "MYLK",
+          "NKG7",
+          "PCNA",
+          "PDGFRA",
+          "PDGFRB",
+          "PDPN",
+          "PECAM1",
+          "PLA2G7",
+          "PMP22",
+          "PRDM1",
+          "PTGDS",
+          "PTPRC",
+          "RTKN2",
+          "SERPINB9",
+          "SFRP4",
+          "SLAMF7",
+          "TCF4",
+          "TCIM",
+          "TFPI",
+          "THBS2",
+          "THY1",
+          "TNC",
+          "TRAC",
+          "VCAN",
+          "VSIG4",
+          "VWF"
+        ]
+      },
+      "stage3_cosmx_liver": {
+        "pattern": "cosmx_cancer_liver",
+        "n_cells_used": 24000,
+        "n_train": 19199,
+        "n_val": 4801,
+        "n_raw_genes": 998,
+        "n_selected_genes": 80,
+        "genes": [
+          "ANXA2",
+          "APOA1",
+          "APOC1",
+          "APOE",
+          "ATP5F1E",
+          "B2M",
+          "CALM2",
+          "CD63",
+          "CD74",
+          "CD81",
+          "CLU",
+          "CSTB",
+          "CTSD",
+          "ENO1",
+          "FAU",
+          "FGG",
+          "FKBP5",
+          "FN1",
+          "GC",
+          "GLUL",
+          "GPX1",
+          "H2AZ1",
+          "H4C3",
+          "HLA-A",
+          "HLA-DPA1",
+          "HLA-DQB1",
+          "HLA-DRA",
+          "HLA-DRB1",
+          "HMGN2",
+          "HSP90AA1",
+          "HSP90AB1",
+          "HSP90B1",
+          "HSPA1A",
+          "HSPB1",
+          "IFI27",
+          "IFI6",
+          "IFITM3",
+          "IL32",
+          "ITM2B",
+          "JUN",
+          "KRT18",
+          "KRT8",
+          "LAMP2",
+          "LGALS3BP",
+          "MALAT1",
+          "MIF",
+          "MT2A",
+          "MYL12A",
+          "NDRG1",
+          "NEAT1",
+          "NUPR1",
+          "PFN1",
+          "PGK1",
+          "PPIA",
+          "PSAP",
+          "RARRES2",
+          "REG1A",
+          "RPL21",
+          "RPL34",
+          "RPL37",
+          "S100A10",
+          "S100A6",
+          "SELENOP",
+          "SERPINA1",
+          "SERPINA3",
+          "SH3BGRL3",
+          "SOD1",
+          "SOD2",
+          "SPP1",
+          "SQSTM1",
+          "STMN1",
+          "TIMP1",
+          "TPI1",
+          "TPM1",
+          "TPT1",
+          "TUBB",
+          "TUBB4B",
+          "VEGFA",
+          "VIM",
+          "VTN"
+        ]
+      },
+      "stage4_merscope_ov": {
+        "pattern": "HumanOvarianCancerPatient2Slice2_region_0",
+        "n_cells_used": 24000,
+        "n_train": 19200,
+        "n_val": 4800,
+        "n_raw_genes": 500,
+        "n_selected_genes": 80,
+        "genes": [
+          "NFKB2",
+          "MMP11",
+          "XBP1",
+          "NFKBIA",
+          "ACTA2",
+          "COL1A1",
+          "CCND1",
+          "DUSP1",
+          "TNFSF10",
+          "LRP1",
+          "CDKN1A",
+          "SOX9",
+          "BST2",
+          "LGR6",
+          "PDGFRA",
+          "CDK4",
+          "MMP7",
+          "CDH1",
+          "CREBBP",
+          "BRD4",
+          "EPCAM",
+          "LAMC2",
+          "STAT3",
+          "LGR5",
+          "YAP1",
+          "MAML1",
+          "STAT6",
+          "ITGB1",
+          "JUNB",
+          "CEBPB",
+          "FOS",
+          "IRS1",
+          "BMP1",
+          "BCL2L1",
+          "HIF1A",
+          "STING1",
+          "SOCS3",
+          "PKM",
+          "INSR",
+          "JAK1",
+          "BAX",
+          "CTNNB1",
+          "LAMB3",
+          "EPHA2",
+          "TGFBR2",
+          "SOD2",
+          "LMNA",
+          "JUN",
+          "COL5A1",
+          "VEGFA",
+          "HDAC1",
+          "HLA-DMA",
+          "NRP1",
+          "COL4A1",
+          "SPRY2",
+          "MYC",
+          "SPP1",
+          "HLA-DRA",
+          "NFE2L2",
+          "RELA",
+          "AKT1",
+          "HLA-B",
+          "AMOTL2",
+          "FGFR1",
+          "TAPBP",
+          "FN1",
+          "WWTR1",
+          "WNT5A",
+          "ENG",
+          "MUC1",
+          "TGFBI",
+          "PTK2",
+          "TEAD1",
+          "TCF7L2",
+          "ERBB2",
+          "NDUFA4L2",
+          "IGF1R",
+          "CDH5",
+          "EPHB4",
+          "SERPINA1"
+        ]
+      },
+      "heldout_xenium_skin": {
+        "pattern": "Xeniumranger_V1_hSkin_Melanoma_Add_on_FFPE_outs",
+        "n_cells_used": 24000,
+        "n_train": 19199,
+        "n_val": 4801,
+        "n_raw_genes": 379,
+        "n_selected_genes": 80,
+        "genes": [
+          "APCDD1",
+          "ARHGDIB",
+          "BIRC3",
+          "C3",
+          "CALD1",
+          "CCL5",
+          "CCND1",
+          "CD3D",
+          "CD3E",
+          "CD63",
+          "CD68",
+          "CD8A",
+          "COL6A1",
+          "COL6A3",
+          "COTL1",
+          "CRYAB",
+          "CTNNB1",
+          "CTSL",
+          "CTSZ",
+          "CXCL10",
+          "CXCL12",
+          "CXCR4",
+          "CYB561A3",
+          "DST",
+          "EDNRB",
+          "FBXO7",
+          "FCER1G",
+          "FN1",
+          "GIMAP7",
+          "GYPC",
+          "GZMA",
+          "GZMK",
+          "HLA-DPB1",
+          "HMGB2",
+          "HMGN2",
+          "IFI27",
+          "IFI6",
+          "IFITM1",
+          "IL7R",
+          "IRF1",
+          "IRF4",
+          "IRF8",
+          "ITGA6",
+          "ITGB1",
+          "KIT",
+          "LENG8",
+          "LYZ",
+          "MARCKSL1",
+          "MITF",
+          "MLANA",
+          "MYC",
+          "NRP2",
+          "NSG1",
+          "PLP1",
+          "PMEL",
+          "POSTN",
+          "PTEN",
+          "PTGDS",
+          "QPCT",
+          "S100A4",
+          "S100B",
+          "SERPINE2",
+          "SERPING1",
+          "SLC8A1",
+          "SNCA",
+          "SOX10",
+          "STMN1",
+          "TBC1D7",
+          "TCF7",
+          "TFAP2A",
+          "TFAP2B",
+          "TGFB1",
+          "TIGIT",
+          "TNC",
+          "TRPM1",
+          "TSC22D1",
+          "TYMS",
+          "TYR",
+          "TYRP1",
+          "VIM"
+        ]
+      }
+    },
+    "gene_overlaps": {
+      "stage1_xenium_gbm__vs__stage2_xenium_kidney": {
+        "shared": 6,
+        "jaccard": 0.039
+      },
+      "stage1_xenium_gbm__vs__stage3_cosmx_liver": {
+        "shared": 4,
+        "jaccard": 0.026
+      },
+      "stage1_xenium_gbm__vs__stage4_merscope_ov": {
+        "shared": 3,
+        "jaccard": 0.019
+      },
+      "stage1_xenium_gbm__vs__heldout_xenium_skin": {
+        "shared": 6,
+        "jaccard": 0.039
+      },
+      "stage2_xenium_kidney__vs__stage3_cosmx_liver": {
+        "shared": 0,
+        "jaccard": 0.0
+      },
+      "stage2_xenium_kidney__vs__stage4_merscope_ov": {
+        "shared": 2,
+        "jaccard": 0.013
+      },
+      "stage2_xenium_kidney__vs__heldout_xenium_skin": {
+        "shared": 12,
+        "jaccard": 0.081
+      },
+      "stage3_cosmx_liver__vs__stage4_merscope_ov": {
+        "shared": 7,
+        "jaccard": 0.046
+      },
+      "stage3_cosmx_liver__vs__heldout_xenium_skin": {
+        "shared": 7,
+        "jaccard": 0.046
+      },
+      "stage4_merscope_ov__vs__heldout_xenium_skin": {
+        "shared": 5,
+        "jaccard": 0.032
+      }
+    },
+    "novae_home_turf": {
+      "stage1_xenium_gbm": {
+        "novae_ct_f1": 0.2055,
+        "novae_val_embed_path": "/home/rizwanqureshi12/foundation_model/data/domain2_st_shards/stage1_xenium_gbm_novae_val_emb.npy"
+      },
+      "stage2_xenium_kidney": {
+        "novae_ct_f1": 0.2402,
+        "novae_val_embed_path": "/home/rizwanqureshi12/foundation_model/data/domain2_st_shards/stage2_xenium_kidney_novae_val_emb.npy"
+      },
+      "stage3_cosmx_liver": {
+        "novae_ct_f1": 0.3002,
+        "novae_val_embed_path": "/home/rizwanqureshi12/foundation_model/data/domain2_st_shards/stage3_cosmx_liver_novae_val_emb.npy"
+      },
+      "stage4_merscope_ov": {
+        "novae_ct_f1": 0.3992,
+        "novae_val_embed_path": "/home/rizwanqureshi12/foundation_model/data/domain2_st_shards/stage4_merscope_ov_novae_val_emb.npy"
+      },
+      "heldout_xenium_skin": {
+        "novae_ct_f1": 0.325,
+        "novae_val_embed_path": "/home/rizwanqureshi12/foundation_model/data/domain2_st_shards/heldout_xenium_skin_novae_val_emb.npy"
+      }
+    },
+    "novae_scib": {
+      "bio_asw": 0.4429,
+      "batch_asw": 0.9525,
+      "scib_clisi": 0.6759,
+      "scib_ilisi": 0.0989,
+      "scib_overall": 0.5459
+    }
+  },
+  "methods": {
+    "naive_ft_lr": {
+      "per_seed": {
+        "42": {
+          "method": "naive_ft_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6316,
+          "heldout_melanoma_imp_r": 0.1449,
+          "seen_f1_mean": 0.7329,
+          "seen_imp_mean": 0.4236,
+          "bwt_imp_r": -0.2051,
+          "scib_overall": 0.5312,
+          "composite_score": 0.5091,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7312,
+              "imp_r": 0.4023
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7201,
+              "imp_r": 0.4176
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7106,
+              "imp_r": 0.3659
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7696,
+              "imp_r": 0.5085
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6316,
+              "imp_r": 0.1449
+            }
+          },
+          "elapsed_sec": 131.7
+        },
+        "43": {
+          "method": "naive_ft_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6216,
+          "heldout_melanoma_imp_r": 0.1508,
+          "seen_f1_mean": 0.7163,
+          "seen_imp_mean": 0.4719,
+          "bwt_imp_r": -0.1533,
+          "scib_overall": 0.5466,
+          "composite_score": 0.5236,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.695,
+              "imp_r": 0.5989
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6932,
+              "imp_r": 0.3964
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7096,
+              "imp_r": 0.3777
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7673,
+              "imp_r": 0.5145
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6216,
+              "imp_r": 0.1508
+            }
+          },
+          "elapsed_sec": 130.1
+        },
+        "44": {
+          "method": "naive_ft_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6239,
+          "heldout_melanoma_imp_r": 0.234,
+          "seen_f1_mean": 0.7114,
+          "seen_imp_mean": 0.4577,
+          "bwt_imp_r": -0.1608,
+          "scib_overall": 0.5374,
+          "composite_score": 0.5353,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.741,
+              "imp_r": 0.5659
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6521,
+              "imp_r": 0.3977
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7169,
+              "imp_r": 0.3647
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7356,
+              "imp_r": 0.5027
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6239,
+              "imp_r": 0.234
+            }
+          },
+          "elapsed_sec": 126.1
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6257,
+          "std": 0.005237365750069409,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.17656666666666665,
+          "std": 0.04982613102914308,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7202000000000001,
+          "std": 0.011268096556206796,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.45106666666666667,
+          "std": 0.024823846062472545,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.17306666666666667,
+          "std": 0.027993987449688795,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5383999999999999,
+          "std": 0.007748548251124191,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5226666666666667,
+          "std": 0.013124912698122349,
+          "n": 3
+        }
+      }
+    },
+    "ewc_lr": {
+      "per_seed": {
+        "42": {
+          "method": "ewc_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6075,
+          "heldout_melanoma_imp_r": 0.1229,
+          "seen_f1_mean": 0.7139,
+          "seen_imp_mean": 0.3977,
+          "bwt_imp_r": -0.2347,
+          "scib_overall": 0.5192,
+          "composite_score": 0.4839,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.6809,
+              "imp_r": 0.357
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7105,
+              "imp_r": 0.364
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7219,
+              "imp_r": 0.3709
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7422,
+              "imp_r": 0.4989
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6075,
+              "imp_r": 0.1229
+            }
+          },
+          "elapsed_sec": 143.0
+        },
+        "43": {
+          "method": "ewc_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6182,
+          "heldout_melanoma_imp_r": 0.1558,
+          "seen_f1_mean": 0.7054,
+          "seen_imp_mean": 0.4773,
+          "bwt_imp_r": -0.1464,
+          "scib_overall": 0.5483,
+          "composite_score": 0.5239,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.6808,
+              "imp_r": 0.6258
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6819,
+              "imp_r": 0.3893
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7081,
+              "imp_r": 0.3802
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7509,
+              "imp_r": 0.5137
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6182,
+              "imp_r": 0.1558
+            }
+          },
+          "elapsed_sec": 160.1
+        },
+        "44": {
+          "method": "ewc_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6283,
+          "heldout_melanoma_imp_r": 0.1846,
+          "seen_f1_mean": 0.7334,
+          "seen_imp_mean": 0.4665,
+          "bwt_imp_r": -0.1519,
+          "scib_overall": 0.538,
+          "composite_score": 0.5341,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7365,
+              "imp_r": 0.6378
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7365,
+              "imp_r": 0.3728
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7032,
+              "imp_r": 0.345
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7575,
+              "imp_r": 0.5104
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6283,
+              "imp_r": 0.1846
+            }
+          },
+          "elapsed_sec": 154.4
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.618,
+          "std": 0.01040144220769405,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.15443333333333334,
+          "std": 0.030872695595515028,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7175666666666668,
+          "std": 0.014355602855099256,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.44716666666666666,
+          "std": 0.043178389656555446,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.17766666666666667,
+          "std": 0.04946881172348223,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5351666666666667,
+          "std": 0.01475545097017823,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5139666666666667,
+          "std": 0.026533249581107365,
+          "n": 3
+        }
+      }
+    },
+    "lwf_full_kd_lr": {
+      "per_seed": {
+        "42": {
+          "method": "lwf_full_kd_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6143,
+          "heldout_melanoma_imp_r": 0.1985,
+          "seen_f1_mean": 0.7386,
+          "seen_imp_mean": 0.3881,
+          "bwt_imp_r": -0.2427,
+          "scib_overall": 0.5488,
+          "composite_score": 0.5056,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7376,
+              "imp_r": 0.231
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7391,
+              "imp_r": 0.4089
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7284,
+              "imp_r": 0.4193
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7493,
+              "imp_r": 0.4931
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6143,
+              "imp_r": 0.1985
+            }
+          },
+          "elapsed_sec": 136.9
+        },
+        "43": {
+          "method": "lwf_full_kd_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6191,
+          "heldout_melanoma_imp_r": 0.1469,
+          "seen_f1_mean": 0.7158,
+          "seen_imp_mean": 0.4796,
+          "bwt_imp_r": -0.1323,
+          "scib_overall": 0.5565,
+          "composite_score": 0.5284,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7049,
+              "imp_r": 0.6325
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6847,
+              "imp_r": 0.3943
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7206,
+              "imp_r": 0.3884
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7529,
+              "imp_r": 0.5032
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6191,
+              "imp_r": 0.1469
+            }
+          },
+          "elapsed_sec": 138.2
+        },
+        "44": {
+          "method": "lwf_full_kd_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6125,
+          "heldout_melanoma_imp_r": 0.1254,
+          "seen_f1_mean": 0.7364,
+          "seen_imp_mean": 0.4773,
+          "bwt_imp_r": -0.1245,
+          "scib_overall": 0.5583,
+          "composite_score": 0.528,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.736,
+              "imp_r": 0.6374
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7238,
+              "imp_r": 0.3826
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7278,
+              "imp_r": 0.4024
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7581,
+              "imp_r": 0.4868
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6125,
+              "imp_r": 0.1254
+            }
+          },
+          "elapsed_sec": 135.9
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6153000000000001,
+          "std": 0.003411744421846375,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.15693333333333334,
+          "std": 0.03756864827663265,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7302666666666667,
+          "std": 0.012576698029822218,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.4483333333333333,
+          "std": 0.05217627174620025,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.1665,
+          "std": 0.06610627806797173,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5545333333333333,
+          "std": 0.005046120622154573,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5206666666666667,
+          "std": 0.013049648781991514,
+          "n": 3
+        }
+      }
+    },
+    "gpm_lr": {
+      "per_seed": {
+        "42": {
+          "method": "gpm_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6135,
+          "heldout_melanoma_imp_r": 0.2333,
+          "seen_f1_mean": 0.7014,
+          "seen_imp_mean": 0.4958,
+          "bwt_imp_r": -0.1098,
+          "scib_overall": 0.54,
+          "composite_score": 0.5467,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7018,
+              "imp_r": 0.6436
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6822,
+              "imp_r": 0.4369
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.6796,
+              "imp_r": 0.3912
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7418,
+              "imp_r": 0.5116
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6135,
+              "imp_r": 0.2333
+            }
+          },
+          "elapsed_sec": 161.6
+        },
+        "43": {
+          "method": "gpm_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6218,
+          "heldout_melanoma_imp_r": 0.1979,
+          "seen_f1_mean": 0.7309,
+          "seen_imp_mean": 0.5245,
+          "bwt_imp_r": -0.085,
+          "scib_overall": 0.5663,
+          "composite_score": 0.5595,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7118,
+              "imp_r": 0.7284
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7192,
+              "imp_r": 0.4092
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7195,
+              "imp_r": 0.4451
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7731,
+              "imp_r": 0.5151
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6218,
+              "imp_r": 0.1979
+            }
+          },
+          "elapsed_sec": 141.4
+        },
+        "44": {
+          "method": "gpm_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.631,
+          "heldout_melanoma_imp_r": 0.2821,
+          "seen_f1_mean": 0.7278,
+          "seen_imp_mean": 0.5279,
+          "bwt_imp_r": -0.0719,
+          "scib_overall": 0.5561,
+          "composite_score": 0.5802,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.739,
+              "imp_r": 0.7535
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7024,
+              "imp_r": 0.4186
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7207,
+              "imp_r": 0.427
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7492,
+              "imp_r": 0.5126
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.631,
+              "imp_r": 0.2821
+            }
+          },
+          "elapsed_sec": 137.8
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6221,
+          "std": 0.008753856293085902,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.23776666666666668,
+          "std": 0.04227733829527747,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7200333333333333,
+          "std": 0.016211210113169616,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.5160666666666667,
+          "std": 0.017633585379421085,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.08889999999999999,
+          "std": 0.019248636315334126,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5541333333333334,
+          "std": 0.0132598391141572,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5621333333333333,
+          "std": 0.016904535880447435,
+          "n": 3
+        }
+      }
+    },
+    "vmd_only_lr": {
+      "per_seed": {
+        "42": {
+          "method": "vmd_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6071,
+          "heldout_melanoma_imp_r": 0.0756,
+          "seen_f1_mean": 0.7055,
+          "seen_imp_mean": 0.3365,
+          "bwt_imp_r": -0.3127,
+          "scib_overall": 0.5051,
+          "composite_score": 0.4464,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.6832,
+              "imp_r": 0.2957
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.685,
+              "imp_r": 0.1785
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7189,
+              "imp_r": 0.3739
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7348,
+              "imp_r": 0.4981
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6071,
+              "imp_r": 0.0756
+            }
+          },
+          "elapsed_sec": 141.5
+        },
+        "43": {
+          "method": "vmd_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6287,
+          "heldout_melanoma_imp_r": 0.2038,
+          "seen_f1_mean": 0.7191,
+          "seen_imp_mean": 0.4363,
+          "bwt_imp_r": -0.198,
+          "scib_overall": 0.5257,
+          "composite_score": 0.5202,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.6841,
+              "imp_r": 0.6462
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7187,
+              "imp_r": 0.1813
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7196,
+              "imp_r": 0.4073
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7539,
+              "imp_r": 0.5105
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6287,
+              "imp_r": 0.2038
+            }
+          },
+          "elapsed_sec": 139.2
+        },
+        "44": {
+          "method": "vmd_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6041,
+          "heldout_melanoma_imp_r": 0.1018,
+          "seen_f1_mean": 0.7163,
+          "seen_imp_mean": 0.3818,
+          "bwt_imp_r": -0.2627,
+          "scib_overall": 0.5314,
+          "composite_score": 0.4725,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7132,
+              "imp_r": 0.3426
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6816,
+              "imp_r": 0.3606
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7137,
+              "imp_r": 0.315
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7567,
+              "imp_r": 0.509
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6041,
+              "imp_r": 0.1018
+            }
+          },
+          "elapsed_sec": 135.6
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6133000000000001,
+          "std": 0.013420879255846131,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.12706666666666666,
+          "std": 0.06773192255748639,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7136333333333332,
+          "std": 0.007181457605064108,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.3848666666666667,
+          "std": 0.049970624704253334,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.2578,
+          "std": 0.057506782208709945,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5207333333333333,
+          "std": 0.013835582146528313,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.4797,
+          "std": 0.03742312119532521,
+          "n": 3
+        }
+      }
+    },
+    "orth_only_lr": {
+      "per_seed": {
+        "42": {
+          "method": "orth_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6169,
+          "heldout_melanoma_imp_r": 0.2138,
+          "seen_f1_mean": 0.735,
+          "seen_imp_mean": 0.4647,
+          "bwt_imp_r": -0.1382,
+          "scib_overall": 0.5307,
+          "composite_score": 0.5391,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7391,
+              "imp_r": 0.576
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7201,
+              "imp_r": 0.4194
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7235,
+              "imp_r": 0.3746
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7572,
+              "imp_r": 0.4889
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6169,
+              "imp_r": 0.2138
+            }
+          },
+          "elapsed_sec": 135.7
+        },
+        "43": {
+          "method": "orth_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6047,
+          "heldout_melanoma_imp_r": 0.1837,
+          "seen_f1_mean": 0.7102,
+          "seen_imp_mean": 0.4808,
+          "bwt_imp_r": -0.1287,
+          "scib_overall": 0.5492,
+          "composite_score": 0.5313,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.698,
+              "imp_r": 0.6455
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6822,
+              "imp_r": 0.3868
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7177,
+              "imp_r": 0.3895
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.743,
+              "imp_r": 0.5013
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6047,
+              "imp_r": 0.1837
+            }
+          },
+          "elapsed_sec": 141.3
+        },
+        "44": {
+          "method": "orth_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6086,
+          "heldout_melanoma_imp_r": 0.1616,
+          "seen_f1_mean": 0.7272,
+          "seen_imp_mean": 0.4594,
+          "bwt_imp_r": -0.1428,
+          "scib_overall": 0.5391,
+          "composite_score": 0.5242,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7166,
+              "imp_r": 0.5792
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7197,
+              "imp_r": 0.4022
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7179,
+              "imp_r": 0.3696
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7546,
+              "imp_r": 0.4866
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6086,
+              "imp_r": 0.1616
+            }
+          },
+          "elapsed_sec": 131.6
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6100666666666666,
+          "std": 0.006230837289910019,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.18636666666666665,
+          "std": 0.0262019719359695,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7241333333333334,
+          "std": 0.01268121971000157,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.4683,
+          "std": 0.011144954015158621,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.1365666666666667,
+          "std": 0.007190502995850381,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5396666666666666,
+          "std": 0.00926300887041214,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5315333333333333,
+          "std": 0.0074527399883085625,
+          "n": 3
+        }
+      }
+    },
+    "svd_only_lr": {
+      "per_seed": {
+        "42": {
+          "method": "svd_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6052,
+          "heldout_melanoma_imp_r": 0.1789,
+          "seen_f1_mean": 0.7166,
+          "seen_imp_mean": 0.4641,
+          "bwt_imp_r": -0.1304,
+          "scib_overall": 0.5505,
+          "composite_score": 0.529,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7196,
+              "imp_r": 0.5825
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6999,
+              "imp_r": 0.4176
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7015,
+              "imp_r": 0.3696
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7452,
+              "imp_r": 0.4865
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6052,
+              "imp_r": 0.1789
+            }
+          },
+          "elapsed_sec": 149.6
+        },
+        "43": {
+          "method": "svd_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6051,
+          "heldout_melanoma_imp_r": 0.1655,
+          "seen_f1_mean": 0.6945,
+          "seen_imp_mean": 0.4707,
+          "bwt_imp_r": -0.1348,
+          "scib_overall": 0.5486,
+          "composite_score": 0.5218,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.6911,
+              "imp_r": 0.6384
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6701,
+              "imp_r": 0.3703
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.6844,
+              "imp_r": 0.3889
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7325,
+              "imp_r": 0.4851
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6051,
+              "imp_r": 0.1655
+            }
+          },
+          "elapsed_sec": 139.7
+        },
+        "44": {
+          "method": "svd_only_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6347,
+          "heldout_melanoma_imp_r": 0.0598,
+          "seen_f1_mean": 0.7028,
+          "seen_imp_mean": 0.4203,
+          "bwt_imp_r": -0.1816,
+          "scib_overall": 0.5475,
+          "composite_score": 0.4927,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.701,
+              "imp_r": 0.5047
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6966,
+              "imp_r": 0.3128
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.6919,
+              "imp_r": 0.3839
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7218,
+              "imp_r": 0.4797
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6347,
+              "imp_r": 0.0598
+            }
+          },
+          "elapsed_sec": 150.1
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.615,
+          "std": 0.017060773722196818,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.13473333333333334,
+          "std": 0.06523912425326794,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7046333333333333,
+          "std": 0.011163482132978648,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.45170000000000005,
+          "std": 0.02739269975741712,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.14893333333333333,
+          "std": 0.028375576352443203,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5488666666666666,
+          "std": 0.0015176736583776304,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5145000000000001,
+          "std": 0.019219521325985204,
+          "n": 3
+        }
+      }
+    },
+    "vmd_plus_orth_lr": {
+      "per_seed": {
+        "42": {
+          "method": "vmd_plus_orth_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6376,
+          "heldout_melanoma_imp_r": 0.0805,
+          "seen_f1_mean": 0.7133,
+          "seen_imp_mean": 0.436,
+          "bwt_imp_r": -0.1765,
+          "scib_overall": 0.5209,
+          "composite_score": 0.5003,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7172,
+              "imp_r": 0.5372
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6852,
+              "imp_r": 0.3542
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7151,
+              "imp_r": 0.3543
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7356,
+              "imp_r": 0.4982
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6376,
+              "imp_r": 0.0805
+            }
+          },
+          "elapsed_sec": 135.8
+        },
+        "43": {
+          "method": "vmd_plus_orth_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6084,
+          "heldout_melanoma_imp_r": 0.1883,
+          "seen_f1_mean": 0.7166,
+          "seen_imp_mean": 0.4394,
+          "bwt_imp_r": -0.1809,
+          "scib_overall": 0.5388,
+          "composite_score": 0.5167,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.6842,
+              "imp_r": 0.6219
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7067,
+              "imp_r": 0.2206
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7307,
+              "imp_r": 0.4202
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7448,
+              "imp_r": 0.4947
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6084,
+              "imp_r": 0.1883
+            }
+          },
+          "elapsed_sec": 141.1
+        },
+        "44": {
+          "method": "vmd_plus_orth_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.5961,
+          "heldout_melanoma_imp_r": 0.1307,
+          "seen_f1_mean": 0.7063,
+          "seen_imp_mean": 0.4355,
+          "bwt_imp_r": -0.1723,
+          "scib_overall": 0.5405,
+          "composite_score": 0.5013,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7077,
+              "imp_r": 0.4829
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6826,
+              "imp_r": 0.3649
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.6998,
+              "imp_r": 0.4024
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7348,
+              "imp_r": 0.4917
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.5961,
+              "imp_r": 0.1307
+            }
+          },
+          "elapsed_sec": 145.3
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6140333333333333,
+          "std": 0.021315800086633682,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.13316666666666666,
+          "std": 0.05394231486813792,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7120666666666667,
+          "std": 0.00525959440768328,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.43696666666666667,
+          "std": 0.002122105872319609,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.17656666666666668,
+          "std": 0.0043003875794320355,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5334,
+          "std": 0.01085863711521843,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5061,
+          "std": 0.00919347594764901,
+          "n": 3
+        }
+      }
+    },
+    "vmd_plus_svd_lr": {
+      "per_seed": {
+        "42": {
+          "method": "vmd_plus_svd_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6027,
+          "heldout_melanoma_imp_r": 0.0032,
+          "seen_f1_mean": 0.6958,
+          "seen_imp_mean": 0.4402,
+          "bwt_imp_r": -0.1592,
+          "scib_overall": 0.547,
+          "composite_score": 0.4794,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.6831,
+              "imp_r": 0.4898
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6698,
+              "imp_r": 0.3846
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.6955,
+              "imp_r": 0.3972
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7348,
+              "imp_r": 0.4891
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6027,
+              "imp_r": 0.0032
+            }
+          },
+          "elapsed_sec": 147.7
+        },
+        "43": {
+          "method": "vmd_plus_svd_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.599,
+          "heldout_melanoma_imp_r": 0.2399,
+          "seen_f1_mean": 0.6922,
+          "seen_imp_mean": 0.4772,
+          "bwt_imp_r": -0.1245,
+          "scib_overall": 0.5379,
+          "composite_score": 0.5366,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.691,
+              "imp_r": 0.6867
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.656,
+              "imp_r": 0.3308
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.6946,
+              "imp_r": 0.405
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.727,
+              "imp_r": 0.4865
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.599,
+              "imp_r": 0.2399
+            }
+          },
+          "elapsed_sec": 148.3
+        },
+        "44": {
+          "method": "vmd_plus_svd_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6185,
+          "heldout_melanoma_imp_r": 0.1255,
+          "seen_f1_mean": 0.7073,
+          "seen_imp_mean": 0.4532,
+          "bwt_imp_r": -0.1348,
+          "scib_overall": 0.547,
+          "composite_score": 0.5169,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7177,
+              "imp_r": 0.6014
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6933,
+              "imp_r": 0.3057
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.6921,
+              "imp_r": 0.427
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.726,
+              "imp_r": 0.4789
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6185,
+              "imp_r": 0.1255
+            }
+          },
+          "elapsed_sec": 156.8
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6067333333333333,
+          "std": 0.010356801307997274,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.12286666666666668,
+          "std": 0.11837197021817848,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.6984333333333334,
+          "std": 0.007886908984724848,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.4568666666666667,
+          "std": 0.018770544300401464,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.13949999999999999,
+          "std": 0.017821054963160856,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5439666666666668,
+          "std": 0.005253887449625593,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5109666666666667,
+          "std": 0.029057930644375434,
+          "n": 3
+        }
+      }
+    },
+    "er_replay_5pct_lr": {
+      "per_seed": {
+        "42": {
+          "method": "er_replay_5pct_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6102,
+          "heldout_melanoma_imp_r": 0.2338,
+          "seen_f1_mean": 0.7081,
+          "seen_imp_mean": 0.5663,
+          "bwt_imp_r": -0.0171,
+          "scib_overall": 0.5596,
+          "composite_score": 0.5784,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.6933,
+              "imp_r": 0.7839
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6808,
+              "imp_r": 0.4627
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7037,
+              "imp_r": 0.5082
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7545,
+              "imp_r": 0.5103
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6102,
+              "imp_r": 0.2338
+            }
+          },
+          "elapsed_sec": 141.7
+        },
+        "43": {
+          "method": "er_replay_5pct_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6058,
+          "heldout_melanoma_imp_r": 0.2374,
+          "seen_f1_mean": 0.7129,
+          "seen_imp_mean": 0.5719,
+          "bwt_imp_r": -0.0196,
+          "scib_overall": 0.5527,
+          "composite_score": 0.5786,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.728,
+              "imp_r": 0.7964
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6621,
+              "imp_r": 0.4699
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7106,
+              "imp_r": 0.5084
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7509,
+              "imp_r": 0.5129
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6058,
+              "imp_r": 0.2374
+            }
+          },
+          "elapsed_sec": 138.6
+        },
+        "44": {
+          "method": "er_replay_5pct_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6284,
+          "heldout_melanoma_imp_r": 0.2657,
+          "seen_f1_mean": 0.7199,
+          "seen_imp_mean": 0.568,
+          "bwt_imp_r": -0.0172,
+          "scib_overall": 0.5599,
+          "composite_score": 0.592,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7497,
+              "imp_r": 0.795
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.6594,
+              "imp_r": 0.4642
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7237,
+              "imp_r": 0.5053
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.747,
+              "imp_r": 0.5076
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6284,
+              "imp_r": 0.2657
+            }
+          },
+          "elapsed_sec": 140.0
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6147999999999999,
+          "std": 0.011981652640600108,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.24563333333333334,
+          "std": 0.017471214420678748,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7136333333333332,
+          "std": 0.005934082349726326,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.5687333333333333,
+          "std": 0.002871120571019823,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.017966666666666666,
+          "std": 0.0014153915830374757,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5573999999999999,
+          "std": 0.00407308237088326,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5830000000000001,
+          "std": 0.007794870107962005,
+          "n": 3
+        }
+      }
+    },
+    "joint_oracle_12ep_lr": {
+      "per_seed": {
+        "42": {
+          "method": "joint_oracle_12ep_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.5967,
+          "heldout_melanoma_imp_r": 0.2028,
+          "seen_f1_mean": 0.7217,
+          "seen_imp_mean": 0.6047,
+          "bwt_imp_r": 0.0,
+          "scib_overall": 0.5727,
+          "composite_score": 0.582,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7242,
+              "imp_r": 0.832
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.69,
+              "imp_r": 0.4975
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7176,
+              "imp_r": 0.5603
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7549,
+              "imp_r": 0.529
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.5967,
+              "imp_r": 0.2028
+            }
+          },
+          "elapsed_sec": 338.0
+        },
+        "43": {
+          "method": "joint_oracle_12ep_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6373,
+          "heldout_melanoma_imp_r": 0.2188,
+          "seen_f1_mean": 0.7275,
+          "seen_imp_mean": 0.607,
+          "bwt_imp_r": 0.0,
+          "scib_overall": 0.5674,
+          "composite_score": 0.5964,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7251,
+              "imp_r": 0.8325
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.7126,
+              "imp_r": 0.5012
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7078,
+              "imp_r": 0.5618
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7647,
+              "imp_r": 0.5325
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6373,
+              "imp_r": 0.2188
+            }
+          },
+          "elapsed_sec": 341.5
+        },
+        "44": {
+          "method": "joint_oracle_12ep_lr",
+          "params_m": 1.9,
+          "heldout_melanoma_f1": 0.6133,
+          "heldout_melanoma_imp_r": 0.2529,
+          "seen_f1_mean": 0.7167,
+          "seen_imp_mean": 0.6063,
+          "bwt_imp_r": 0.0,
+          "scib_overall": 0.5696,
+          "composite_score": 0.5952,
+          "per_slide": {
+            "stage1_xenium_gbm": {
+              "ct_f1": 0.7085,
+              "imp_r": 0.8334
+            },
+            "stage2_xenium_kidney": {
+              "ct_f1": 0.688,
+              "imp_r": 0.5004
+            },
+            "stage3_cosmx_liver": {
+              "ct_f1": 0.7194,
+              "imp_r": 0.5599
+            },
+            "stage4_merscope_ov": {
+              "ct_f1": 0.7507,
+              "imp_r": 0.5316
+            },
+            "heldout_xenium_skin": {
+              "ct_f1": 0.6133,
+              "imp_r": 0.2529
+            }
+          },
+          "elapsed_sec": 344.7
+        }
+      },
+      "aggregate": {
+        "heldout_melanoma_f1": {
+          "mean": 0.6157666666666667,
+          "std": 0.020412087921947937,
+          "n": 3
+        },
+        "heldout_melanoma_imp_r": {
+          "mean": 0.22483333333333333,
+          "std": 0.025589125294416253,
+          "n": 3
+        },
+        "seen_f1_mean": {
+          "mean": 0.7219666666666668,
+          "std": 0.005404936015655829,
+          "n": 3
+        },
+        "seen_imp_mean": {
+          "mean": 0.606,
+          "std": 0.0011789826122551382,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5699,
+          "std": 0.0026627053911388557,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.5912,
+          "std": 0.007989993742175296,
+          "n": 3
+        }
+      }
+    }
+  }
+}

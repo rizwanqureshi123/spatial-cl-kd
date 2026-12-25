@@ -1,0 +1,141 @@
+{
+  "cohort": "MIBI-TOF_Colorectal_Hartmann2021",
+  "n_cells": 3309,
+  "n_markers": 36,
+  "esm2_matched": 20,
+  "n_classes": 8,
+  "classes": [
+    "Endothelial",
+    "Epithelial",
+    "Fibroblast",
+    "Imm_other",
+    "Myeloid_CD11c",
+    "Myeloid_CD68",
+    "Tcell_CD4",
+    "Tcell_CD8"
+  ],
+  "methods": {
+    "Raw_InPanel": {
+      "full_36ch": {
+        "macro_f1": 0.5862,
+        "balanced_acc": 0.6136
+      },
+      "shift_24ch": {
+        "macro_f1": 0.1186,
+        "balanced_acc": 0.185
+      }
+    },
+    "Naive_FT": {
+      "imp_r_all36": 0.2712,
+      "imp_r_esm2_21": 0.205,
+      "full_36ch": {
+        "macro_f1": 0.4557,
+        "balanced_acc": 0.4713
+      },
+      "esm2_21ch": {
+        "macro_f1": 0.4944,
+        "balanced_acc": 0.5115
+      },
+      "shift_24ch": {
+        "macro_f1": 0.1312,
+        "balanced_acc": 0.1762
+      }
+    },
+    "EWC": {
+      "imp_r_all36": 0.2751,
+      "imp_r_esm2_21": 0.2202,
+      "full_36ch": {
+        "macro_f1": 0.4746,
+        "balanced_acc": 0.499
+      },
+      "esm2_21ch": {
+        "macro_f1": 0.4836,
+        "balanced_acc": 0.512
+      },
+      "shift_24ch": {
+        "macro_f1": 0.1797,
+        "balanced_acc": 0.2051
+      }
+    },
+    "LwF_FullKD": {
+      "imp_r_all36": 0.2828,
+      "imp_r_esm2_21": 0.271,
+      "full_36ch": {
+        "macro_f1": 0.4763,
+        "balanced_acc": 0.514
+      },
+      "esm2_21ch": {
+        "macro_f1": 0.4661,
+        "balanced_acc": 0.5137
+      },
+      "shift_24ch": {
+        "macro_f1": 0.2096,
+        "balanced_acc": 0.2456
+      }
+    },
+    "LowRank_SVD_KD": {
+      "imp_r_all36": 0.2833,
+      "imp_r_esm2_21": 0.273,
+      "full_36ch": {
+        "macro_f1": 0.4793,
+        "balanced_acc": 0.5107
+      },
+      "esm2_21ch": {
+        "macro_f1": 0.5102,
+        "balanced_acc": 0.5552
+      },
+      "shift_24ch": {
+        "macro_f1": 0.1529,
+        "balanced_acc": 0.2128
+      }
+    },
+    "SpatialCL_KD_Small": {
+      "imp_r_all36": 0.2187,
+      "imp_r_esm2_21": 0.2156,
+      "full_36ch": {
+        "macro_f1": 0.4674,
+        "balanced_acc": 0.4905
+      },
+      "esm2_21ch": {
+        "macro_f1": 0.4604,
+        "balanced_acc": 0.5034
+      },
+      "shift_24ch": {
+        "macro_f1": 0.1814,
+        "balanced_acc": 0.2262
+      }
+    },
+    "SpatialCL_KD_Base": {
+      "imp_r_all36": 0.2072,
+      "imp_r_esm2_21": 0.2775,
+      "full_36ch": {
+        "macro_f1": 0.4416,
+        "balanced_acc": 0.4516
+      },
+      "esm2_21ch": {
+        "macro_f1": 0.4392,
+        "balanced_acc": 0.4554
+      },
+      "shift_24ch": {
+        "macro_f1": 0.1941,
+        "balanced_acc": 0.2524
+      }
+    },
+    "Joint_Oracle": {
+      "imp_r_all36": 0.311,
+      "imp_r_esm2_21": 0.2557,
+      "full_36ch": {
+        "macro_f1": 0.4007,
+        "balanced_acc": 0.4156
+      },
+      "esm2_21ch": {
+        "macro_f1": 0.3726,
+        "balanced_acc": 0.3949
+      },
+      "shift_24ch": {
+        "macro_f1": 0.1525,
+        "balanced_acc": 0.2559
+      }
+    }
+  }
+}

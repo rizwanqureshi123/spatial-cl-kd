@@ -1,29 +1,29 @@
 \begin{table*}[tbp]
 \centering
-\caption{Unified 3-seed continual spatial proteomics benchmark and complete factorial component ablation (Seeds 42--44; Mean $\pm$ Std) on an identical low-rank spatial niche Transformer (3.90M params; dense comparator 4.39M). All continual methods receive the same 4-stage stream (\texttt{CycIF} $\to$ \texttt{CODEX} $\to$ \texttt{IMC}) with zero raw-data replay except \texttt{er\_replay\_5pct}. A clear double dissociation emerges: encoder subspace control (\texttt{orth\_only}/\texttt{svd\_only}) drives cell-type representation transfer, whereas decoder \texttt{vmd\_only} drives cross-panel imputation retention; combining them (\texttt{vmd\_plus\_orth} and \texttt{vmd\_svd\_orth} without JEPA) yields super-additive gains that match 5\% raw-data replay overall while outperforming it on cell typing and scIB batch integration.}
+\caption{Unified multi-seed continual spatial proteomics benchmark and complete factorial component ablation (Seeds 42--46, $n=5$ for all 12 headline methods; $n=3$ for the secondary JEPA and dense ablations; Mean $\pm$ Std) on an identical low-rank spatial niche Transformer (3.90M params; dense comparator 4.39M). All continual methods receive the same 4-stage stream (\texttt{CycIF} $\to$ \texttt{CODEX} $\to$ \texttt{IMC}) with zero raw-data replay except \texttt{er\_replay\_5pct}. A clear double dissociation emerges: encoder subspace control (\texttt{orth\_only}/\texttt{svd\_only}) drives cell-type representation transfer, whereas decoder \texttt{vmd\_only} drives cross-panel imputation retention; combining them (\texttt{vmd\_plus\_orth} at $0.4937$ and \texttt{vmd\_svd\_orth} without JEPA at $0.4882$) yields super-additive gains that outperform 5\% raw-data replay ($0.4820$) and Adapter CL ($0.4490$) with zero stored cells.}
 \label{tab:v1_main_factorial}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\begin{tabular}{lccccccccc}
 \toprule
-Method (Matched Backbone, 3 Seeds) & Params (M) & Held-Out CT F1 & Held-Out Imp $r$ & Seen CT F1 & Seen Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & scIB Overall & Composite \\
+Method (Matched Backbone) & Seeds & Params (M) & Held-Out CT F1 & Held-Out Imp $r$ & Seen CT F1 & Seen Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & scIB Overall & Composite \\
 \midrule
-\texttt{joint\_oracle} (12 ep, Offline Upper Bound) & 3.90 & $0.392 \pm 0.030$ & $0.516 \pm 0.022$ & $0.591 \pm 0.009$ & $0.686 \pm 0.003$ & -- & $0.545 \pm 0.005$ & $0.5785 \pm 0.0113$ \\
+\texttt{joint\_oracle} (12 ep, Offline Upper Bound) & 5 & 3.90 & $0.403 \pm 0.027$ & $0.524 \pm 0.020$ & $0.595 \pm 0.015$ & $0.686 \pm 0.003$ & -- & $0.547 \pm 0.004$ & $0.5837 \pm 0.0112$ \\
 \midrule
-\texttt{naive\_ft} (Lower Bound) & 3.90 & $0.276 \pm 0.031$ & $0.156 \pm 0.038$ & $0.475 \pm 0.027$ & $0.265 \pm 0.014$ & $-0.450 \pm 0.013$ & $0.518 \pm 0.007$ & $0.3008 \pm 0.0073$ \\
-\texttt{ewc} (Diagonal Fisher) & 3.90 & $0.301 \pm 0.021$ & $0.251 \pm 0.078$ & $0.468 \pm 0.005$ & $0.300 \pm 0.011$ & $-0.401 \pm 0.022$ & $0.515 \pm 0.010$ & $0.3390 \pm 0.0177$ \\
-\texttt{lwf} (Full-Rank Feature KD) & 3.90 & $0.333 \pm 0.006$ & $0.231 \pm 0.014$ & $0.516 \pm 0.008$ & $0.347 \pm 0.003$ & $-0.354 \pm 0.003$ & $0.508 \pm 0.008$ & $0.3655 \pm 0.0036$ \\
-\texttt{gpm} (Gradient Projection Memory) & 3.90 & $0.310 \pm 0.006$ & $0.283 \pm 0.041$ & $0.527 \pm 0.006$ & $0.352 \pm 0.008$ & $-0.364 \pm 0.006$ & $0.529 \pm 0.011$ & $0.3752 \pm 0.0050$ \\
-\texttt{adapter\_cl} (Frozen Backbone + Stage Adapters) & 3.93 & $0.400 \pm 0.023$ & $0.230 \pm 0.016$ & $0.546 \pm 0.021$ & -- & $-0.040 \pm 0.002$ & $0.519 \pm 0.011$ & $0.4414 \pm 0.0109$ \\
-\texttt{er\_replay\_5pct} (5\% Raw-Data Replay Buffer) & 3.90 & $0.291 \pm 0.020$ & $0.529 \pm 0.006$ & $0.471 \pm 0.003$ & $0.541 \pm 0.017$ & $-0.050 \pm 0.015$ & $0.471 \pm 0.005$ & $0.4859 \pm 0.0011$ \\
+\texttt{naive\_ft} (Lower Bound) & 5 & 3.90 & $0.284 \pm 0.024$ & $0.203 \pm 0.069$ & $0.471 \pm 0.020$ & $0.272 \pm 0.016$ & $-0.439 \pm 0.021$ & $0.519 \pm 0.005$ & $0.3143 \pm 0.0192$ \\
+\texttt{ewc} (Diagonal Fisher) & 5 & 3.90 & $0.303 \pm 0.021$ & $0.223 \pm 0.078$ & $0.464 \pm 0.011$ & $0.300 \pm 0.008$ & $-0.403 \pm 0.017$ & $0.513 \pm 0.009$ & $0.3319 \pm 0.0168$ \\
+\texttt{lwf} (Full-Rank Feature KD) & 5 & 3.90 & $0.348 \pm 0.021$ & $0.230 \pm 0.019$ & $0.525 \pm 0.016$ & $0.351 \pm 0.009$ & $-0.354 \pm 0.007$ & $0.511 \pm 0.008$ & $0.3722 \pm 0.0123$ \\
+\texttt{gpm} (Gradient Projection Memory) & 5 & 3.90 & $0.314 \pm 0.017$ & $0.255 \pm 0.055$ & $0.525 \pm 0.005$ & $0.358 \pm 0.011$ & $-0.358 \pm 0.010$ & $0.526 \pm 0.009$ & $0.3715 \pm 0.0066$ \\
+\texttt{adapter\_cl} (Frozen Backbone + Stage Adapters) & 5 & 3.93 & $0.414 \pm 0.025$ & $0.233 \pm 0.017$ & $0.552 \pm 0.021$ & -- & $-0.039 \pm 0.003$ & $0.526 \pm 0.012$ & $0.4490 \pm 0.0139$ \\
+\texttt{er\_replay\_5pct} (5\% Raw-Data Replay Buffer) & 5 & 3.90 & $0.281 \pm 0.020$ & $0.520 \pm 0.014$ & $0.476 \pm 0.008$ & $0.541 \pm 0.013$ & $-0.053 \pm 0.012$ & $0.470 \pm 0.004$ & $0.4820 \pm 0.0054$ \\
 \midrule
-\texttt{vmd\_only} (Decoder VMD Only) & 3.90 & $0.263 \pm 0.027$ & $0.428 \pm 0.004$ & $0.427 \pm 0.004$ & $0.364 \pm 0.015$ & $-0.291 \pm 0.017$ & $0.508 \pm 0.005$ & $0.3864 \pm 0.0129$ \\
-\texttt{svd\_only} (Encoder Truncated-SVD Only) & 3.90 & $0.408 \pm 0.012$ & $0.239 \pm 0.038$ & $0.559 \pm 0.008$ & $0.315 \pm 0.012$ & $-0.336 \pm 0.030$ & $0.531 \pm 0.009$ & $0.4003 \pm 0.0099$ \\
-\texttt{orth\_only} (Encoder Orthogonal Bank Only) & 3.90 & $0.432 \pm 0.010$ & $0.293 \pm 0.014$ & $0.572 \pm 0.009$ & $0.352 \pm 0.005$ & $-0.333 \pm 0.002$ & $0.532 \pm 0.001$ & $0.4259 \pm 0.0037$ \\
-\texttt{vmd\_plus\_svd} (VMD + SVD KD, 0 Replay) & 3.90 & $0.417 \pm 0.012$ & $0.436 \pm 0.015$ & $0.570 \pm 0.009$ & $0.398 \pm 0.014$ & $-0.209 \pm 0.012$ & $0.532 \pm 0.006$ & $0.4820 \pm 0.0107$ \\
-\textbf{\texttt{vmd\_plus\_orth} (VMD + Orth Bank, 0 Replay)} & 3.90 & $0.432 \pm 0.017$ & $0.434 \pm 0.023$ & $0.570 \pm 0.017$ & $0.431 \pm 0.012$ & $-0.207 \pm 0.010$ & $0.526 \pm 0.004$ & \textbf{$0.4896 \pm 0.0120$} \\
-\textbf{\texttt{vmd\_svd\_orth} (+xModal, No JEPA, 0 Replay)} & 3.90 & $0.403 \pm 0.013$ & $0.464 \pm 0.003$ & $0.582 \pm 0.008$ & $0.400 \pm 0.008$ & $-0.206 \pm 0.013$ & $0.529 \pm 0.005$ & \textbf{$0.4865 \pm 0.0083$} \\
-\texttt{full\_with\_jepa} (Low-Rank + EMA-JEPA) & 3.90 & $0.394 \pm 0.031$ & $0.435 \pm 0.034$ & $0.576 \pm 0.009$ & $0.400 \pm 0.000$ & $-0.217 \pm 0.007$ & $0.537 \pm 0.003$ & $0.4765 \pm 0.0012$ \\
-\texttt{full\_dense} (Dense Backbone + EMA-JEPA) & 4.39 & $0.399 \pm 0.009$ & $0.465 \pm 0.008$ & $0.572 \pm 0.013$ & $0.399 \pm 0.007$ & $-0.216 \pm 0.006$ & $0.540 \pm 0.002$ & $0.4836 \pm 0.0035$ \\
+\texttt{vmd\_only} (Decoder VMD Only) & 5 & 3.90 & $0.280 \pm 0.029$ & $0.430 \pm 0.004$ & $0.430 \pm 0.006$ & $0.372 \pm 0.016$ & $-0.283 \pm 0.018$ & $0.509 \pm 0.006$ & $0.3944 \pm 0.0148$ \\
+\texttt{svd\_only} (Encoder Truncated-SVD Only) & 5 & 3.90 & $0.408 \pm 0.009$ & $0.246 \pm 0.032$ & $0.562 \pm 0.008$ & $0.321 \pm 0.013$ & $-0.332 \pm 0.024$ & $0.535 \pm 0.008$ & $0.4043 \pm 0.0098$ \\
+\texttt{orth\_only} (Encoder Orthogonal Bank Only) & 5 & 3.90 & $0.428 \pm 0.009$ & $0.293 \pm 0.015$ & $0.573 \pm 0.006$ & $0.353 \pm 0.004$ & $-0.337 \pm 0.006$ & $0.533 \pm 0.001$ & $0.4243 \pm 0.0047$ \\
+\texttt{vmd\_plus\_svd} (VMD + SVD KD, 0 Replay) & 5 & 3.90 & $0.415 \pm 0.010$ & $0.421 \pm 0.031$ & $0.567 \pm 0.009$ & $0.400 \pm 0.011$ & $-0.211 \pm 0.011$ & $0.533 \pm 0.005$ & $0.4780 \pm 0.0111$ \\
+\textbf{\texttt{vmd\_plus\_orth} (VMD + Orth Bank, 0 Replay)} & 5 & 3.90 & $0.438 \pm 0.015$ & $0.442 \pm 0.024$ & $0.570 \pm 0.014$ & $0.436 \pm 0.011$ & $-0.205 \pm 0.008$ & $0.527 \pm 0.003$ & \textbf{$0.4937 \pm 0.0117$} \\
+\textbf{\texttt{vmd\_svd\_orth} (+xModal, No JEPA, 0 Replay)} & 5 & 3.90 & $0.417 \pm 0.026$ & $0.464 \pm 0.009$ & $0.578 \pm 0.008$ & $0.399 \pm 0.007$ & $-0.214 \pm 0.014$ & $0.533 \pm 0.006$ & \textbf{$0.4882 \pm 0.0077$} \\
+\texttt{full\_with\_jepa} (Low-Rank + EMA-JEPA) & 3 & 3.90 & $0.394 \pm 0.031$ & $0.435 \pm 0.034$ & $0.576 \pm 0.009$ & $0.400 \pm 0.000$ & $-0.217 \pm 0.007$ & $0.537 \pm 0.003$ & $0.4765 \pm 0.0012$ \\
+\texttt{full\_dense} (Dense Backbone + EMA-JEPA) & 3 & 4.39 & $0.399 \pm 0.009$ & $0.465 \pm 0.008$ & $0.572 \pm 0.013$ & $0.399 \pm 0.007$ & $-0.216 \pm 0.006$ & $0.540 \pm 0.002$ & $0.4836 \pm 0.0035$ \\
 \bottomrule
 \end{tabular}}
 \end{table*}

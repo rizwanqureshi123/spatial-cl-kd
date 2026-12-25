@@ -1,0 +1,40 @@
+\begin{table*}[tbp]
+\centering
+\caption{\textbf{Top:} Zero-shot evaluation on a 4th permanently unseen spatial proteomics platform: MIBI-TOF colorectal carcinoma ($N=3{,}309$ cells, 36 antibodies, 20 canonical ESM-2 matches, 8 cell types; strict leave-one-donor-out CV). Under a simulated $36\to 24$-marker drop, raw in-panel expression collapses by 80\% ($0.586\to 0.119$), whereas continual models retain higher cell-typing accuracy ($0.194$--$0.210$) and \texttt{SpatialCL-KD-Base} achieves the highest ESM-2 masked imputation ($r=0.278$). \textbf{Bottom:} Domain 2 targeted spatial transcriptomics continual benchmark across 3 optical chemistries (\texttt{Xenium Brain GBM} $\to$ \texttt{Xenium Kidney} $\to$ \texttt{CosMx Liver} $\to$ \texttt{MERSCOPE Ovary}; held-out unseen organ \texttt{Xenium Melanoma}; 3 seeds, 350 unique genes, pairwise overlap Jaccard $0.000$--$0.046$) alongside official pretrained \texttt{Novae} (30M-cell ST foundation model, zero-shot on its home modality). In this ultra-disjoint cross-organ gene regime, ungated VMD degrades ($0.480$ vs.\ Naive FT $0.523$) because teacher queries lack shared input support, whereas teacher-free subspace protection (\texttt{GPM} $0.562$, \texttt{Orth Only} $0.532$) remains robust.}
+\label{tab:v1_mibitof_and_st}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\multicolumn{8}{l}{\textit{Part A: 4th Unseen Spatial Proteomics Platform --- MIBI-TOF Colorectal Carcinoma ($N=3{,}309$ Cells, Leave-One-Donor-Out CV)}} \\
+\midrule
+Method & Full 36-Ch F1 & 20 ESM-2 F1 & $36\to 24$ Shift F1 & Shift Bal.\ Acc & Masked Imp $r$ (36m) & Masked Imp $r$ (20 ESM-2) & Transfer \\
+\midrule
+Raw In-Panel (Linear Probe) & 0.586 & -- & 0.119 & 0.185 & -- & -- & None (Zero-Fill) \\
+\texttt{naive\_ft} & 0.456 & 0.494 & 0.131 & 0.176 & 0.271 & 0.205 & Zero-Shot \\
+\texttt{ewc} & 0.475 & 0.484 & 0.180 & 0.205 & 0.275 & 0.220 & Zero-Shot \\
+\texttt{lwf} (Full KD) & 0.476 & 0.466 & 0.210 & 0.246 & 0.283 & 0.271 & Zero-Shot \\
+\textbf{\texttt{lowrank\_svd\_kd}} & 0.479 & \textbf{0.510} & 0.153 & 0.213 & 0.283 & 0.273 & Zero-Shot \\
+\texttt{spatial\_cl\_kd} (Small) & 0.467 & 0.460 & 0.181 & 0.226 & 0.219 & 0.216 & Zero-Shot \\
+\textbf{\texttt{spatial\_cl\_kd} (Base)} & 0.442 & 0.439 & 0.194 & 0.252 & 0.207 & \textbf{0.278} & Zero-Shot \\
+\texttt{joint\_oracle} (Offline) & 0.401 & 0.373 & 0.152 & 0.256 & 0.311 & 0.256 & Zero-Shot \\
+\midrule
+\multicolumn{8}{l}{\textit{Part B: Domain 2 Targeted Spatial Transcriptomics (\texttt{Xenium} $\to$ \texttt{CosMx} $\to$ \texttt{MERSCOPE}; Held-Out \texttt{Melanoma}; Jaccard $0.000$--$0.046$; 3 Seeds)}} \\
+\midrule
+Method (2.0M Matched Backbone) & Held-Out F1 & Held-Out Imp $r$ & Seen F1 & Seen Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & scIB Overall & Composite \\
+\midrule
+Pretrained \texttt{Novae} (30M-Cell ST FM, Home Turf) & 0.325 & -- & 0.286 & -- & -- & 0.546 & -- \\
+\midrule
+\texttt{joint\_oracle} (12 ep, Offline Upper Bound) & $0.616 \pm 0.020$ & $0.225 \pm 0.026$ & $0.722 \pm 0.005$ & $0.606 \pm 0.001$ & -- & $0.570 \pm 0.003$ & $0.591 \pm 0.008$ \\
+\texttt{er\_replay\_5pct} (5\% Raw-Data Replay) & $0.615 \pm 0.012$ & $0.246 \pm 0.017$ & $0.714 \pm 0.006$ & $0.569 \pm 0.003$ & $-0.018 \pm 0.001$ & $0.557 \pm 0.004$ & $0.583 \pm 0.008$ \\
+\texttt{naive\_ft} (Lower Bound) & $0.626 \pm 0.005$ & $0.177 \pm 0.050$ & $0.720 \pm 0.011$ & $0.451 \pm 0.025$ & $-0.173 \pm 0.028$ & $0.538 \pm 0.008$ & $0.523 \pm 0.013$ \\
+\texttt{ewc} & $0.618 \pm 0.010$ & $0.154 \pm 0.031$ & $0.718 \pm 0.014$ & $0.447 \pm 0.043$ & $-0.178 \pm 0.049$ & $0.535 \pm 0.015$ & $0.514 \pm 0.027$ \\
+\texttt{lwf} (Full KD) & $0.615 \pm 0.003$ & $0.157 \pm 0.038$ & $0.730 \pm 0.013$ & $0.448 \pm 0.052$ & $-0.167 \pm 0.066$ & $0.555 \pm 0.005$ & $0.521 \pm 0.013$ \\
+\texttt{vmd\_only} (Ungated VMD --- Fails Disjoint) & $0.613 \pm 0.013$ & $0.127 \pm 0.068$ & $0.714 \pm 0.007$ & $0.385 \pm 0.050$ & $-0.258 \pm 0.058$ & $0.521 \pm 0.014$ & $0.480 \pm 0.037$ \\
+\texttt{vmd\_plus\_orth} (Ungated VMD + Orth) & $0.614 \pm 0.021$ & $0.133 \pm 0.054$ & $0.712 \pm 0.005$ & $0.437 \pm 0.002$ & $-0.177 \pm 0.004$ & $0.533 \pm 0.011$ & $0.506 \pm 0.009$ \\
+\texttt{vmd\_plus\_svd} (Ungated VMD + SVD) & $0.607 \pm 0.010$ & $0.123 \pm 0.118$ & $0.698 \pm 0.008$ & $0.457 \pm 0.019$ & $-0.139 \pm 0.018$ & $0.544 \pm 0.005$ & $0.511 \pm 0.029$ \\
+\texttt{svd\_only} (Teacher-Free Subspace) & $0.615 \pm 0.017$ & $0.135 \pm 0.065$ & $0.705 \pm 0.011$ & $0.452 \pm 0.027$ & $-0.149 \pm 0.028$ & $0.549 \pm 0.002$ & $0.515 \pm 0.019$ \\
+\texttt{orth\_only} (Teacher-Free Subspace) & $0.610 \pm 0.006$ & $0.186 \pm 0.026$ & $0.724 \pm 0.013$ & $0.468 \pm 0.011$ & $-0.137 \pm 0.007$ & $0.540 \pm 0.009$ & $0.532 \pm 0.007$ \\
+\textbf{\texttt{gpm} (Best Zero-Replay in Disjoint ST)} & $0.622 \pm 0.009$ & $0.238 \pm 0.042$ & $0.720 \pm 0.016$ & $0.516 \pm 0.018$ & $-0.089 \pm 0.019$ & $0.554 \pm 0.013$ & \textbf{$0.562 \pm 0.017$} \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -378,38 +378,128 @@
             "replay_ratio": 0.0
           },
           "heldout_protein_eval": {}
+        },
+        "45": {
+          "method": "adapter_cl",
+          "base_method": "adapter_cl",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.924171,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 224.35199389699847,
+          "peak_vram_mb": 583.94287109375,
+          "zs_skin_ct_f1": 0.4354707129444515,
+          "zs_skin_imp_r": 0.22016372602610362,
+          "zs_skin_imp_r_ci95": [
+            0.17746083055434014,
+            0.24666288695983798
+          ],
+          "zs_skin_groups_f1": 0.3181211635546606,
+          "seen_ct_f1_mean": 0.5464315914837561,
+          "seen_imp_r_mean": 0.26243131218980703,
+          "breast_subtype2_f1": 0.18639060185707443,
+          "brain_treatment_f1": 0.10837978272861544,
+          "bwt_imp_r": -0.03466016639556205,
+          "bwt_ct_f1": -0.00040808005678427683,
+          "fwt_zs_imp_r": 0.011294683175427589,
+          "fwt_zs_ct_f1": -0.013242241867849613,
+          "batch_integration": 0.5875261966139078,
+          "scib_bio_asw": 0.19746240973472595,
+          "scib_batch_asw": 0.9775899834930897,
+          "scib_ilisi": 0.04967888346987414,
+          "scib_clisi": 0.8965805570626239,
+          "scib_overall": 0.5336666634317977,
+          "composite_score": 0.4533720249488342,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "46": {
+          "method": "adapter_cl",
+          "base_method": "adapter_cl",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.924171,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 224.74045079899952,
+          "peak_vram_mb": 583.94287109375,
+          "zs_skin_ct_f1": 0.43479727831237674,
+          "zs_skin_imp_r": 0.25310960908730823,
+          "zs_skin_imp_r_ci95": [
+            0.20979072337187152,
+            0.28123729839239314
+          ],
+          "zs_skin_groups_f1": 0.29984068885703524,
+          "seen_ct_f1_mean": 0.5779014767368932,
+          "seen_imp_r_mean": 0.2734831826731799,
+          "breast_subtype2_f1": 0.1986083447836083,
+          "brain_treatment_f1": 0.11397311035685358,
+          "bwt_imp_r": -0.04054753167466041,
+          "bwt_ct_f1": -9.232624045729665e-05,
+          "fwt_zs_imp_r": 0.03300446981475466,
+          "fwt_zs_ct_f1": 0.002284898122783152,
+          "batch_integration": 0.5967702590860426,
+          "scib_bio_asw": 0.20206037163734436,
+          "scib_batch_asw": 0.9914801465347409,
+          "scib_ilisi": 0.04942410375951356,
+          "scib_clisi": 0.8970144742456219,
+          "scib_overall": 0.5379033038237407,
+          "composite_score": 0.4674915337175836,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
         }
       },
       "aggregate": {
         "zs_skin_ct_f1": {
-          "mean": 0.4001939376911808,
-          "std": 0.02277505358635343,
-          "n": 3
+          "mean": 0.41416996086607416,
+          "std": 0.025013006952448985,
+          "n": 5
         },
         "zs_skin_imp_r": {
-          "mean": 0.230035013740971,
-          "std": 0.01625515621532061,
-          "n": 3
+          "mean": 0.23267567526726496,
+          "std": 0.016759131930335815,
+          "n": 5
         },
         "seen_ct_f1_mean": {
-          "mean": 0.5459793027768627,
-          "std": 0.021448206366596955,
-          "n": 3
+          "mean": 0.5524541953102474,
+          "std": 0.02079458884844015,
+          "n": 5
         },
         "bwt_imp_r": {
-          "mean": -0.039747155012769826,
-          "std": 0.001995001623869392,
-          "n": 3
+          "mean": -0.03888983262170639,
+          "std": 0.002775027501660569,
+          "n": 5
         },
         "scib_overall": {
-          "mean": 0.5190092300161092,
-          "std": 0.010531275942502319,
-          "n": 3
+          "mean": 0.5257195314607732,
+          "std": 0.011921631578212405,
+          "n": 5
         },
         "composite_score": {
-          "mean": 0.4413622936138264,
-          "std": 0.010947944066202411,
-          "n": 3
+          "mean": 0.4489900879015794,
+          "std": 0.013926320091923673,
+          "n": 5
         }
       }
     }
