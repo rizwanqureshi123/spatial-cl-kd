@@ -186,12 +186,20 @@ class SpatialCLKDModel(nn.Module):
         num_prototypes: int = 128,
         student_t_head: bool = False,
         abundance_residual: bool = False,
+        learned_marker_vocab_size: int | None = None,
     ) -> None:
         super().__init__()
         self.plm_dim = plm_dim
         self.d_model = d_model
         self.student_t_head = student_t_head
         self.abundance_residual = abundance_residual
+        self.learned_marker_emb: nn.Embedding | None = (
+            nn.Embedding(learned_marker_vocab_size, plm_dim)
+            if learned_marker_vocab_size is not None
+            else None
+        )
+        if self.learned_marker_emb is not None:
+            nn.init.normal_(self.learned_marker_emb.weight, std=1.0 / math.sqrt(plm_dim))
 
         # 1. ESM-2 marker semantic projector
         self.plm_proj = nn.Sequential(
@@ -301,10 +309,16 @@ class SpatialCLKDModel(nn.Module):
         center_embed: torch.Tensor,
         niche_embed: torch.Tensor,
         query_marker_plm: torch.Tensor,
+        query_marker_ids: torch.Tensor | None = None,
     ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Predict expression (and Student-t sigma, df if enabled) for arbitrary ESM-2 marker queries."""
         bsz = center_embed.shape[0]
-        if query_marker_plm.ndim == 2:
+        if self.learned_marker_emb is not None and query_marker_ids is not None:
+            q_ids = query_marker_ids
+            if q_ids.ndim == 1:
+                q_ids = q_ids.unsqueeze(0).expand(bsz, -1)
+            q_plm = F.normalize(self.learned_marker_emb(q_ids), dim=-1)
+        elif query_marker_plm.ndim == 2:
             q_plm = query_marker_plm.unsqueeze(0).expand(bsz, -1, -1)
         else:
             q_plm = query_marker_plm
@@ -327,6 +341,7 @@ class SpatialCLKDModel(nn.Module):
         channel_mask: torch.Tensor | None = None,
         cell_mask: torch.Tensor | None = None,
         active_stage_idx: int | None = None,
+        marker_ids: torch.Tensor | None = None,
     ) -> dict[str, Any]:
         """Forward pass over a batch of single-cell spatial niches.
 
@@ -337,8 +352,12 @@ class SpatialCLKDModel(nn.Module):
             marker_mask: [B, M] bool validity mask for heterogeneous panels.
             channel_mask: Optional [B, M] bool mask where True = entire channel dropped (masked!).
             cell_mask: Optional [B, K] bool mask where True = cell masked for JEPA context prediction.
+            marker_ids: Optional [B, M] integer canonical marker IDs (used when learned_marker_emb is active).
         """
         bsz, k_len, m_len = expr.shape
+
+        if self.learned_marker_emb is not None and marker_ids is not None:
+            marker_plm = F.normalize(self.learned_marker_emb(marker_ids), dim=-1)
 
         # Project marker semantic tokens [B, M, D]
         m_sem = self.plm_proj(marker_plm)

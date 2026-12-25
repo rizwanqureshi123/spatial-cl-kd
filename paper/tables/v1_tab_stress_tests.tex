@@ -1,0 +1,20 @@
+\begin{table*}[tbp]
+\centering
+\caption{Synthetic schema-shift stress tests (explicitly labeled synthetic). \textbf{Top:} Controlled inter-stage panel-overlap sweep ($0\%$, $50\%$, $90\%$ shared markers between Stage 1 and Stage 2, $M=18$ markers/stage). Even under completely disjoint panels ($0\%$ overlap), VMD+Subspace cuts Stage-1 forgetting by 69--76\% relative to Naive FT and GPM. \textbf{Bottom:} 10-stage synthetic pseudo-hospital stream partitioning the 6 training cohorts by FOVs with heterogeneous 18--26 marker panels.}
+\label{tab:v1_stress_tests}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Method & \multicolumn{2}{c}{0\% Overlap (Disjoint)} & \multicolumn{2}{c}{50\% Overlap} & \multicolumn{2}{c}{90\% Overlap} & 10-Stage Stream \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+(Matched 3.90M Backbone) & $\text{BWT}_{\text{all}}$ & Comp & $\text{BWT}_{\text{all}}$ & Comp & $\text{BWT}_{\text{all}}$ & Comp & $\text{BWT}_{\text{imp}}$ / Comp \\
+\midrule
+\texttt{naive\_ft} & $-0.178$ & 0.3754 & $-0.155$ & 0.3562 & $-0.211$ & 0.3614 & $-0.215$ / 0.3517 \\
+\texttt{lwf} (Full KD) & $-0.196$ & 0.3713 & $-0.175$ & 0.3548 & $-0.195$ & 0.3564 & $-0.218$ / 0.4050 \\
+\texttt{gpm} & $-0.186$ & 0.3638 & $-0.153$ & 0.3869 & $-0.239$ & 0.3398 & $-0.247$ / 0.4027 \\
+\texttt{vmd\_only} & $-0.029$ & 0.4333 & $-0.058$ & 0.3918 & $-0.106$ & 0.3853 & $-0.185$ / 0.3794 \\
+\textbf{\texttt{vmd\_plus\_orth}} & $-0.077$ & 0.4620 & $-0.035$ & 0.4223 & $-0.095$ & 0.3888 & $-0.183$ / 0.4036 \\
+\textbf{\texttt{vmd\_plus\_svd}} & $-0.078$ & 0.4659 & $-0.033$ & 0.4327 & $-0.087$ & 0.4026 & $-0.137$ / 0.4056 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

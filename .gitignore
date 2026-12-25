@@ -26,6 +26,7 @@ build/
 *.zarr
 *.log
 *.zip
+SpatialCL_KD_v*.pdf
 
 # LaTeX build outputs
 paper/*.aux

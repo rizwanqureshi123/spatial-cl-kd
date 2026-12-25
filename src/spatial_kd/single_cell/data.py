@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from torch.utils.data import Dataset
 
-from spatial_kd.data.marker_vocab import MarkerVocabulary
+from spatial_kd.data.marker_vocab import MarkerVocabulary, canonicalize_marker
 
 # 4-Stage Real-World Hospital / Platform Arrival Stream for the 7 Pop!_OS Cohorts
 CONTINUAL_STAGES: list[dict[str, Any]] = [
@@ -67,6 +67,9 @@ class SingleCellNicheDataset(Dataset):
         k_neighbors: int = 16,
         max_cells_per_cohort: int | None = None,
         seed: int = 42,
+        exclude_markers: set[str] | list[str] | None = None,
+        include_markers: set[str] | list[str] | None = None,
+        fov_whitelist: set[int] | list[int] | None = None,
     ) -> None:
         super().__init__()
         self.shard_dir = Path(shard_dir)
@@ -74,6 +77,15 @@ class SingleCellNicheDataset(Dataset):
         self.split = split
         self.vocab = vocab
         self.k_neighbors = k_neighbors
+        self.exclude_markers: set[str] = (
+            {canonicalize_marker(m) for m in exclude_markers} if exclude_markers else set()
+        )
+        self.include_markers: set[str] | None = (
+            {canonicalize_marker(m) for m in include_markers} if include_markers else None
+        )
+        self.fov_whitelist: set[int] | None = (
+            {int(f) for f in fov_whitelist} if fov_whitelist is not None else None
+        )
 
         meta_path = self.shard_dir / "shards_index.json"
         if not meta_path.exists():
@@ -96,6 +108,22 @@ class SingleCellNicheDataset(Dataset):
             coords = z["coords"]  # [N, 2] float32
             knn = z["knn_idx"]  # [N, K_saved] int32
             markers = [str(m) for m in z["markers"].tolist()]
+            if self.include_markers is not None:
+                keep_idx = [
+                    i for i, m in enumerate(markers) if canonicalize_marker(m) in self.include_markers
+                ]
+                if len(keep_idx) < 3:
+                    continue
+                x = x[:, keep_idx]
+                markers = [markers[i] for i in keep_idx]
+            if self.exclude_markers:
+                keep_idx = [
+                    i for i, m in enumerate(markers) if canonicalize_marker(m) not in self.exclude_markers
+                ]
+                if len(keep_idx) < 3:
+                    continue
+                x = x[:, keep_idx]
+                markers = [markers[i] for i in keep_idx]
             marker_ids, marker_plm = self.vocab.encode_markers(markers)
 
             cohort_id = int(z["cohort_id"])
@@ -127,11 +155,15 @@ class SingleCellNicheDataset(Dataset):
             )
 
             n_cells = len(x)
-            if max_cells_per_cohort is not None and n_cells > max_cells_per_cohort:
-                chosen = rng.choice(n_cells, size=max_cells_per_cohort, replace=False)
+            if self.fov_whitelist is not None:
+                valid_idx = np.where(np.isin(fov_id, list(self.fov_whitelist)))[0]
+            else:
+                valid_idx = np.arange(n_cells)
+            if max_cells_per_cohort is not None and len(valid_idx) > max_cells_per_cohort:
+                chosen = rng.choice(valid_idx, size=max_cells_per_cohort, replace=False)
                 chosen.sort()
             else:
-                chosen = np.arange(n_cells)
+                chosen = valid_idx
             for idx in chosen:
                 self.sample_map.append((slot, int(idx)))
 

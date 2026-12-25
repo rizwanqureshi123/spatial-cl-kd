@@ -91,6 +91,8 @@ CANONICAL_TO_HGNC: dict[str, str] = {
     "CCASP3": "CASP3",
     "CD31_VWF": "PECAM1",
     "H3K27ME3": "H3C1",
+    "GITR": "TNFRSF18",
+    "CAV1": "CAV1",
 }
 
 
@@ -132,11 +134,40 @@ def main() -> None:
         type=str,
         default="/home/rizwanqureshi12/foundation_model/cache/uniprot_sequences.json",
     )
+    parser.add_argument(
+        "--extra-markers",
+        type=str,
+        nargs="*",
+        default=[],
+        help="Additional canonical markers to encode and append to the existing ESM-2 cache.",
+    )
+    parser.add_argument(
+        "--base-npz",
+        type=str,
+        default="",
+        help="Optional existing ESM-2 .npz to preserve verbatim and only compute missing markers.",
+    )
+    parser.add_argument(
+        "--device",
+        type=str,
+        default="auto",
+        choices=["auto", "cpu", "cuda"],
+    )
     args = parser.parse_args()
 
     idx = json.loads(Path(args.shards_index).read_text(encoding="utf-8"))
-    markers = sorted({m for c in idx["cohorts"].values() for m in c["markers"]})
+    markers = sorted({m for c in idx["cohorts"].values() for m in c["markers"]} | set(args.extra_markers))
     print(f"Found {len(markers)} unique canonical markers.")
+
+    embeddings: dict[str, np.ndarray] = {}
+    if args.base_npz and Path(args.base_npz).exists():
+        base_data = np.load(args.base_npz, allow_pickle=False)
+        for k in base_data.files:
+            embeddings[k] = np.asarray(base_data[k], dtype=np.float32)
+        print(f"Loaded {len(embeddings)} existing embeddings from {args.base_npz}")
+
+    to_compute = [m for m in markers if m not in embeddings]
+    print(f"Need to compute ESM-2 for {len(to_compute)} markers: {to_compute}")
 
     seq_cache_path = Path(args.seq_cache)
     seq_cache_path.parent.mkdir(parents=True, exist_ok=True)
@@ -145,7 +176,7 @@ def main() -> None:
     )
 
     missing = []
-    for m in markers:
+    for m in to_compute:
         if m in seqs and seqs[m]:
             continue
         hgnc = CANONICAL_TO_HGNC.get(m, m)
@@ -157,26 +188,32 @@ def main() -> None:
         time.sleep(0.08)
 
     seq_cache_path.write_text(json.dumps(seqs, indent=2), encoding="utf-8")
-    print(f"Fetched UniProt sequences: {len(seqs)}/{len(markers)} (missing: {len(missing)})")
-    if missing:
-        print("Missing markers:", missing)
+    print(f"Fetched UniProt sequences for targets: {sum(1 for m in to_compute if m in seqs)}/{len(to_compute)} (missing: {missing})")
 
-    import torch
-    from transformers import AutoModel, AutoTokenizer
+    if to_compute:
+        import torch
+        from transformers import AutoModel, AutoTokenizer
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Loading {args.model_name} on {device}...")
-    tokenizer = AutoTokenizer.from_pretrained(args.model_name)
-    model = AutoModel.from_pretrained(args.model_name).to(device).eval()
+        if args.device == "cpu":
+            device = torch.device("cpu")
+        elif args.device == "cuda":
+            device = torch.device("cuda")
+        else:
+            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        print(f"Loading {args.model_name} on {device}...")
+        tokenizer = AutoTokenizer.from_pretrained(args.model_name)
+        model = AutoModel.from_pretrained(args.model_name).to(device).eval()
 
-    embeddings: dict[str, np.ndarray] = {}
-    with torch.no_grad():
-        for m, seq in sorted(seqs.items()):
-            inputs = tokenizer(seq[:1022], return_tensors="pt", truncation=True, max_length=1024).to(device)
-            out = model(**inputs)
-            vec = out.last_hidden_state[0, 1:-1].mean(dim=0).float().cpu().numpy()
-            vec = vec / (np.linalg.norm(vec) + 1e-8)
-            embeddings[m] = vec.astype(np.float32)
+        with torch.no_grad():
+            for m in sorted(to_compute):
+                seq = seqs.get(m)
+                if not seq:
+                    continue
+                inputs = tokenizer(seq[:1022], return_tensors="pt", truncation=True, max_length=1024).to(device)
+                out = model(**inputs)
+                vec = out.last_hidden_state[0, 1:-1].mean(dim=0).float().cpu().numpy()
+                vec = vec / (np.linalg.norm(vec) + 1e-8)
+                embeddings[m] = vec.astype(np.float32)
 
     out_path = Path(args.out_npz)
     out_path.parent.mkdir(parents=True, exist_ok=True)

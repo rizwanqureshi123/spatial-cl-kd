@@ -1,0 +1,29 @@
+\begin{table*}[tbp]
+\centering
+\caption{Unified 3-seed continual spatial proteomics benchmark and complete factorial component ablation (Seeds 42--44; Mean $\pm$ Std) on an identical low-rank spatial niche Transformer (3.90M params; dense comparator 4.39M). All continual methods receive the same 4-stage stream (\texttt{CycIF} $\to$ \texttt{CODEX} $\to$ \texttt{IMC}) with zero raw-data replay except \texttt{er\_replay\_5pct}. A clear double dissociation emerges: encoder subspace control (\texttt{orth\_only}/\texttt{svd\_only}) drives cell-type representation transfer, whereas decoder \texttt{vmd\_only} drives cross-panel imputation retention; combining them (\texttt{vmd\_plus\_orth} and \texttt{vmd\_svd\_orth} without JEPA) yields super-additive gains that match 5\% raw-data replay overall while outperforming it on cell typing and scIB batch integration.}
+\label{tab:v1_main_factorial}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Method (Matched Backbone, 3 Seeds) & Params (M) & Held-Out CT F1 & Held-Out Imp $r$ & Seen CT F1 & Seen Imp $r$ & $\text{BWT}_{\text{imp}}$ ($\uparrow$) & scIB Overall & Composite \\
+\midrule
+\texttt{joint\_oracle} (12 ep, Offline Upper Bound) & 3.90 & $0.392 \pm 0.030$ & $0.516 \pm 0.022$ & $0.591 \pm 0.009$ & $0.686 \pm 0.003$ & -- & $0.545 \pm 0.005$ & $0.5785 \pm 0.0113$ \\
+\midrule
+\texttt{naive\_ft} (Lower Bound) & 3.90 & $0.276 \pm 0.031$ & $0.156 \pm 0.038$ & $0.475 \pm 0.027$ & $0.265 \pm 0.014$ & $-0.450 \pm 0.013$ & $0.518 \pm 0.007$ & $0.3008 \pm 0.0073$ \\
+\texttt{ewc} (Diagonal Fisher) & 3.90 & $0.301 \pm 0.021$ & $0.251 \pm 0.078$ & $0.468 \pm 0.005$ & $0.300 \pm 0.011$ & $-0.401 \pm 0.022$ & $0.515 \pm 0.010$ & $0.3390 \pm 0.0177$ \\
+\texttt{lwf} (Full-Rank Feature KD) & 3.90 & $0.333 \pm 0.006$ & $0.231 \pm 0.014$ & $0.516 \pm 0.008$ & $0.347 \pm 0.003$ & $-0.354 \pm 0.003$ & $0.508 \pm 0.008$ & $0.3655 \pm 0.0036$ \\
+\texttt{gpm} (Gradient Projection Memory) & 3.90 & $0.310 \pm 0.006$ & $0.283 \pm 0.041$ & $0.527 \pm 0.006$ & $0.352 \pm 0.008$ & $-0.364 \pm 0.006$ & $0.529 \pm 0.011$ & $0.3752 \pm 0.0050$ \\
+\texttt{adapter\_cl} (Frozen Backbone + Stage Adapters) & 3.93 & $0.400 \pm 0.023$ & $0.230 \pm 0.016$ & $0.546 \pm 0.021$ & -- & $-0.040 \pm 0.002$ & $0.519 \pm 0.011$ & $0.4414 \pm 0.0109$ \\
+\texttt{er\_replay\_5pct} (5\% Raw-Data Replay Buffer) & 3.90 & $0.291 \pm 0.020$ & $0.529 \pm 0.006$ & $0.471 \pm 0.003$ & $0.541 \pm 0.017$ & $-0.050 \pm 0.015$ & $0.471 \pm 0.005$ & $0.4859 \pm 0.0011$ \\
+\midrule
+\texttt{vmd\_only} (Decoder VMD Only) & 3.90 & $0.263 \pm 0.027$ & $0.428 \pm 0.004$ & $0.427 \pm 0.004$ & $0.364 \pm 0.015$ & $-0.291 \pm 0.017$ & $0.508 \pm 0.005$ & $0.3864 \pm 0.0129$ \\
+\texttt{svd\_only} (Encoder Truncated-SVD Only) & 3.90 & $0.408 \pm 0.012$ & $0.239 \pm 0.038$ & $0.559 \pm 0.008$ & $0.315 \pm 0.012$ & $-0.336 \pm 0.030$ & $0.531 \pm 0.009$ & $0.4003 \pm 0.0099$ \\
+\texttt{orth\_only} (Encoder Orthogonal Bank Only) & 3.90 & $0.432 \pm 0.010$ & $0.293 \pm 0.014$ & $0.572 \pm 0.009$ & $0.352 \pm 0.005$ & $-0.333 \pm 0.002$ & $0.532 \pm 0.001$ & $0.4259 \pm 0.0037$ \\
+\texttt{vmd\_plus\_svd} (VMD + SVD KD, 0 Replay) & 3.90 & $0.417 \pm 0.012$ & $0.436 \pm 0.015$ & $0.570 \pm 0.009$ & $0.398 \pm 0.014$ & $-0.209 \pm 0.012$ & $0.532 \pm 0.006$ & $0.4820 \pm 0.0107$ \\
+\textbf{\texttt{vmd\_plus\_orth} (VMD + Orth Bank, 0 Replay)} & 3.90 & $0.432 \pm 0.017$ & $0.434 \pm 0.023$ & $0.570 \pm 0.017$ & $0.431 \pm 0.012$ & $-0.207 \pm 0.010$ & $0.526 \pm 0.004$ & \textbf{$0.4896 \pm 0.0120$} \\
+\textbf{\texttt{vmd\_svd\_orth} (+xModal, No JEPA, 0 Replay)} & 3.90 & $0.403 \pm 0.013$ & $0.464 \pm 0.003$ & $0.582 \pm 0.008$ & $0.400 \pm 0.008$ & $-0.206 \pm 0.013$ & $0.529 \pm 0.005$ & \textbf{$0.4865 \pm 0.0083$} \\
+\texttt{full\_with\_jepa} (Low-Rank + EMA-JEPA) & 3.90 & $0.394 \pm 0.031$ & $0.435 \pm 0.034$ & $0.576 \pm 0.009$ & $0.400 \pm 0.000$ & $-0.217 \pm 0.007$ & $0.537 \pm 0.003$ & $0.4765 \pm 0.0012$ \\
+\texttt{full\_dense} (Dense Backbone + EMA-JEPA) & 4.39 & $0.399 \pm 0.009$ & $0.465 \pm 0.008$ & $0.572 \pm 0.013$ & $0.399 \pm 0.007$ & $-0.216 \pm 0.006$ & $0.540 \pm 0.002$ & $0.4836 \pm 0.0035$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}

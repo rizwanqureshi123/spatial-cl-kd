@@ -1,0 +1,2160 @@
+{
+  "S1_maps_mlp": {
+    "ZS_Skin_CTCL": {
+      "n_classes": 11,
+      "macro_f1_mean": 0.6126,
+      "macro_f1_std": 0.0186,
+      "macro_f1_ci95_seed42": [
+        0.5063,
+        0.6652
+      ],
+      "macro_f1_drop25pct_mean": 0.5232,
+      "per_seed": [
+        {
+          "n_classes": 11,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.6071,
+          "macro_f1_ci95": [
+            0.5063,
+            0.6652
+          ],
+          "balanced_acc": 0.6309,
+          "macro_f1_drop25pct": 0.5123
+        },
+        {
+          "n_classes": 11,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.5974,
+          "macro_f1_ci95": [
+            0.5268,
+            0.6241
+          ],
+          "balanced_acc": 0.6024,
+          "macro_f1_drop25pct": 0.5265
+        },
+        {
+          "n_classes": 11,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.6334,
+          "macro_f1_ci95": [
+            0.5427,
+            0.6825
+          ],
+          "balanced_acc": 0.6515,
+          "macro_f1_drop25pct": 0.5307
+        }
+      ]
+    },
+    "CODEX_Intestine_Hickey": {
+      "n_classes": 12,
+      "macro_f1_mean": 0.6716,
+      "macro_f1_std": 0.0223,
+      "macro_f1_ci95_seed42": [
+        0.6204,
+        0.7203
+      ],
+      "macro_f1_drop25pct_mean": 0.5763,
+      "per_seed": [
+        {
+          "n_classes": 12,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.6866,
+          "macro_f1_ci95": [
+            0.6204,
+            0.7203
+          ],
+          "balanced_acc": 0.7094,
+          "macro_f1_drop25pct": 0.5362
+        },
+        {
+          "n_classes": 12,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.646,
+          "macro_f1_ci95": [
+            0.54,
+            0.6868
+          ],
+          "balanced_acc": 0.6943,
+          "macro_f1_drop25pct": 0.5939
+        },
+        {
+          "n_classes": 12,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.6823,
+          "macro_f1_ci95": [
+            0.5742,
+            0.7291
+          ],
+          "balanced_acc": 0.7287,
+          "macro_f1_drop25pct": 0.5987
+        }
+      ]
+    },
+    "IMC_Bladder_Eling": {
+      "n_classes": 9,
+      "macro_f1_mean": 0.6509,
+      "macro_f1_std": 0.0146,
+      "macro_f1_ci95_seed42": [
+        0.5118,
+        0.7755
+      ],
+      "macro_f1_drop25pct_mean": 0.5458,
+      "per_seed": [
+        {
+          "n_classes": 9,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.6673,
+          "macro_f1_ci95": [
+            0.5118,
+            0.7755
+          ],
+          "balanced_acc": 0.8128,
+          "macro_f1_drop25pct": 0.4076
+        },
+        {
+          "n_classes": 9,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.6461,
+          "macro_f1_ci95": [
+            0.54,
+            0.7651
+          ],
+          "balanced_acc": 0.8172,
+          "macro_f1_drop25pct": 0.6397
+        },
+        {
+          "n_classes": 9,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.6393,
+          "macro_f1_ci95": [
+            0.5543,
+            0.7269
+          ],
+          "balanced_acc": 0.7863,
+          "macro_f1_drop25pct": 0.59
+        }
+      ]
+    },
+    "IMC_Breast_Coarse": {
+      "n_classes": 4,
+      "macro_f1_mean": 0.7525,
+      "macro_f1_std": 0.0139,
+      "macro_f1_ci95_seed42": [
+        0.7041,
+        0.7757
+      ],
+      "macro_f1_drop25pct_mean": 0.7278,
+      "per_seed": [
+        {
+          "n_classes": 4,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.7435,
+          "macro_f1_ci95": [
+            0.7041,
+            0.7757
+          ],
+          "balanced_acc": 0.7685,
+          "macro_f1_drop25pct": 0.6948
+        },
+        {
+          "n_classes": 4,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.7455,
+          "macro_f1_ci95": [
+            0.7073,
+            0.7791
+          ],
+          "balanced_acc": 0.7512,
+          "macro_f1_drop25pct": 0.7603
+        },
+        {
+          "n_classes": 4,
+          "n_train": 16000,
+          "n_val": 2000,
+          "macro_f1": 0.7685,
+          "macro_f1_ci95": [
+            0.7234,
+            0.8085
+          ],
+          "balanced_acc": 0.7909,
+          "macro_f1_drop25pct": 0.7283
+        }
+      ]
+    },
+    "IMC_Breast_Subtype2": {
+      "n_classes": 25,
+      "macro_f1_mean": 0.4628,
+      "macro_f1_std": 0.0101,
+      "macro_f1_ci95_seed42": [
+        0.381,
+        0.5494
+      ],
+      "macro_f1_drop25pct_mean": 0.3268,
+      "per_seed": [
+        {
+          "n_classes": 25,
+          "n_train": 15821,
+          "n_val": 2000,
+          "macro_f1": 0.455,
+          "macro_f1_ci95": [
+            0.381,
+            0.5494
+          ],
+          "balanced_acc": 0.5217,
+          "macro_f1_drop25pct": 0.3343
+        },
+        {
+          "n_classes": 25,
+          "n_train": 15834,
+          "n_val": 2000,
+          "macro_f1": 0.4593,
+          "macro_f1_ci95": [
+            0.3775,
+            0.5004
+          ],
+          "balanced_acc": 0.5215,
+          "macro_f1_drop25pct": 0.2824
+        },
+        {
+          "n_classes": 25,
+          "n_train": 15817,
+          "n_val": 2000,
+          "macro_f1": 0.4742,
+          "macro_f1_ci95": [
+            0.379,
+            0.5531
+          ],
+          "balanced_acc": 0.5203,
+          "macro_f1_drop25pct": 0.3638
+        }
+      ]
+    }
+  },
+  "S2_adapter_cl": {
+    "adapter_cl_lr": {
+      "per_seed": {
+        "42": {
+          "method": "adapter_cl",
+          "base_method": "adapter_cl",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.924171,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 243.5608111382462,
+          "peak_vram_mb": 583.94287109375,
+          "zs_skin_ct_f1": 0.3740478289885784,
+          "zs_skin_imp_r": 0.22147018249545777,
+          "zs_skin_imp_r_ci95": [
+            0.17443678631364468,
+            0.25259500390003686
+          ],
+          "zs_skin_groups_f1": 0.28740609294610425,
+          "seen_ct_f1_mean": 0.5410688227462337,
+          "seen_imp_r_mean": 0.253852342436504,
+          "breast_subtype2_f1": 0.16568252767896047,
+          "brain_treatment_f1": 0.08120880972605486,
+          "bwt_imp_r": -0.03987750889999527,
+          "bwt_ct_f1": -0.0012873666134707307,
+          "fwt_zs_imp_r": 0.017992617473715805,
+          "fwt_zs_ct_f1": -0.016552254749887252,
+          "batch_integration": 0.5297302342951298,
+          "scib_bio_asw": 0.16826456785202026,
+          "scib_batch_asw": 0.8911959007382393,
+          "scib_ilisi": 0.07505033858862792,
+          "scib_clisi": 0.8794985800143459,
+          "scib_overall": 0.5075781922252833,
+          "composite_score": 0.42909513131047244,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "43": {
+          "method": "adapter_cl",
+          "base_method": "adapter_cl",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.924171,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 231.6620865482837,
+          "peak_vram_mb": 583.94287109375,
+          "zs_skin_ct_f1": 0.41571419772346696,
+          "zs_skin_imp_r": 0.2198532372713089,
+          "zs_skin_imp_r_ci95": [
+            0.17541271148573062,
+            0.2494871985903639
+          ],
+          "zs_skin_groups_f1": 0.29135840550013353,
+          "seen_ct_f1_mean": 0.569456934324677,
+          "seen_imp_r_mean": 0.2582931160660727,
+          "breast_subtype2_f1": 0.21642281410901354,
+          "brain_treatment_f1": 0.105050784971845,
+          "bwt_imp_r": -0.041673783124202765,
+          "bwt_ct_f1": 0.0023765093967261786,
+          "fwt_zs_imp_r": 0.025649339492831907,
+          "fwt_zs_ct_f1": -0.014616491558952671,
+          "batch_integration": 0.5794089138507843,
+          "scib_bio_asw": 0.19472700357437134,
+          "scib_batch_asw": 0.9640908241271973,
+          "scib_ilisi": 0.04125479357360642,
+          "scib_clisi": 0.8961001960487791,
+          "scib_overall": 0.5283172834271059,
+          "composite_score": 0.4501406859202127,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "44": {
+          "method": "adapter_cl",
+          "base_method": "adapter_cl",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.924171,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 235.9197637969628,
+          "peak_vram_mb": 583.94287109375,
+          "zs_skin_ct_f1": 0.410819786361497,
+          "zs_skin_imp_r": 0.24878162145614624,
+          "zs_skin_imp_r_ci95": [
+            0.2027357173023528,
+            0.27792000497226815
+          ],
+          "zs_skin_groups_f1": 0.3393754135019787,
+          "seen_ct_f1_mean": 0.5274121512596771,
+          "seen_imp_r_mean": 0.2588046598506884,
+          "breast_subtype2_f1": 0.1612701638301243,
+          "brain_treatment_f1": 0.10033228445144808,
+          "bwt_imp_r": -0.037690173014111455,
+          "bwt_ct_f1": -0.009007029306257741,
+          "fwt_zs_imp_r": 0.020193967081251596,
+          "fwt_zs_ct_f1": 0.004596677695961782,
+          "batch_integration": 0.5562469810247421,
+          "scib_bio_asw": 0.1919064223766327,
+          "scib_batch_asw": 0.9205875396728516,
+          "scib_ilisi": 0.06629916826711954,
+          "scib_clisi": 0.8872764869831816,
+          "scib_overall": 0.5211322143959385,
+          "composite_score": 0.44485106361079413,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        }
+      },
+      "aggregate": {
+        "zs_skin_ct_f1": {
+          "mean": 0.4001939376911808,
+          "std": 0.02277505358635343,
+          "n": 3
+        },
+        "zs_skin_imp_r": {
+          "mean": 0.230035013740971,
+          "std": 0.01625515621532061,
+          "n": 3
+        },
+        "seen_ct_f1_mean": {
+          "mean": 0.5459793027768627,
+          "std": 0.021448206366596955,
+          "n": 3
+        },
+        "bwt_imp_r": {
+          "mean": -0.039747155012769826,
+          "std": 0.001995001623869392,
+          "n": 3
+        },
+        "scib_overall": {
+          "mean": 0.5190092300161092,
+          "std": 0.010531275942502319,
+          "n": 3
+        },
+        "composite_score": {
+          "mean": 0.4413622936138264,
+          "std": 0.010947944066202411,
+          "n": 3
+        }
+      }
+    }
+  },
+  "S3_panel_overlap_sweep": {
+    "overlap_0pct": {
+      "meta": {
+        "target_overlap": 0.0,
+        "actual_overlap": 0.0,
+        "panel_size": 18,
+        "stage1_markers": [
+          "ADEFENSIN5",
+          "CD117",
+          "CD127",
+          "CD138",
+          "CD161",
+          "CD19",
+          "CD21",
+          "CD36",
+          "CD44",
+          "CD49A",
+          "CD49F",
+          "CD66",
+          "CD7",
+          "CD90",
+          "CHGA",
+          "ITLN1",
+          "MUC1",
+          "MUC2"
+        ],
+        "stage2_markers": [
+          "ARG1",
+          "CATHEPSIND",
+          "CD11B",
+          "CD2",
+          "CD20",
+          "CD25",
+          "CD45RA",
+          "CD47",
+          "CD71",
+          "CD73",
+          "CD74",
+          "CD80",
+          "CX3CR1",
+          "EGFR",
+          "FOXP3",
+          "GFAP",
+          "GZMB",
+          "HLA_ABC"
+        ]
+      },
+      "methods": {
+        "naive_ft_lr": {
+          "method": "naive_ft_lr",
+          "base_method": "naive_ft_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 199.47201587213203,
+          "peak_vram_mb": 683.4990234375,
+          "zs_skin_ct_f1": 0.29702114414436315,
+          "zs_skin_imp_r": 0.22392661514736356,
+          "zs_skin_imp_r_ci95": [
+            0.20862592911805916,
+            0.23923071211002792
+          ],
+          "zs_skin_groups_f1": 0.26497206585445554,
+          "seen_ct_f1_mean": 0.45642696623198503,
+          "seen_imp_r_mean": 0.31631921156169107,
+          "breast_subtype2_f1": 0.1612352401081137,
+          "brain_treatment_f1": 0.06466780228087732,
+          "bwt_imp_r": -0.17758248540450866,
+          "bwt_ct_f1": -0.14997221758972334,
+          "fwt_zs_imp_r": 0.1181499771773815,
+          "fwt_zs_ct_f1": -0.17242321143939382,
+          "batch_integration": 0.5315403863787651,
+          "scib_bio_asw": 0.2351391613483429,
+          "scib_batch_asw": 0.8279416114091873,
+          "scib_ilisi": 0.01458198072224164,
+          "scib_clisi": 0.8928022162113392,
+          "scib_overall": 0.5068871316941903,
+          "composite_score": 0.375411425603189,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2408,
+          "s1_intestine_final_r": 0.0692,
+          "s1_intestine_bwt_r": -0.1716
+        },
+        "lwf_full_kd_lr": {
+          "method": "lwf_full_kd_lr",
+          "base_method": "lwf_full_kd_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 195.20053430413827,
+          "peak_vram_mb": 713.76953125,
+          "zs_skin_ct_f1": 0.3180356360822649,
+          "zs_skin_imp_r": 0.08410368243321067,
+          "zs_skin_imp_r_ci95": [
+            0.07088087676502475,
+            0.11000748506726417
+          ],
+          "zs_skin_groups_f1": 0.32348268164516875,
+          "seen_ct_f1_mean": 0.5595179491775784,
+          "seen_imp_r_mean": 0.29957969211751506,
+          "breast_subtype2_f1": 0.1861229387323764,
+          "brain_treatment_f1": 0.12544915303514462,
+          "bwt_imp_r": -0.19583874253467431,
+          "bwt_ct_f1": -0.030252601555210312,
+          "fwt_zs_imp_r": -0.021672955536771385,
+          "fwt_zs_ct_f1": -0.15140871950149204,
+          "batch_integration": 0.572630912065506,
+          "scib_bio_asw": 0.26543398201465607,
+          "scib_batch_asw": 0.8798278421163559,
+          "scib_ilisi": 0.0561839341417983,
+          "scib_clisi": 0.8840549674242291,
+          "scib_overall": 0.5320490400832965,
+          "composite_score": 0.371265531859967,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": true,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2408,
+          "s1_intestine_final_r": 0.1311,
+          "s1_intestine_bwt_r": -0.1097
+        },
+        "gpm_lr": {
+          "method": "gpm_lr",
+          "base_method": "gpm_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 224.37050445610657,
+          "peak_vram_mb": 683.79541015625,
+          "zs_skin_ct_f1": 0.33609703014061193,
+          "zs_skin_imp_r": 0.2037162028607868,
+          "zs_skin_imp_r_ci95": [
+            0.18955016563812235,
+            0.21667741824660053
+          ],
+          "zs_skin_groups_f1": 0.271993517313395,
+          "seen_ct_f1_mean": 0.37988721437418216,
+          "seen_imp_r_mean": 0.3047389374410231,
+          "breast_subtype2_f1": 0.12228098505796516,
+          "brain_treatment_f1": 0.11006887460866699,
+          "bwt_imp_r": -0.1857547290911455,
+          "bwt_ct_f1": -0.24783157255827815,
+          "fwt_zs_imp_r": 0.09793956489080473,
+          "fwt_zs_ct_f1": -0.13334732544314504,
+          "batch_integration": 0.5447276756167412,
+          "scib_bio_asw": 0.2855747491121292,
+          "scib_batch_asw": 0.8038806021213531,
+          "scib_ilisi": 0.020451560995795197,
+          "scib_clisi": 0.8824354378510355,
+          "scib_overall": 0.5152694887123791,
+          "composite_score": 0.36377760334174525,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": true,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2408,
+          "s1_intestine_final_r": 0.0162,
+          "s1_intestine_bwt_r": -0.2246
+        },
+        "vmd_only_lr": {
+          "method": "vmd_only_lr",
+          "base_method": "vmd_only_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 208.59488757513463,
+          "peak_vram_mb": 713.837890625,
+          "zs_skin_ct_f1": 0.3462546875877568,
+          "zs_skin_imp_r": 0.21918851491950808,
+          "zs_skin_imp_r_ci95": [
+            0.2015087417945995,
+            0.2333972638864873
+          ],
+          "zs_skin_groups_f1": 0.3346315596911479,
+          "seen_ct_f1_mean": 0.5058452290117738,
+          "seen_imp_r_mean": 0.35171364330583144,
+          "breast_subtype2_f1": 0.16232596890127157,
+          "brain_treatment_f1": 0.12768587625098893,
+          "bwt_imp_r": -0.028872798418714887,
+          "bwt_ct_f1": -0.08992445339663652,
+          "fwt_zs_imp_r": 0.11341187694952602,
+          "fwt_zs_ct_f1": -0.12318966799600017,
+          "batch_integration": 0.5471990257501602,
+          "scib_bio_asw": 0.24919652938842773,
+          "scib_batch_asw": 0.8452015221118927,
+          "scib_ilisi": 0.03353441409988946,
+          "scib_clisi": 0.8881198353931355,
+          "scib_overall": 0.5169420966768254,
+          "composite_score": 0.4332728100703433,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2408,
+          "s1_intestine_final_r": 0.1718,
+          "s1_intestine_bwt_r": -0.069
+        },
+        "vmd_plus_orth_lr": {
+          "method": "vmd_plus_orth_lr",
+          "base_method": "vmd_plus_orth_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 187.49365552095696,
+          "peak_vram_mb": 713.849609375,
+          "zs_skin_ct_f1": 0.5298051025371936,
+          "zs_skin_imp_r": 0.07227894066212077,
+          "zs_skin_imp_r_ci95": [
+            0.054838120001339634,
+            0.09250305993195176
+          ],
+          "zs_skin_groups_f1": 0.3435255246424484,
+          "seen_ct_f1_mean": 0.634768497869162,
+          "seen_imp_r_mean": 0.30919218660583575,
+          "breast_subtype2_f1": 0.23462784483153792,
+          "brain_treatment_f1": 0.11766766766766767,
+          "bwt_imp_r": -0.07660188268692722,
+          "bwt_ct_f1": 0.07165518136106219,
+          "fwt_zs_imp_r": -0.033497697307861285,
+          "fwt_zs_ct_f1": 0.06036074695343663,
+          "batch_integration": 0.5712043941020966,
+          "scib_bio_asw": 0.27911122143268585,
+          "scib_batch_asw": 0.8632975667715073,
+          "scib_ilisi": 0.05104032591168288,
+          "scib_clisi": 0.9071913636462035,
+          "scib_overall": 0.5387583540603048,
+          "composite_score": 0.4620396542042545,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": true,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2408,
+          "s1_intestine_final_r": 0.1864,
+          "s1_intestine_bwt_r": -0.0544
+        },
+        "vmd_plus_svd_lr": {
+          "method": "vmd_plus_svd_lr",
+          "base_method": "vmd_plus_svd_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 180.85272579314187,
+          "peak_vram_mb": 771.93017578125,
+          "zs_skin_ct_f1": 0.4985331219327558,
+          "zs_skin_imp_r": 0.11098934993857429,
+          "zs_skin_imp_r_ci95": [
+            0.09303268511128648,
+            0.1324188500770136
+          ],
+          "zs_skin_groups_f1": 0.326329238918627,
+          "seen_ct_f1_mean": 0.62580171733485,
+          "seen_imp_r_mean": 0.30714173212883966,
+          "breast_subtype2_f1": 0.20714809091356082,
+          "brain_treatment_f1": 0.12800022014528611,
+          "bwt_imp_r": -0.07763665701661791,
+          "bwt_ct_f1": 0.04814499380114545,
+          "fwt_zs_imp_r": 0.005212711968592229,
+          "fwt_zs_ct_f1": 0.029088766348998818,
+          "batch_integration": 0.6333010364323854,
+          "scib_bio_asw": 0.31559818983078003,
+          "scib_batch_asw": 0.9510038830339909,
+          "scib_ilisi": 0.06047001617471257,
+          "scib_clisi": 0.9077506900377295,
+          "scib_overall": 0.5692994438022935,
+          "composite_score": 0.4658655259971147,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": true,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2408,
+          "s1_intestine_final_r": 0.1624,
+          "s1_intestine_bwt_r": -0.0784
+        }
+      }
+    },
+    "overlap_50pct": {
+      "meta": {
+        "target_overlap": 0.5,
+        "actual_overlap": 0.5,
+        "panel_size": 18,
+        "stage1_markers": [
+          "BCL2",
+          "CD11C",
+          "CD15",
+          "CD16",
+          "CD163",
+          "CD206",
+          "CD3",
+          "CD31",
+          "CD34",
+          "ADEFENSIN5",
+          "CD117",
+          "CD127",
+          "CD138",
+          "CD161",
+          "CD19",
+          "CD21",
+          "CD36",
+          "CD44"
+        ],
+        "stage2_markers": [
+          "BCL2",
+          "CD11C",
+          "CD15",
+          "CD16",
+          "CD163",
+          "CD206",
+          "CD3",
+          "CD31",
+          "CD34",
+          "ARG1",
+          "CATHEPSIND",
+          "CD11B",
+          "CD2",
+          "CD20",
+          "CD25",
+          "CD45RA",
+          "CD47",
+          "CD71"
+        ]
+      },
+      "methods": {
+        "naive_ft_lr": {
+          "method": "naive_ft_lr",
+          "base_method": "naive_ft_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 189.016697996296,
+          "peak_vram_mb": 683.47705078125,
+          "zs_skin_ct_f1": 0.2947555927817059,
+          "zs_skin_imp_r": 0.09697712713941223,
+          "zs_skin_imp_r_ci95": [
+            0.08424110908456343,
+            0.11884315655291623
+          ],
+          "zs_skin_groups_f1": 0.3352297461505906,
+          "seen_ct_f1_mean": 0.49245442722998595,
+          "seen_imp_r_mean": 0.2728512455812759,
+          "breast_subtype2_f1": 0.16679036860764815,
+          "brain_treatment_f1": 0.07399617127978086,
+          "bwt_imp_r": -0.15544842886516735,
+          "bwt_ct_f1": 0.020926071217688635,
+          "fwt_zs_imp_r": 0.014112125716305213,
+          "fwt_zs_ct_f1": 0.018581274776482415,
+          "batch_integration": 0.5480746552348137,
+          "scib_bio_asw": 0.26008152961730957,
+          "scib_batch_asw": 0.8360677808523178,
+          "scib_ilisi": 0.04222915119122033,
+          "scib_clisi": 0.8837776627844725,
+          "scib_overall": 0.5188171441292422,
+          "composite_score": 0.35622067565694543,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2376,
+          "s1_intestine_final_r": 0.1012,
+          "s1_intestine_bwt_r": -0.1364
+        },
+        "lwf_full_kd_lr": {
+          "method": "lwf_full_kd_lr",
+          "base_method": "lwf_full_kd_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 205.73296556109563,
+          "peak_vram_mb": 713.74755859375,
+          "zs_skin_ct_f1": 0.35087027004445354,
+          "zs_skin_imp_r": 0.13939908838697843,
+          "zs_skin_imp_r_ci95": [
+            0.1273442885190199,
+            0.16394545128017796
+          ],
+          "zs_skin_groups_f1": 0.22156219510883368,
+          "seen_ct_f1_mean": 0.4148105699379335,
+          "seen_imp_r_mean": 0.2317907938247247,
+          "breast_subtype2_f1": 0.14361935501128995,
+          "brain_treatment_f1": 0.11240170982921481,
+          "bwt_imp_r": -0.17533424590094782,
+          "bwt_ct_f1": -0.08056141007966738,
+          "fwt_zs_imp_r": 0.05653408696387141,
+          "fwt_zs_ct_f1": 0.07469595203923007,
+          "batch_integration": 0.5653587058186531,
+          "scib_bio_asw": 0.2502054274082184,
+          "scib_batch_asw": 0.8805119842290878,
+          "scib_ilisi": 0.06663738099286946,
+          "scib_clisi": 0.8818597628902991,
+          "scib_overall": 0.5290494301339467,
+          "composite_score": 0.35479713965148024,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": true,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2376,
+          "s1_intestine_final_r": 0.0153,
+          "s1_intestine_bwt_r": -0.2223
+        },
+        "gpm_lr": {
+          "method": "gpm_lr",
+          "base_method": "gpm_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 182.7611491503194,
+          "peak_vram_mb": 683.669921875,
+          "zs_skin_ct_f1": 0.3275342781500268,
+          "zs_skin_imp_r": 0.15684361259142557,
+          "zs_skin_imp_r_ci95": [
+            0.14679554848186382,
+            0.1773226823523105
+          ],
+          "zs_skin_groups_f1": 0.2903159495090505,
+          "seen_ct_f1_mean": 0.526277385283287,
+          "seen_imp_r_mean": 0.29065245958340785,
+          "breast_subtype2_f1": 0.18037346004124002,
+          "brain_treatment_f1": 0.10879509292074559,
+          "bwt_imp_r": -0.1531789361255332,
+          "bwt_ct_f1": 0.07357046734419942,
+          "fwt_zs_imp_r": 0.07397861116831855,
+          "fwt_zs_ct_f1": 0.05135996014480332,
+          "batch_integration": 0.5541981384158134,
+          "scib_bio_asw": 0.2788717597723007,
+          "scib_batch_asw": 0.8295245170593262,
+          "scib_ilisi": 0.1240929795047462,
+          "scib_clisi": 0.8754268038149645,
+          "scib_overall": 0.537013068388994,
+          "composite_score": 0.3868896646664351,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": true,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2376,
+          "s1_intestine_final_r": -0.0151,
+          "s1_intestine_bwt_r": -0.2527
+        },
+        "vmd_only_lr": {
+          "method": "vmd_only_lr",
+          "base_method": "vmd_only_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 204.22463612398133,
+          "peak_vram_mb": 713.81591796875,
+          "zs_skin_ct_f1": 0.287807753026984,
+          "zs_skin_imp_r": 0.19794979762463344,
+          "zs_skin_imp_r_ci95": [
+            0.1816842778305188,
+            0.20384386119922276
+          ],
+          "zs_skin_groups_f1": 0.24732820302076222,
+          "seen_ct_f1_mean": 0.4400929542659534,
+          "seen_imp_r_mean": 0.3181157369861409,
+          "breast_subtype2_f1": 0.12766481932638896,
+          "brain_treatment_f1": 0.11007425950797008,
+          "bwt_imp_r": -0.05761502500224326,
+          "bwt_ct_f1": -0.020349249457142726,
+          "fwt_zs_imp_r": 0.11508479620152642,
+          "fwt_zs_ct_f1": 0.011633435021760563,
+          "batch_integration": 0.5603940486907959,
+          "scib_bio_asw": 0.3117711693048477,
+          "scib_batch_asw": 0.8090169280767441,
+          "scib_ilisi": 0.05518858578897314,
+          "scib_clisi": 0.8825754022042511,
+          "scib_overall": 0.5311450742258731,
+          "composite_score": 0.39179424905141547,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2376,
+          "s1_intestine_final_r": 0.0508,
+          "s1_intestine_bwt_r": -0.1868
+        },
+        "vmd_plus_orth_lr": {
+          "method": "vmd_plus_orth_lr",
+          "base_method": "vmd_plus_orth_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 195.5532865622081,
+          "peak_vram_mb": 713.82763671875,
+          "zs_skin_ct_f1": 0.29558710998154686,
+          "zs_skin_imp_r": 0.23789406887122563,
+          "zs_skin_imp_r_ci95": [
+            0.2229111989117391,
+            0.24702189351526385
+          ],
+          "zs_skin_groups_f1": 0.2761866417703592,
+          "seen_ct_f1_mean": 0.5412312998301738,
+          "seen_imp_r_mean": 0.3018237008594922,
+          "breast_subtype2_f1": 0.19042175472956266,
+          "brain_treatment_f1": 0.06581392061057835,
+          "bwt_imp_r": -0.035467969952151165,
+          "bwt_ct_f1": 0.05873311708709039,
+          "fwt_zs_imp_r": 0.15502906744811862,
+          "fwt_zs_ct_f1": 0.019412791976323396,
+          "batch_integration": 0.5436750948429108,
+          "scib_bio_asw": 0.26035769283771515,
+          "scib_batch_asw": 0.8269924968481064,
+          "scib_ilisi": 0.11925578184808693,
+          "scib_clisi": 0.8778564529824947,
+          "scib_overall": 0.5307138994853016,
+          "composite_score": 0.4222693218584513,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": true,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2376,
+          "s1_intestine_final_r": 0.0918,
+          "s1_intestine_bwt_r": -0.1458
+        },
+        "vmd_plus_svd_lr": {
+          "method": "vmd_plus_svd_lr",
+          "base_method": "vmd_plus_svd_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 203.67636973131448,
+          "peak_vram_mb": 771.908203125,
+          "zs_skin_ct_f1": 0.29500603332950387,
+          "zs_skin_imp_r": 0.2717889582826978,
+          "zs_skin_imp_r_ci95": [
+            0.2581351245799809,
+            0.27911235173984755
+          ],
+          "zs_skin_groups_f1": 0.2902147359446934,
+          "seen_ct_f1_mean": 0.5519298644086834,
+          "seen_imp_r_mean": 0.30696160946455264,
+          "breast_subtype2_f1": 0.17610079335696263,
+          "brain_treatment_f1": 0.10886897468468038,
+          "bwt_imp_r": -0.033023029698857224,
+          "bwt_ct_f1": 0.07131789439170122,
+          "fwt_zs_imp_r": 0.18892395685959076,
+          "fwt_zs_ct_f1": 0.018831715324280407,
+          "batch_integration": 0.5475116670131683,
+          "scib_bio_asw": 0.2612510919570923,
+          "scib_batch_asw": 0.8337722420692444,
+          "scib_ilisi": 0.09914962256542767,
+          "scib_clisi": 0.8855507602350244,
+          "scib_overall": 0.5306249285845694,
+          "composite_score": 0.4326860750518805,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": true,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2376,
+          "s1_intestine_final_r": 0.1226,
+          "s1_intestine_bwt_r": -0.115
+        }
+      }
+    },
+    "overlap_90pct": {
+      "meta": {
+        "target_overlap": 0.9,
+        "actual_overlap": 0.889,
+        "panel_size": 18,
+        "stage1_markers": [
+          "BCL2",
+          "CD11C",
+          "CD15",
+          "CD16",
+          "CD163",
+          "CD206",
+          "CD3",
+          "CD31",
+          "CD34",
+          "CD38",
+          "CD4",
+          "CD45",
+          "CD45RO",
+          "CD56",
+          "CD57",
+          "CD68",
+          "ADEFENSIN5",
+          "CD117"
+        ],
+        "stage2_markers": [
+          "BCL2",
+          "CD11C",
+          "CD15",
+          "CD16",
+          "CD163",
+          "CD206",
+          "CD3",
+          "CD31",
+          "CD34",
+          "CD38",
+          "CD4",
+          "CD45",
+          "CD45RO",
+          "CD56",
+          "CD57",
+          "CD68",
+          "ARG1",
+          "CATHEPSIND"
+        ]
+      },
+      "methods": {
+        "naive_ft_lr": {
+          "method": "naive_ft_lr",
+          "base_method": "naive_ft_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 190.76857906300575,
+          "peak_vram_mb": 683.4599609375,
+          "zs_skin_ct_f1": 0.34774029202519974,
+          "zs_skin_imp_r": 0.08504812593483144,
+          "zs_skin_imp_r_ci95": [
+            0.07404145908040609,
+            0.0982034446113698
+          ],
+          "zs_skin_groups_f1": 0.3490623073395745,
+          "seen_ct_f1_mean": 0.5157542740321568,
+          "seen_imp_r_mean": 0.2650246967132839,
+          "breast_subtype2_f1": 0.16718081415820524,
+          "brain_treatment_f1": 0.06796796369653664,
+          "bwt_imp_r": -0.21057042153552175,
+          "bwt_ct_f1": 0.08799620349394505,
+          "fwt_zs_imp_r": -0.05185082096916935,
+          "fwt_zs_ct_f1": 0.0828296557929944,
+          "batch_integration": 0.5669039264321327,
+          "scib_bio_asw": 0.23001313209533691,
+          "scib_batch_asw": 0.9037947207689285,
+          "scib_ilisi": 0.06252799166921276,
+          "scib_clisi": 0.8724008093905451,
+          "scib_overall": 0.5239887249333928,
+          "composite_score": 0.3614255658427991,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2809,
+          "s1_intestine_final_r": 0.0851,
+          "s1_intestine_bwt_r": -0.1958
+        },
+        "lwf_full_kd_lr": {
+          "method": "lwf_full_kd_lr",
+          "base_method": "lwf_full_kd_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 209.19913384597749,
+          "peak_vram_mb": 713.73046875,
+          "zs_skin_ct_f1": 0.31262589132220236,
+          "zs_skin_imp_r": 0.15194073496829896,
+          "zs_skin_imp_r_ci95": [
+            0.13917001778904173,
+            0.1651252699501705
+          ],
+          "zs_skin_groups_f1": 0.2181478149685343,
+          "seen_ct_f1_mean": 0.4495978797749013,
+          "seen_imp_r_mean": 0.26354350418680245,
+          "breast_subtype2_f1": 0.1496084856023871,
+          "brain_treatment_f1": 0.10175584370282754,
+          "bwt_imp_r": -0.19503535458906776,
+          "bwt_ct_f1": 0.020097212908886164,
+          "fwt_zs_imp_r": 0.015041788064298178,
+          "fwt_zs_ct_f1": 0.04771525508999702,
+          "batch_integration": 0.5744723491370678,
+          "scib_bio_asw": 0.26544082164764404,
+          "scib_batch_asw": 0.8835038766264915,
+          "scib_ilisi": 0.16443697569730978,
+          "scib_clisi": 0.8587584839735418,
+          "scib_overall": 0.546847962151116,
+          "composite_score": 0.3564358854031043,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": true,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2809,
+          "s1_intestine_final_r": 0.0105,
+          "s1_intestine_bwt_r": -0.2704
+        },
+        "gpm_lr": {
+          "method": "gpm_lr",
+          "base_method": "gpm_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 202.8918452882208,
+          "peak_vram_mb": 683.62890625,
+          "zs_skin_ct_f1": 0.28693017503256446,
+          "zs_skin_imp_r": 0.10727661581976074,
+          "zs_skin_imp_r_ci95": [
+            0.07997326437885693,
+            0.11910179838903316
+          ],
+          "zs_skin_groups_f1": 0.27707657052988477,
+          "seen_ct_f1_mean": 0.5099233931033007,
+          "seen_imp_r_mean": 0.25502175830363755,
+          "breast_subtype2_f1": 0.16127212786643,
+          "brain_treatment_f1": 0.1353197527110571,
+          "bwt_imp_r": -0.23867159862337367,
+          "bwt_ct_f1": 0.07720737928930693,
+          "fwt_zs_imp_r": -0.029622331084240047,
+          "fwt_zs_ct_f1": 0.022019538800359117,
+          "batch_integration": 0.5411521941423416,
+          "scib_bio_asw": 0.2941299378871918,
+          "scib_batch_asw": 0.7881744503974915,
+          "scib_ilisi": 0.07656221945753316,
+          "scib_clisi": 0.8719760080515397,
+          "scib_overall": 0.5227791177526244,
+          "composite_score": 0.3398067089778585,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": true,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2809,
+          "s1_intestine_final_r": -0.0242,
+          "s1_intestine_bwt_r": -0.3051
+        },
+        "vmd_only_lr": {
+          "method": "vmd_only_lr",
+          "base_method": "vmd_only_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 200.03371480898932,
+          "peak_vram_mb": 713.7880859375,
+          "zs_skin_ct_f1": 0.27279417511126386,
+          "zs_skin_imp_r": 0.22105719220070613,
+          "zs_skin_imp_r_ci95": [
+            0.19941347181874633,
+            0.22577686829641372
+          ],
+          "zs_skin_groups_f1": 0.3075184088924835,
+          "seen_ct_f1_mean": 0.45399300045268176,
+          "seen_imp_r_mean": 0.31147044094368104,
+          "breast_subtype2_f1": 0.15046958156363824,
+          "brain_treatment_f1": 0.0682763025212112,
+          "bwt_imp_r": -0.10641798561084129,
+          "bwt_ct_f1": 0.025197909760125592,
+          "fwt_zs_imp_r": 0.08415824529670535,
+          "fwt_zs_ct_f1": 0.007883538879058516,
+          "batch_integration": 0.5667283087968826,
+          "scib_bio_asw": 0.2578340172767639,
+          "scib_batch_asw": 0.8756226003170013,
+          "scib_ilisi": 0.06576644497209386,
+          "scib_clisi": 0.8766177483383268,
+          "scib_overall": 0.5286133387423463,
+          "composite_score": 0.38531838220756576,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2809,
+          "s1_intestine_final_r": 0.0299,
+          "s1_intestine_bwt_r": -0.251
+        },
+        "vmd_plus_orth_lr": {
+          "method": "vmd_plus_orth_lr",
+          "base_method": "vmd_plus_orth_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 197.30956009589136,
+          "peak_vram_mb": 713.7998046875,
+          "zs_skin_ct_f1": 0.22402892246714298,
+          "zs_skin_imp_r": 0.240853807755879,
+          "zs_skin_imp_r_ci95": [
+            0.21512071137712716,
+            0.24501091259491053
+          ],
+          "zs_skin_groups_f1": 0.2837174277194834,
+          "seen_ct_f1_mean": 0.5288317002910001,
+          "seen_imp_r_mean": 0.2908332421045218,
+          "breast_subtype2_f1": 0.174249334019061,
+          "brain_treatment_f1": 0.10665496324315375,
+          "bwt_imp_r": -0.09450808347069792,
+          "bwt_ct_f1": 0.08646439474826284,
+          "fwt_zs_imp_r": 0.10395486085187822,
+          "fwt_zs_ct_f1": -0.04088171376506236,
+          "batch_integration": 0.5415534973144531,
+          "scib_bio_asw": 0.2587631195783615,
+          "scib_batch_asw": 0.8243438750505447,
+          "scib_ilisi": 0.160882414159162,
+          "scib_clisi": 0.8715192193408157,
+          "scib_overall": 0.5361299595176945,
+          "composite_score": 0.38882305157914565,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": true,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2809,
+          "s1_intestine_final_r": 0.0452,
+          "s1_intestine_bwt_r": -0.2357
+        },
+        "vmd_plus_svd_lr": {
+          "method": "vmd_plus_svd_lr",
+          "base_method": "vmd_plus_svd_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 203.79053399758413,
+          "peak_vram_mb": 771.88037109375,
+          "zs_skin_ct_f1": 0.2317791312214559,
+          "zs_skin_imp_r": 0.29548774091970353,
+          "zs_skin_imp_r_ci95": [
+            0.2666127585302636,
+            0.3098588325231399
+          ],
+          "zs_skin_groups_f1": 0.2427994346127549,
+          "seen_ct_f1_mean": 0.5203699715136231,
+          "seen_imp_r_mean": 0.2994915849810082,
+          "breast_subtype2_f1": 0.1563390692103509,
+          "brain_treatment_f1": 0.10673741691318506,
+          "bwt_imp_r": -0.08719863161622059,
+          "bwt_ct_f1": 0.08953251498571763,
+          "fwt_zs_imp_r": 0.15858879401570275,
+          "fwt_zs_ct_f1": -0.033131505010749435,
+          "batch_integration": 0.5402297377586365,
+          "scib_bio_asw": 0.25299306213855743,
+          "scib_batch_asw": 0.8274664133787155,
+          "scib_ilisi": 0.12956795221252937,
+          "scib_clisi": 0.880055431996009,
+          "scib_overall": 0.5313214213586189,
+          "composite_score": 0.4026233104918001,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": true,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {},
+          "s1_intestine_init_r": 0.2809,
+          "s1_intestine_final_r": 0.0604,
+          "s1_intestine_bwt_r": -0.2205
+        }
+      }
+    }
+  },
+  "S4_10stage_hospital_stream": {
+    "stages_meta": [
+      {
+        "stage_id": 1,
+        "name": "hosp01_CycIF_human_In_p0",
+        "cohort": "CycIF_human_Intestine_intestine_LinCell-10",
+        "n_fovs": 7,
+        "n_markers": 18
+      },
+      {
+        "stage_id": 2,
+        "name": "hosp02_CycIF_human_Br_p0",
+        "cohort": "CycIF_human_Brain_glioma_Coy-11",
+        "n_fovs": 13,
+        "n_markers": 22
+      },
+      {
+        "stage_id": 3,
+        "name": "hosp03_CODEX_human_In_p0",
+        "cohort": "CODEX_human_Intestine_Intestine_Hickey_35",
+        "n_fovs": 7,
+        "n_markers": 24
+      },
+      {
+        "stage_id": 4,
+        "name": "hosp04_CODEX_human_Br_p0",
+        "cohort": "CODEX_human_Brain_glioma_f9hfcfyt93-1",
+        "n_fovs": 12,
+        "n_markers": 26
+      },
+      {
+        "stage_id": 5,
+        "name": "hosp05_IMC_human_Blad_p0",
+        "cohort": "IMC_human_Bladder_genitourinary_ElingSchulz-28",
+        "n_fovs": 24,
+        "n_markers": 24
+      },
+      {
+        "stage_id": 6,
+        "name": "hosp06_IMC_human_Brea_p0",
+        "cohort": "IMC_human_Breast_breast_Cords-33",
+        "n_fovs": 13,
+        "n_markers": 24
+      },
+      {
+        "stage_id": 7,
+        "name": "hosp07_CycIF_human_In_p1",
+        "cohort": "CycIF_human_Intestine_intestine_LinCell-10",
+        "n_fovs": 6,
+        "n_markers": 18
+      },
+      {
+        "stage_id": 8,
+        "name": "hosp08_CycIF_human_Br_p1",
+        "cohort": "CycIF_human_Brain_glioma_Coy-11",
+        "n_fovs": 13,
+        "n_markers": 22
+      },
+      {
+        "stage_id": 9,
+        "name": "hosp09_CODEX_human_In_p1",
+        "cohort": "CODEX_human_Intestine_Intestine_Hickey_35",
+        "n_fovs": 6,
+        "n_markers": 24
+      },
+      {
+        "stage_id": 10,
+        "name": "hosp10_CODEX_human_Br_p1",
+        "cohort": "CODEX_human_Brain_glioma_f9hfcfyt93-1",
+        "n_fovs": 12,
+        "n_markers": 26
+      }
+    ],
+    "methods": {
+      "naive_ft_lr": {
+        "summary": {
+          "method": "naive_ft_lr",
+          "base_method": "naive_ft_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 667.2059385129251,
+          "peak_vram_mb": 584.568359375,
+          "zs_skin_ct_f1": 0.24082115144749314,
+          "zs_skin_imp_r": 0.3924386813527062,
+          "zs_skin_imp_r_ci95": [
+            0.37536040539540116,
+            0.4058246303697707
+          ],
+          "zs_skin_groups_f1": 0.30917824729244014,
+          "seen_ct_f1_mean": 0.3313792867844522,
+          "seen_imp_r_mean": 0.2110455149076953,
+          "breast_subtype2_f1": 0.11118391055759211,
+          "brain_treatment_f1": 0.0589620450204655,
+          "bwt_imp_r": -0.214942520434436,
+          "bwt_ct_f1": -0.13303816205818797,
+          "fwt_zs_imp_r": 0.1904841026379949,
+          "fwt_zs_ct_f1": -0.15805458255990126,
+          "batch_integration": 0.5809430666267872,
+          "scib_bio_asw": 0.19622036814689636,
+          "scib_batch_asw": 0.965665765106678,
+          "scib_ilisi": 0.08360313281564039,
+          "scib_clisi": 0.8771226519574611,
+          "scib_overall": 0.5318566856157709,
+          "composite_score": 0.3517315113012508,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "trajectory": [
+          {
+            "stage_id": 1,
+            "zs_skin_ct_f1": 0.3989,
+            "zs_skin_imp_r": 0.202,
+            "mean_seen_imp_r": 0.322
+          },
+          {
+            "stage_id": 2,
+            "zs_skin_ct_f1": 0.2666,
+            "zs_skin_imp_r": 0.1892,
+            "mean_seen_imp_r": 0.3878
+          },
+          {
+            "stage_id": 3,
+            "zs_skin_ct_f1": 0.3165,
+            "zs_skin_imp_r": 0.1859,
+            "mean_seen_imp_r": 0.1819
+          },
+          {
+            "stage_id": 4,
+            "zs_skin_ct_f1": 0.2456,
+            "zs_skin_imp_r": 0.2568,
+            "mean_seen_imp_r": 0.1579
+          },
+          {
+            "stage_id": 5,
+            "zs_skin_ct_f1": 0.2677,
+            "zs_skin_imp_r": 0.2267,
+            "mean_seen_imp_r": 0.2337
+          },
+          {
+            "stage_id": 6,
+            "zs_skin_ct_f1": 0.3265,
+            "zs_skin_imp_r": 0.1145,
+            "mean_seen_imp_r": 0.1575
+          },
+          {
+            "stage_id": 7,
+            "zs_skin_ct_f1": 0.2058,
+            "zs_skin_imp_r": 0.3135,
+            "mean_seen_imp_r": 0.2966
+          },
+          {
+            "stage_id": 8,
+            "zs_skin_ct_f1": 0.2812,
+            "zs_skin_imp_r": 0.3621,
+            "mean_seen_imp_r": 0.3117
+          },
+          {
+            "stage_id": 9,
+            "zs_skin_ct_f1": 0.3173,
+            "zs_skin_imp_r": 0.2757,
+            "mean_seen_imp_r": 0.248
+          },
+          {
+            "stage_id": 10,
+            "zs_skin_ct_f1": 0.2408,
+            "zs_skin_imp_r": 0.3924,
+            "mean_seen_imp_r": 0.211
+          }
+        ]
+      },
+      "lwf_full_kd_lr": {
+        "summary": {
+          "method": "lwf_full_kd_lr",
+          "base_method": "lwf_full_kd_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 610.7098238109611,
+          "peak_vram_mb": 611.015625,
+          "zs_skin_ct_f1": 0.36933885151462414,
+          "zs_skin_imp_r": 0.4533748413835253,
+          "zs_skin_imp_r_ci95": [
+            0.4439787952741512,
+            0.4662613947455948
+          ],
+          "zs_skin_groups_f1": 0.30664825659086564,
+          "seen_ct_f1_mean": 0.38200826376170305,
+          "seen_imp_r_mean": 0.2009613029732709,
+          "breast_subtype2_f1": 0.160912681949752,
+          "brain_treatment_f1": 0.04695459524640657,
+          "bwt_imp_r": -0.21775117987500772,
+          "bwt_ct_f1": -0.1321140859224472,
+          "fwt_zs_imp_r": 0.251420262668814,
+          "fwt_zs_ct_f1": -0.029536882492770256,
+          "batch_integration": 0.5900872306665406,
+          "scib_bio_asw": 0.1829252541065216,
+          "scib_batch_asw": 0.9972492072265595,
+          "scib_ilisi": 0.02658776926654381,
+          "scib_clisi": 0.8912325798006953,
+          "scib_overall": 0.5270147454707856,
+          "composite_score": 0.40501401644534485,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": true,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "trajectory": [
+          {
+            "stage_id": 1,
+            "zs_skin_ct_f1": 0.3989,
+            "zs_skin_imp_r": 0.202,
+            "mean_seen_imp_r": 0.322
+          },
+          {
+            "stage_id": 2,
+            "zs_skin_ct_f1": 0.3032,
+            "zs_skin_imp_r": 0.1938,
+            "mean_seen_imp_r": 0.3862
+          },
+          {
+            "stage_id": 3,
+            "zs_skin_ct_f1": 0.2579,
+            "zs_skin_imp_r": 0.1152,
+            "mean_seen_imp_r": 0.2176
+          },
+          {
+            "stage_id": 4,
+            "zs_skin_ct_f1": 0.3532,
+            "zs_skin_imp_r": 0.2303,
+            "mean_seen_imp_r": 0.1633
+          },
+          {
+            "stage_id": 5,
+            "zs_skin_ct_f1": 0.3207,
+            "zs_skin_imp_r": 0.2344,
+            "mean_seen_imp_r": 0.22
+          },
+          {
+            "stage_id": 6,
+            "zs_skin_ct_f1": 0.3397,
+            "zs_skin_imp_r": 0.0881,
+            "mean_seen_imp_r": 0.1218
+          },
+          {
+            "stage_id": 7,
+            "zs_skin_ct_f1": 0.2584,
+            "zs_skin_imp_r": 0.249,
+            "mean_seen_imp_r": 0.2711
+          },
+          {
+            "stage_id": 8,
+            "zs_skin_ct_f1": 0.3417,
+            "zs_skin_imp_r": 0.3447,
+            "mean_seen_imp_r": 0.2958
+          },
+          {
+            "stage_id": 9,
+            "zs_skin_ct_f1": 0.3909,
+            "zs_skin_imp_r": 0.3282,
+            "mean_seen_imp_r": 0.2266
+          },
+          {
+            "stage_id": 10,
+            "zs_skin_ct_f1": 0.3693,
+            "zs_skin_imp_r": 0.4534,
+            "mean_seen_imp_r": 0.201
+          }
+        ]
+      },
+      "gpm_lr": {
+        "summary": {
+          "method": "gpm_lr",
+          "base_method": "gpm_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 763.5012998869643,
+          "peak_vram_mb": 585.076171875,
+          "zs_skin_ct_f1": 0.37457542963015766,
+          "zs_skin_imp_r": 0.43259285603250774,
+          "zs_skin_imp_r_ci95": [
+            0.4170808244786776,
+            0.4479661963964402
+          ],
+          "zs_skin_groups_f1": 0.28345061392590465,
+          "seen_ct_f1_mean": 0.42550594078795534,
+          "seen_imp_r_mean": 0.19743792421095785,
+          "breast_subtype2_f1": 0.1260314433401715,
+          "brain_treatment_f1": 0.09785617588292872,
+          "bwt_imp_r": -0.24691593897573294,
+          "bwt_ct_f1": -0.03562683060198363,
+          "fwt_zs_imp_r": 0.23063827731779643,
+          "fwt_zs_ct_f1": -0.024300304377236737,
+          "batch_integration": 0.5722984187304974,
+          "scib_bio_asw": 0.1848081350326538,
+          "scib_batch_asw": 0.9597887024283409,
+          "scib_ilisi": 0.05477382159159516,
+          "scib_clisi": 0.8862238417025946,
+          "scib_overall": 0.5242220978245618,
+          "composite_score": 0.40272595948117884,
+          "ablation_flags": {
+            "use_vmd": false,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": true,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "trajectory": [
+          {
+            "stage_id": 1,
+            "zs_skin_ct_f1": 0.3989,
+            "zs_skin_imp_r": 0.202,
+            "mean_seen_imp_r": 0.322
+          },
+          {
+            "stage_id": 2,
+            "zs_skin_ct_f1": 0.3078,
+            "zs_skin_imp_r": 0.1789,
+            "mean_seen_imp_r": 0.3969
+          },
+          {
+            "stage_id": 3,
+            "zs_skin_ct_f1": 0.2549,
+            "zs_skin_imp_r": 0.1593,
+            "mean_seen_imp_r": 0.1763
+          },
+          {
+            "stage_id": 4,
+            "zs_skin_ct_f1": 0.3495,
+            "zs_skin_imp_r": 0.4099,
+            "mean_seen_imp_r": 0.1407
+          },
+          {
+            "stage_id": 5,
+            "zs_skin_ct_f1": 0.3023,
+            "zs_skin_imp_r": 0.3192,
+            "mean_seen_imp_r": 0.2247
+          },
+          {
+            "stage_id": 6,
+            "zs_skin_ct_f1": 0.3318,
+            "zs_skin_imp_r": 0.1722,
+            "mean_seen_imp_r": 0.1683
+          },
+          {
+            "stage_id": 7,
+            "zs_skin_ct_f1": 0.3221,
+            "zs_skin_imp_r": 0.2929,
+            "mean_seen_imp_r": 0.2886
+          },
+          {
+            "stage_id": 8,
+            "zs_skin_ct_f1": 0.3761,
+            "zs_skin_imp_r": 0.3679,
+            "mean_seen_imp_r": 0.3086
+          },
+          {
+            "stage_id": 9,
+            "zs_skin_ct_f1": 0.3595,
+            "zs_skin_imp_r": 0.3289,
+            "mean_seen_imp_r": 0.2643
+          },
+          {
+            "stage_id": 10,
+            "zs_skin_ct_f1": 0.3746,
+            "zs_skin_imp_r": 0.4326,
+            "mean_seen_imp_r": 0.1974
+          }
+        ]
+      },
+      "vmd_only_lr": {
+        "summary": {
+          "method": "vmd_only_lr",
+          "base_method": "vmd_only_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 666.5923135392368,
+          "peak_vram_mb": 611.08349609375,
+          "zs_skin_ct_f1": 0.3257476464879854,
+          "zs_skin_imp_r": 0.35059714175405954,
+          "zs_skin_imp_r_ci95": [
+            0.33253161901639267,
+            0.3714984609739438
+          ],
+          "zs_skin_groups_f1": 0.30999832296519025,
+          "seen_ct_f1_mean": 0.36998124061938714,
+          "seen_imp_r_mean": 0.2199412353987259,
+          "breast_subtype2_f1": 0.1288433102677722,
+          "brain_treatment_f1": 0.10261962404203952,
+          "bwt_imp_r": -0.18465412354895047,
+          "bwt_ct_f1": -0.10197125452284994,
+          "fwt_zs_imp_r": 0.14864256303934822,
+          "fwt_zs_ct_f1": -0.07312808751940902,
+          "batch_integration": 0.5783458184450865,
+          "scib_bio_asw": 0.19439879059791565,
+          "scib_batch_asw": 0.9622928462922573,
+          "scib_ilisi": 0.09330742541038614,
+          "scib_clisi": 0.8794090322137549,
+          "scib_overall": 0.5332624011840298,
+          "composite_score": 0.3794475305412131,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "trajectory": [
+          {
+            "stage_id": 1,
+            "zs_skin_ct_f1": 0.3989,
+            "zs_skin_imp_r": 0.202,
+            "mean_seen_imp_r": 0.322
+          },
+          {
+            "stage_id": 2,
+            "zs_skin_ct_f1": 0.2017,
+            "zs_skin_imp_r": 0.2073,
+            "mean_seen_imp_r": 0.4111
+          },
+          {
+            "stage_id": 3,
+            "zs_skin_ct_f1": 0.282,
+            "zs_skin_imp_r": 0.215,
+            "mean_seen_imp_r": 0.2474
+          },
+          {
+            "stage_id": 4,
+            "zs_skin_ct_f1": 0.2308,
+            "zs_skin_imp_r": 0.4606,
+            "mean_seen_imp_r": 0.237
+          },
+          {
+            "stage_id": 5,
+            "zs_skin_ct_f1": 0.2879,
+            "zs_skin_imp_r": 0.4163,
+            "mean_seen_imp_r": 0.233
+          },
+          {
+            "stage_id": 6,
+            "zs_skin_ct_f1": 0.313,
+            "zs_skin_imp_r": 0.2889,
+            "mean_seen_imp_r": 0.2437
+          },
+          {
+            "stage_id": 7,
+            "zs_skin_ct_f1": 0.1989,
+            "zs_skin_imp_r": 0.3272,
+            "mean_seen_imp_r": 0.2897
+          },
+          {
+            "stage_id": 8,
+            "zs_skin_ct_f1": 0.2931,
+            "zs_skin_imp_r": 0.3953,
+            "mean_seen_imp_r": 0.312
+          },
+          {
+            "stage_id": 9,
+            "zs_skin_ct_f1": 0.3221,
+            "zs_skin_imp_r": 0.3554,
+            "mean_seen_imp_r": 0.2697
+          },
+          {
+            "stage_id": 10,
+            "zs_skin_ct_f1": 0.3257,
+            "zs_skin_imp_r": 0.3506,
+            "mean_seen_imp_r": 0.2199
+          }
+        ]
+      },
+      "vmd_plus_orth_lr": {
+        "summary": {
+          "method": "vmd_plus_orth_lr",
+          "base_method": "vmd_plus_orth_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 700.3415818489157,
+          "peak_vram_mb": 604.57373046875,
+          "zs_skin_ct_f1": 0.35159701369346447,
+          "zs_skin_imp_r": 0.4009375472863515,
+          "zs_skin_imp_r_ci95": [
+            0.3875380039163159,
+            0.4213694027506461
+          ],
+          "zs_skin_groups_f1": 0.3161395163571151,
+          "seen_ct_f1_mean": 0.4302676501945653,
+          "seen_imp_r_mean": 0.20886812129497737,
+          "breast_subtype2_f1": 0.13714138946484503,
+          "brain_treatment_f1": 0.11460941746122737,
+          "bwt_imp_r": -0.1829601817775429,
+          "bwt_ct_f1": -0.054244373883148254,
+          "fwt_zs_imp_r": 0.1989829685716402,
+          "fwt_zs_ct_f1": -0.047278720313929934,
+          "batch_integration": 0.5475690588355064,
+          "scib_bio_asw": 0.16942119598388672,
+          "scib_batch_asw": 0.9257169216871262,
+          "scib_ilisi": 0.05841534246395026,
+          "scib_clisi": 0.8849452228157463,
+          "scib_overall": 0.5131363784701052,
+          "composite_score": 0.4036353806418381,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": false,
+            "use_full_kd": false,
+            "use_orth": true,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "trajectory": [
+          {
+            "stage_id": 1,
+            "zs_skin_ct_f1": 0.3989,
+            "zs_skin_imp_r": 0.202,
+            "mean_seen_imp_r": 0.322
+          },
+          {
+            "stage_id": 2,
+            "zs_skin_ct_f1": 0.2175,
+            "zs_skin_imp_r": 0.1952,
+            "mean_seen_imp_r": 0.4076
+          },
+          {
+            "stage_id": 3,
+            "zs_skin_ct_f1": 0.254,
+            "zs_skin_imp_r": 0.1086,
+            "mean_seen_imp_r": 0.2606
+          },
+          {
+            "stage_id": 4,
+            "zs_skin_ct_f1": 0.296,
+            "zs_skin_imp_r": 0.4459,
+            "mean_seen_imp_r": 0.2604
+          },
+          {
+            "stage_id": 5,
+            "zs_skin_ct_f1": 0.3079,
+            "zs_skin_imp_r": 0.4192,
+            "mean_seen_imp_r": 0.2451
+          },
+          {
+            "stage_id": 6,
+            "zs_skin_ct_f1": 0.3166,
+            "zs_skin_imp_r": 0.2891,
+            "mean_seen_imp_r": 0.2409
+          },
+          {
+            "stage_id": 7,
+            "zs_skin_ct_f1": 0.2602,
+            "zs_skin_imp_r": 0.3632,
+            "mean_seen_imp_r": 0.2897
+          },
+          {
+            "stage_id": 8,
+            "zs_skin_ct_f1": 0.3029,
+            "zs_skin_imp_r": 0.4177,
+            "mean_seen_imp_r": 0.3064
+          },
+          {
+            "stage_id": 9,
+            "zs_skin_ct_f1": 0.3337,
+            "zs_skin_imp_r": 0.3977,
+            "mean_seen_imp_r": 0.2723
+          },
+          {
+            "stage_id": 10,
+            "zs_skin_ct_f1": 0.3516,
+            "zs_skin_imp_r": 0.4009,
+            "mean_seen_imp_r": 0.2089
+          }
+        ]
+      },
+      "vmd_plus_svd_lr": {
+        "summary": {
+          "method": "vmd_plus_svd_lr",
+          "base_method": "vmd_plus_svd_lr",
+          "esm2_loaded": 144,
+          "plm_mode": "esm2",
+          "params_m": 3.897547,
+          "kd_rank": 32,
+          "low_rank_backbone": true,
+          "elapsed_sec": 591.1734142578207,
+          "peak_vram_mb": 682.63525390625,
+          "zs_skin_ct_f1": 0.19530756109388736,
+          "zs_skin_imp_r": 0.48286090862183345,
+          "zs_skin_imp_r_ci95": [
+            0.4724187873606901,
+            0.5120094049501076
+          ],
+          "zs_skin_groups_f1": 0.24717825596646603,
+          "seen_ct_f1_mean": 0.44551477839382647,
+          "seen_imp_r_mean": 0.25734911305415964,
+          "breast_subtype2_f1": 0.1233963969257935,
+          "brain_treatment_f1": 0.07870518698947365,
+          "bwt_imp_r": -0.13660535391065337,
+          "bwt_ct_f1": 0.018443113797977122,
+          "fwt_zs_imp_r": 0.28090632990712217,
+          "fwt_zs_ct_f1": -0.20356817291350704,
+          "batch_integration": 0.59827934904024,
+          "scib_bio_asw": 0.21013015508651733,
+          "scib_batch_asw": 0.9864285429939628,
+          "scib_ilisi": 0.15350798326085244,
+          "scib_clisi": 0.8539713117031198,
+          "scib_overall": 0.5472177452878542,
+          "composite_score": 0.40561125875662113,
+          "ablation_flags": {
+            "use_vmd": true,
+            "use_svd_kd": true,
+            "use_full_kd": false,
+            "use_orth": false,
+            "use_jepa": false,
+            "use_xmodal_esm2": false,
+            "use_ewc": false,
+            "use_gpm": false,
+            "replay_ratio": 0.0
+          },
+          "heldout_protein_eval": {}
+        },
+        "trajectory": [
+          {
+            "stage_id": 1,
+            "zs_skin_ct_f1": 0.3989,
+            "zs_skin_imp_r": 0.202,
+            "mean_seen_imp_r": 0.322
+          },
+          {
+            "stage_id": 2,
+            "zs_skin_ct_f1": 0.3001,
+            "zs_skin_imp_r": 0.1951,
+            "mean_seen_imp_r": 0.396
+          },
+          {
+            "stage_id": 3,
+            "zs_skin_ct_f1": 0.3307,
+            "zs_skin_imp_r": 0.0778,
+            "mean_seen_imp_r": 0.2527
+          },
+          {
+            "stage_id": 4,
+            "zs_skin_ct_f1": 0.2323,
+            "zs_skin_imp_r": 0.3593,
+            "mean_seen_imp_r": 0.2613
+          },
+          {
+            "stage_id": 5,
+            "zs_skin_ct_f1": 0.1848,
+            "zs_skin_imp_r": 0.4115,
+            "mean_seen_imp_r": 0.255
+          },
+          {
+            "stage_id": 6,
+            "zs_skin_ct_f1": 0.1839,
+            "zs_skin_imp_r": 0.412,
+            "mean_seen_imp_r": 0.2955
+          },
+          {
+            "stage_id": 7,
+            "zs_skin_ct_f1": 0.1907,
+            "zs_skin_imp_r": 0.4308,
+            "mean_seen_imp_r": 0.312
+          },
+          {
+            "stage_id": 8,
+            "zs_skin_ct_f1": 0.1865,
+            "zs_skin_imp_r": 0.4637,
+            "mean_seen_imp_r": 0.3333
+          },
+          {
+            "stage_id": 9,
+            "zs_skin_ct_f1": 0.1908,
+            "zs_skin_imp_r": 0.4531,
+            "mean_seen_imp_r": 0.2923
+          },
+          {
+            "stage_id": 10,
+            "zs_skin_ct_f1": 0.1953,
+            "zs_skin_imp_r": 0.4829,
+            "mean_seen_imp_r": 0.2573
+          }
+        ]
+      }
+    }
+  }
+}
