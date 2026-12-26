@@ -1,28 +1,30 @@
 \begin{table*}[tbp]
 \centering
-\caption{Unseen-organ patient-level clinical outcomes across \textbf{1,027 cancer patients} (strict 5-fold patient-grouped CV; 1,000-resample patient bootstrap 95\% CIs). \textbf{Top:} Sorin et al.\ (\textit{Nature} 2023) LUAD IMC ($N=416$ patients, 1.64M cells, 230 deaths; multivariable CoxPH adjusted for Stage, Age, Sex, Smoking). \textbf{Bottom:} Danenberg et al.\ (\textit{Nat.\ Genet.} 2022) METABRIC Breast IMC ($N=611$ patients, 993k cells, 296 OS deaths, 246 RFS recurrences; PR is unmeasured in the 36-marker IMC panel). Under cross-hospital panel drops ($15\to 10$ ch Lung; $36\to 24$ ch Breast), raw expression collapses while continual panel-agnostic embeddings retain prognostic and biomarker accuracy.}
+\caption{External patient-level clinical outcomes across \textbf{1,027 cancer patients} (strict 5-fold patient-grouped CV; 1,000-resample patient bootstrap 95\% CIs; Benjamini-Hochberg FDR-adjusted $q$-values across all evaluated variants in each protocol). \textbf{Top:} Sorin et al.\ (\textit{Nature} 2023) LUAD IMC ($N=416$ patients, 1.64M cells, 230 deaths; \textbf{permanently unseen organ}; multivariable CoxPH adjusted for Stage, Age, Sex, Smoking). Under $15\to 10$ ch shift, continual checkpoints survive BH-FDR ($q=0.038$) while all three raw shift baselines (Zero-Fill, Intersection-Retrained 10ch, and out-of-fold Ridge Impute$\to$Predict) remain non-significant ($p \ge 0.29$). \textbf{Bottom:} Danenberg et al.\ (\textit{Nat.\ Genet.} 2022) METABRIC Breast IMC ($N=611$ patients, 993k cells, 296 OS deaths, 246 RFS events; \textbf{independent external breast cohort}; PR unmeasured in 36ch panel). Under $36\to 24$ ch shift, zero-shot \texttt{SpatialCL-KD-Base} matches/edges Intersection-Retrained and Ridge-Imputed raw baselines on RFS ($0.561$) and unmeasured PR ($0.637$) without re-training, whereas in-cohort Ridge Impute$\to$Predict and Intersection-Retrained raw baselines outperform zero-shot embeddings on OS, ER, HER2, Grade, and PAM50.}
 \label{tab:v1_clinical_1027}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccccc}
 \toprule
 \multicolumn{8}{l}{\textit{Cohort A: Sorin et al.\ (Nature 2023) Lung Adenocarcinoma IMC ($N=416$ Patients, 230 Deaths; Permanently Unseen Organ)}} \\
 \midrule
-Protocol & Method & OS C-index [95\% CI] & KM $p$ & Multivar HR & Multivar $p$ & High-Grade Hist & 5-Cls Hist \\
+Protocol & Method & OS C-index [95\% CI] & Multivar HR & Multivar $p$ & BH-FDR $q$ & High-Grade Hist & 5-Cls Hist \\
 \midrule
-Full 15ch & Raw In-Panel (Mean+Std+Q75) & 0.555 [0.509, 0.598] & $1.1e-02$ & 1.07 & $3.1e-01$ & 0.753 & 0.652 \\
-Full 15ch & Expert 17-CellType Proportions & 0.586 [0.544, 0.629] & $1.5e-02$ & 1.18 & $1.1e-02$ & 0.725 & 0.648 \\
-Full 15ch & \textbf{LowRank-SVD-KD (Zero Labels)} & 0.592 [0.546, 0.633] & $8.4e-03$ & 1.29 & $2.1e-04$ & 0.700 & 0.651 \\
-Full 15ch & \textbf{LowRank-SVD-KD + Raw Fusion} & 0.597 [0.553, 0.639] & $2.1e-03$ & 1.26 & $9.3e-04$ & 0.739 & 0.665 \\
-Full 15ch & \textbf{SpatialCL-KD-Small (3.9M)} & 0.576 [0.532, 0.618] & $1.5e-03$ & 1.16 & $2.4e-02$ & 0.701 & 0.679 \\
-Full 15ch & \textbf{SpatialCL-KD-Base (9.7M)} & 0.575 [0.533, 0.617] & $2.0e-02$ & 1.23 & $1.8e-03$ & 0.733 & 0.647 \\
-Full 15ch & SpatialCL-KD-Base (Unsup 16-Niche) & 0.571 [0.529, 0.611] & $5.1e-04$ & 1.13 & $3.6e-02$ & 0.647 & 0.600 \\
-Full 15ch & \textbf{SpatialCL-KD-Base + Raw Fusion} & 0.583 [0.542, 0.624] & $2.2e-03$ & 1.25 & $7.4e-04$ & 0.722 & 0.645 \\
-15->10ch & Raw Zero-Filled (5 Markers Dropped) & 0.536 [0.497, 0.573] & $3.5e-02$ & 1.05 & $4.9e-01$ & 0.684 & 0.629 \\
-15->10ch & Joint Oracle (Zero-Shot Shift) & 0.534 [0.489, 0.574] & $1.3e-01$ & 1.06 & $3.8e-01$ & 0.651 & 0.593 \\
-15->10ch & \textbf{LowRank-SVD-KD (Zero-Shot Shift)} & 0.572 [0.530, 0.614] & $9.9e-03$ & 1.20 & $8.1e-03$ & 0.696 & 0.621 \\
-15->10ch & \textbf{SpatialCL-KD-Base (Zero-Shot Shift)} & 0.560 [0.516, 0.603] & $1.5e-01$ & 1.19 & $1.0e-02$ & 0.658 & 0.565 \\
+Full 15ch & Raw In-Panel (Mean+Std+Q75) & 0.555 [0.509, 0.598] & 1.07 & $3.1e-01$ & $3.52e-01$ & 0.753 & 0.652 \\
+Full 15ch & Expert 17-CellType Proportions & 0.586 [0.544, 0.629] & 1.18 & $1.1e-02$ & $3.77e-02$ & 0.725 & 0.648 \\
+Full 15ch & \textbf{LowRank-SVD-KD (Zero Labels)} & 0.592 [0.546, 0.633] & 1.29 & $2.1e-04$ & $5.15e-03$ & 0.700 & 0.651 \\
+Full 15ch & \textbf{LowRank-SVD-KD + Raw Fusion} & 0.597 [0.553, 0.639] & 1.26 & $9.3e-04$ & $7.40e-03$ & 0.739 & 0.665 \\
+Full 15ch & \textbf{SpatialCL-KD-Small (3.9M)} & 0.576 [0.532, 0.618] & 1.16 & $2.4e-02$ & $5.13e-02$ & 0.701 & 0.679 \\
+Full 15ch & \textbf{SpatialCL-KD-Base (9.7M)} & 0.575 [0.533, 0.617] & 1.23 & $1.8e-03$ & $1.07e-02$ & 0.733 & 0.647 \\
+Full 15ch & SpatialCL-KD-Base (Unsup 16-Niche) & 0.571 [0.529, 0.611] & 1.13 & $3.6e-02$ & $7.29e-02$ & 0.647 & 0.600 \\
+Full 15ch & \textbf{SpatialCL-KD-Base + Raw Fusion} & 0.583 [0.542, 0.624] & 1.25 & $7.4e-04$ & $7.40e-03$ & 0.722 & 0.645 \\
+15->10ch & Raw Zero-Filled (Lower Bound) & 0.536 [0.497, 0.573] & 1.05 & $4.9e-01$ & $4.87e-01$ & 0.684 & 0.629 \\
+15->10ch & Intersection Raw (10ch Retrained) & 0.547 [0.504, 0.587] & 1.06 & $3.9e-01$ & -- & 0.738 & 0.624 \\
+15->10ch & Ridge Impute$\to$Predict Raw (OOF) & 0.557 [0.515, 0.598] & 1.07 & $2.9e-01$ & -- & 0.740 & 0.626 \\
+15->10ch & Joint Oracle (Zero-Shot Shift) & 0.534 [0.489, 0.574] & 1.06 & $3.8e-01$ & $4.34e-01$ & 0.651 & 0.593 \\
+15->10ch & \textbf{LowRank-SVD-KD (Zero-Shot Shift)} & 0.572 [0.530, 0.614] & 1.20 & $8.1e-03$ & $3.80e-02$ & 0.696 & 0.621 \\
+15->10ch & \textbf{SpatialCL-KD-Base (Zero-Shot Shift)} & 0.560 [0.516, 0.603] & 1.19 & $1.0e-02$ & $3.80e-02$ & 0.658 & 0.565 \\
 \midrule
-\multicolumn{8}{l}{\textit{Cohort B: Danenberg et al.\ (Nat.\ Genet.\ 2022) METABRIC Breast Cancer IMC ($N=611$ Patients, 296 OS Deaths, 246 RFS Events)}} \\
+\multicolumn{8}{l}{\textit{Cohort B: Danenberg et al.\ (Nat.\ Genet.\ 2022) METABRIC Breast Cancer IMC ($N=611$ Patients, 296 OS Deaths, 246 RFS Events; External Breast Cohort)}} \\
 \midrule
 Protocol & Method & 10-yr OS C [95\% CI] & RFS C [95\% CI] & ER AUROC & PR (Unmeas.) & HER2 AUROC & Grade 3 / PAM50 \\
 \midrule
@@ -30,7 +32,9 @@ Full 36ch & Raw In-Panel (Mean+Std+Q75) & 0.611 [0.576, 0.645] & 0.574 [0.536, 0
 Full 36ch & Expert 32-Phenotype Proportions & 0.595 [0.557, 0.631] & 0.604 [0.565, 0.644] & 0.806 & 0.673 & 0.850 & 0.727 / 0.652 \\
 Full 36ch & \textbf{SpatialCL-KD-Base (Zero Labels)} & 0.591 [0.554, 0.625] & 0.588 [0.549, 0.626] & 0.816 & 0.668 & 0.703 & 0.755 / 0.621 \\
 Full 36ch & \textbf{SpatialCL-KD-Base + Raw Fusion} & 0.590 [0.553, 0.625] & 0.589 [0.551, 0.628] & 0.848 & 0.683 & 0.851 & 0.784 / 0.667 \\
-36->24ch & Raw Zero-Filled (12 Markers Dropped) & 0.554 [0.517, 0.587] & 0.489 [0.452, 0.528] & 0.675 & 0.556 & 0.533 & 0.728 / 0.540 \\
+36->24ch & Raw Zero-Filled (Lower Bound) & 0.554 [0.517, 0.587] & 0.489 [0.452, 0.528] & 0.675 & 0.556 & 0.533 & 0.728 / 0.540 \\
+36->24ch & Intersection Raw (24ch Retrained) & 0.583 [0.548, 0.617] & 0.561 [0.521, 0.598] & 0.796 & 0.635 & 0.675 & 0.760 / 0.670 \\
+36->24ch & Ridge Impute$\to$Predict Raw (OOF) & 0.593 [0.557, 0.625] & 0.551 [0.512, 0.587] & 0.800 & 0.652 & 0.640 & 0.766 / 0.663 \\
 36->24ch & Joint Oracle (Zero-Shot Shift) & 0.551 [0.515, 0.585] & 0.541 [0.500, 0.579] & 0.708 & 0.625 & 0.621 & 0.666 / 0.557 \\
 36->24ch & \textbf{SpatialCL-KD-Base (Zero-Shot Shift)} & 0.573 [0.539, 0.608] & 0.561 [0.517, 0.599] & 0.732 & 0.637 & 0.499 & 0.694 / 0.551 \\
 \bottomrule
