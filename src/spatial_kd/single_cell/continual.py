@@ -686,6 +686,11 @@ def run_continual_method(
 
     # Resolve component switches (100% backward compatible when ablation_cfg is None)
     use_vmd = bool(cfg.get("use_vmd", is_full_family))
+    use_overlap_gated_vmd = bool(cfg.get("use_overlap_gated_vmd", False))
+    mask_teacher_to_hist = bool(cfg.get("mask_teacher_to_hist", False))
+    vmd_absent_only = bool(cfg.get("vmd_absent_only", False))
+    gate_tau_low = float(cfg.get("gate_tau_low", 0.15))
+    gate_tau_high = float(cfg.get("gate_tau_high", 0.35))
     use_svd_kd = bool(cfg.get("use_svd_kd", method == "low_rank_kd" or is_full_family))
     use_full_kd = bool(cfg.get("use_full_kd", method == "full_rank_kd"))
     use_orth = bool(cfg.get("use_orth", is_full_family))
@@ -699,7 +704,8 @@ def run_continual_method(
     plm_mode = str(cfg.get("plm_mode", "esm2"))
     exclude_train_markers: list[str] | None = cfg.get("exclude_train_markers")
     save_checkpoint = bool(cfg.get("save_checkpoint", True))
-    needs_prev_teacher = use_vmd or use_svd_kd or use_full_kd or use_orth
+    needs_prev_teacher = use_vmd or use_overlap_gated_vmd or use_svd_kd or use_full_kd or use_orth
+    stage_gate_history: list[dict[str, Any]] = []
 
     if low_rank_backbone is None:
         low_rank_backbone = bool(
@@ -831,11 +837,48 @@ def run_continual_method(
         # Snapshot historical marker ESM-2 matrix + canonical IDs for zero-replay cross-panel VMD
         hist_plm_tensor: torch.Tensor | None = None
         hist_ids_tensor: torch.Tensor | None = None
+        vmd_plm_tensor: torch.Tensor | None = None
+        vmd_ids_tensor: torch.Tensor | None = None
+        curr_stage_markers = {m for cd in ds_train.cohort_data for m in cd["markers"]}
         if historical_marker_bank:
             ids_arr = np.asarray([v[0] for v in historical_marker_bank.values()], dtype=np.int64)
             vec_arr = np.stack([v[1] for v in historical_marker_bank.values()], axis=0).astype(np.float32)
             hist_ids_tensor = torch.from_numpy(ids_arr).to(device)  # [M_hist]
             hist_plm_tensor = torch.from_numpy(vec_arr).to(device)  # [M_hist, 640]
+            if vmd_absent_only:
+                absent_items = [
+                    v for m, v in historical_marker_bank.items() if m not in curr_stage_markers
+                ]
+                if absent_items:
+                    vmd_ids_tensor = torch.from_numpy(
+                        np.asarray([v[0] for v in absent_items], dtype=np.int64)
+                    ).to(device)
+                    vmd_plm_tensor = torch.from_numpy(
+                        np.stack([v[1] for v in absent_items], axis=0).astype(np.float32)
+                    ).to(device)
+            else:
+                vmd_ids_tensor = hist_ids_tensor
+                vmd_plm_tensor = hist_plm_tensor
+
+        # Compute overlap-gated VMD weight & adaptive teacher-free GPM engagement
+        stage_vmd_weight = 0.50 if use_vmd else 0.0
+        stage_gpm_active = use_gpm
+        if use_overlap_gated_vmd and historical_marker_bank:
+            curr_markers = {m for cd in ds_train.cohort_data for m in cd["markers"]}
+            hist_markers = set(historical_marker_bank.keys())
+            rho_t = len(curr_markers & hist_markers) / float(max(1, len(curr_markers)))
+            g_t = float(np.clip((rho_t - gate_tau_low) / max(1e-6, gate_tau_high - gate_tau_low), 0.0, 1.0))
+            stage_vmd_weight = 0.50 * g_t
+            stage_gpm_active = bool(use_gpm or (g_t < 0.5))
+            stage_gate_history.append({
+                "stage_id": int(stage["stage_id"]),
+                "stage_name": str(stage["name"]),
+                "n_curr_markers": len(curr_markers),
+                "n_shared_with_hist": len(curr_markers & hist_markers),
+                "rho_t": round(rho_t, 4),
+                "vmd_gate": round(g_t, 4),
+                "gpm_active": stage_gpm_active,
+            })
 
         # Panel-routed low-rank stage adapters (SPEC-CL / LoRA-Adapter CL baseline)
         active_stage_idx: int | None = None
@@ -875,8 +918,16 @@ def run_continual_method(
 
                 prev_out = None
                 if prev_teacher is not None:
+                    t_mask = marker_mask
+                    if mask_teacher_to_hist and hist_ids_tensor is not None:
+                        # Mask out brand-new Stage-t markers unseen by frozen teacher M_{t-1}
+                        # (critical for backbones with learned per-protein ID embeddings).
+                        in_hist = torch.isin(marker_ids, hist_ids_tensor)
+                        cand_mask = marker_mask & in_hist
+                        has_shared = cand_mask.any(dim=-1, keepdim=True)
+                        t_mask = torch.where(has_shared, cand_mask, marker_mask)
                     with torch.no_grad():
-                        prev_out = prev_teacher(expr, rel_pos, marker_plm, marker_mask, marker_ids=marker_ids)
+                        prev_out = prev_teacher(expr, rel_pos, marker_plm, t_mask, marker_ids=marker_ids)
 
                 ema_out = None
                 if ema_teacher is not None:
@@ -941,11 +992,11 @@ def run_continual_method(
                                 out["center_embed"], prev_out["center_embed"]
                             )
                             loss = loss + 0.35 * l_orth
-                        if use_vmd and hist_plm_tensor is not None:
-                            n_q = min(24, hist_plm_tensor.shape[0])
-                            q_idx = torch.randperm(hist_plm_tensor.shape[0], device=device)[:n_q]
-                            q_plm = hist_plm_tensor[q_idx]
-                            q_ids = hist_ids_tensor[q_idx] if hist_ids_tensor is not None else None
+                        if stage_vmd_weight > 1e-6 and vmd_plm_tensor is not None:
+                            n_q = min(24, vmd_plm_tensor.shape[0])
+                            q_idx = torch.randperm(vmd_plm_tensor.shape[0], device=device)[:n_q]
+                            q_plm = vmd_plm_tensor[q_idx]
+                            q_ids = vmd_ids_tensor[q_idx] if vmd_ids_tensor is not None else None
                             if method == "spatial_cl_kd_t":
                                 with torch.no_grad():
                                     t_mu, t_sig, _ = prev_teacher.decode_query_markers(
@@ -958,7 +1009,7 @@ def run_continual_method(
                                 )
                                 per_elem = F.smooth_l1_loss(s_mu.float(), t_mu.float(), reduction="none")
                                 sig_align = F.smooth_l1_loss(torch.log(s_sig.float()), torch.log(t_sig.float()))
-                                loss = loss + 0.50 * (conf_w * per_elem).mean() + 0.05 * sig_align
+                                loss = loss + stage_vmd_weight * (conf_w * per_elem).mean() + 0.05 * sig_align
                             else:
                                 with torch.no_grad():
                                     t_vpred = prev_teacher.decode_query_markers(
@@ -967,7 +1018,7 @@ def run_continual_method(
                                 s_vpred = model.decode_query_markers(
                                     out["center_embed"], out["niche_embed"], q_plm, query_marker_ids=q_ids
                                 )
-                                loss = loss + 0.50 * F.smooth_l1_loss(s_vpred, t_vpred)
+                                loss = loss + stage_vmd_weight * F.smooth_l1_loss(s_vpred, t_vpred)
 
                     if ema_out is not None and use_jepa:
                         if cell_mask.sum() > 0:
@@ -977,7 +1028,7 @@ def run_continual_method(
 
                 optimizer.zero_grad(set_to_none=True)
                 loss.backward()
-                if use_gpm:
+                if stage_gpm_active:
                     gpm.project_gradients(model)
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
                 optimizer.step()
@@ -1000,7 +1051,7 @@ def run_continual_method(
         if use_ewc:
             ewc.consolidate(model, stage_only_loader, device)
 
-        if use_gpm:
+        if use_gpm or use_overlap_gated_vmd:
             gpm.update(model, stage_only_loader, device)
 
         if use_orth:
@@ -1180,6 +1231,7 @@ def run_continual_method(
         "composite_score": float(composite),
         "ablation_flags": {
             "use_vmd": use_vmd,
+            "use_overlap_gated_vmd": use_overlap_gated_vmd,
             "use_svd_kd": use_svd_kd,
             "use_full_kd": use_full_kd,
             "use_orth": use_orth,
@@ -1189,6 +1241,7 @@ def run_continual_method(
             "use_gpm": use_gpm,
             "replay_ratio": replay_ratio,
         },
+        "stage_gate_history": stage_gate_history,
         "heldout_protein_eval": heldout_eval,
     }
 

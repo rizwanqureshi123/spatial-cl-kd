@@ -438,6 +438,9 @@ def run_st_method(
     ).to(device)
 
     use_vmd = bool(cfg.get("use_vmd", False))
+    use_overlap_gated_vmd = bool(cfg.get("use_overlap_gated_vmd", False))
+    gate_tau_low = float(cfg.get("gate_tau_low", 0.15))
+    gate_tau_high = float(cfg.get("gate_tau_high", 0.35))
     use_svd = bool(cfg.get("use_svd", False))
     use_full = bool(cfg.get("use_full", False))
     use_orth = bool(cfg.get("use_orth", False))
@@ -446,6 +449,7 @@ def run_st_method(
     replay_ratio = float(cfg.get("replay_ratio", 0.0))
     is_oracle = bool(cfg.get("is_oracle", False))
     epochs = int(cfg.get("epochs", 4))
+    stage_gate_history: list[dict[str, Any]] = []
 
     comp_kd = CompressionKDLoss(cosine_weight=1.0, smooth_l1_weight=0.5)
     lr_kd = LowRankSubspaceKDLoss(rank=32, svd_weight=1.0, gram_weight=0.5)
@@ -475,6 +479,25 @@ def run_st_method(
         stage_dl = DataLoader(ds_tr, batch_size=64, shuffle=True, collate_fn=collate_st, drop_last=False)
 
         hist_plm = torch.from_numpy(np.stack(list(hist_gene_bank.values()), axis=0).astype(np.float32)).to(device) if hist_gene_bank else None
+
+        stage_vmd_weight = 0.50 if use_vmd else 0.0
+        stage_gpm_active = use_gpm
+        if use_overlap_gated_vmd and hist_gene_bank:
+            curr_genes = {g for cd in ds_tr.cohort_data for g in cd["genes"]}
+            hist_genes = set(hist_gene_bank.keys())
+            rho_t = len(curr_genes & hist_genes) / float(max(1, len(curr_genes)))
+            g_t = float(np.clip((rho_t - gate_tau_low) / max(1e-6, gate_tau_high - gate_tau_low), 0.0, 1.0))
+            stage_vmd_weight = 0.50 * g_t
+            stage_gpm_active = bool(use_gpm or (g_t < 0.5))
+            stage_gate_history.append({
+                "stage_id": int(st["stage_id"]),
+                "stage_name": str(st["name"]),
+                "n_curr_genes": len(curr_genes),
+                "n_shared_with_hist": len(curr_genes & hist_genes),
+                "rho_t": round(rho_t, 4),
+                "vmd_gate": round(g_t, 4),
+                "gpm_active": stage_gpm_active,
+            })
 
         lr = 4e-4 if st["stage_id"] == 1 else 2.8e-4
         opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.03)
@@ -508,18 +531,18 @@ def run_st_method(
                             loss = loss + 0.45 * (lc + 0.5 * ln)
                         if use_orth:
                             loss = loss + 0.35 * subspace_bank.orthogonal_preservation_loss(out["center_embed"], prev_out["center_embed"])
-                        if use_vmd and hist_plm is not None:
+                        if stage_vmd_weight > 1e-6 and hist_plm is not None:
                             nq = min(32, hist_plm.shape[0])
                             q_idx = torch.randperm(hist_plm.shape[0], device=device)[:nq]
                             qp = hist_plm[q_idx]
                             with torch.no_grad():
                                 tv = prev_teacher.decode_query_markers(prev_out["center_embed"], prev_out["niche_embed"], qp)
                             sv = model.decode_query_markers(out["center_embed"], out["niche_embed"], qp)
-                            loss = loss + 0.50 * F.smooth_l1_loss(sv, tv)
+                            loss = loss + stage_vmd_weight * F.smooth_l1_loss(sv, tv)
 
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
-                if use_gpm:
+                if stage_gpm_active:
                     gpm.project_gradients(model)
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
                 opt.step()
@@ -535,8 +558,7 @@ def run_st_method(
             replay_subsets.append(Subset(ds_tr, ri))
         if use_ewc:
             ewc.consolidate(model, stage_dl, device)
-        if use_gpm:
-            # Wrap batch to include dummy marker_ids for gpm.update
+        if use_gpm or use_overlap_gated_vmd:
             model.eval()
             gpm.update(model, stage_dl, device)
         if use_orth:
@@ -549,7 +571,7 @@ def run_st_method(
                     coll.append(model(b["expr"].to(device), b["rel_pos"].to(device), b["marker_plm"].to(device), b["marker_mask"].to(device))["center_embed"].cpu())
             if coll:
                 subspace_bank.update(torch.cat(coll, dim=0))
-        if use_vmd or use_svd or use_full or use_orth:
+        if use_vmd or use_overlap_gated_vmd or use_svd or use_full or use_orth:
             prev_teacher = copy.deepcopy(model).eval()
             for p in prev_teacher.parameters():
                 p.requires_grad_(False)
@@ -598,6 +620,7 @@ def run_st_method(
         "scib_overall": round(scib, 4),
         "composite_score": round(comp, 4),
         "per_slide": {c: {"ct_f1": round(v["ct_f1"], 4), "imp_r": round(v["imp_r"], 4)} for c, v in fin.items()},
+        "stage_gate_history": stage_gate_history,
         "elapsed_sec": round(time.perf_counter() - t0, 1),
     }
 
@@ -607,6 +630,7 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=str, default="/home/rizwanqureshi12/foundation_model/data/domain2_st_shards")
     parser.add_argument("--out-json", type=str, default="/home/rizwanqureshi12/foundation_model/runs/domain2_st/domain2_st_summary.json")
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43, 44])
+    parser.add_argument("--only-configs", type=str, nargs="*", default=[])
     parser.add_argument("--prep-only", action="store_true", help="Only download/prepare shards & run Novae home-turf baseline (CPU-friendly).")
     args = parser.parse_args()
 
@@ -622,24 +646,29 @@ def main() -> None:
     gene_embs = {k: ge_npz[k] for k in ge_npz.files}
 
     results: dict[str, Any] = json.loads(out_json.read_text()) if out_json.exists() else {}
-    results["meta"] = meta
+    results.setdefault("meta", meta)
     results.setdefault("methods", {})
 
     specs = [
-        ("naive_ft_lr",          {}),
-        ("ewc_lr",               {"use_ewc": True}),
-        ("lwf_full_kd_lr",       {"use_full": True}),
-        ("gpm_lr",               {"use_gpm": True}),
-        ("vmd_only_lr",          {"use_vmd": True}),
-        ("orth_only_lr",         {"use_orth": True}),
-        ("svd_only_lr",          {"use_svd": True}),
-        ("vmd_plus_orth_lr",     {"use_vmd": True, "use_orth": True}),
-        ("vmd_plus_svd_lr",      {"use_vmd": True, "use_svd": True}),
-        ("er_replay_5pct_lr",    {"replay_ratio": 0.05}),
-        ("joint_oracle_12ep_lr", {"is_oracle": True, "epochs": 12}),
+        ("naive_ft_lr",               {}),
+        ("ewc_lr",                    {"use_ewc": True}),
+        ("lwf_full_kd_lr",            {"use_full": True}),
+        ("gpm_lr",                    {"use_gpm": True}),
+        ("vmd_only_lr",               {"use_vmd": True}),
+        ("orth_only_lr",              {"use_orth": True}),
+        ("svd_only_lr",               {"use_svd": True}),
+        ("vmd_plus_orth_lr",          {"use_vmd": True, "use_orth": True}),
+        ("vmd_plus_svd_lr",           {"use_vmd": True, "use_svd": True}),
+        ("gpm_plus_orth_lr",          {"use_gpm": True, "use_orth": True}),
+        ("adaptive_vmd_subspace_lr",  {"use_overlap_gated_vmd": True, "use_orth": True}),
+        ("er_replay_5pct_lr",         {"replay_ratio": 0.05}),
+        ("joint_oracle_12ep_lr",      {"is_oracle": True, "epochs": 12}),
     ]
+    only_set = set(args.only_configs)
 
     for mname, cfg in specs:
+        if only_set and mname not in only_set:
+            continue
         results["methods"].setdefault(mname, {"per_seed": {}})
         for s in args.seeds:
             sk = str(s)
